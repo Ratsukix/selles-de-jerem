@@ -31,13 +31,6 @@ pieces:
       - img/tls-b-1.jpg
       - img/tls-b-2.jpg
     alt: Deuxième selle de Suzuki TLS 1000, logo rouge brodé et surpiqûres rouges
-  - titre: Zontes 125
-    descriptif: Selle de scooter, surpiqûres rouges en nid d'abeille.
-    format: normal
-    photos:
-      - img/zontes-1.jpg
-      - img/zontes-2.jpg
-    alt: Selle de scooter Zontes 125, surpiqûres rouges en nid d'abeille.
   - titre: "Honda CB650R "
     descriptif: |-
       Selle confort complète,
@@ -64,6 +57,13 @@ pieces:
       - img/887399648-18163936933533993-901312264151007383-n.jpg
       - img/889080863-18163936957533993-9032649694236127566-n.jpg
     alt: KTM Superduke 1290
+  - titre: Zontes 125
+    descriptif: Selle de scooter, surpiqûres rouges en nid d'abeille.
+    format: normal
+    photos:
+      - img/zontes-1.jpg
+      - img/zontes-2.jpg
+    alt: Selle de scooter Zontes 125, surpiqûres rouges en nid d'abeille.
 appel:
   titre: La prochaine, c'est la tienne ?
   texte: |-
