@@ -342,7 +342,7 @@ html:has(dialog[open]){overflow:hidden}
   <div class="conteneur">
     <p class="surtitre">Devis</p>
     <h2 id="devis">Demande ton devis</h2>
-    <p class="chapo">Une demande de devis pour ta selle de moto : réponds à quelques questions, étape par étape, et ajoute tes photos.</p>
+    <p class="chapo">Une demande de devis pour ta selle : réponds à quelques questions, étape par étape, et ajoute tes photos.</p>
     <div class="actions" style="margin-bottom:34px">
       <button class="bouton" type="button" id="devis-ouvrir" aria-haspopup="dialog">Demander un devis</button>
     </div>
@@ -376,7 +376,7 @@ html:has(dialog[open]){overflow:hidden}
   <form id="form-devis" novalidate>
     <header class="dm-tete">
       <div>
-        <h2 id="dm-titre">Demande de devis : selle de moto</h2>
+        <h2 id="dm-titre">Demande de devis : moto, quad, cyclomoteur</h2>
         <p class="dm-etape" id="dm-etape" aria-live="polite"></p>
       </div>
       <button class="dm-fermer" type="button" id="dm-fermer" aria-label="Fermer la demande de devis">×</button>
@@ -395,14 +395,25 @@ html:has(dialog[open]){overflow:hidden}
         <label>Si tu es un professionnel, SIRET<input name="siret" inputmode="numeric"></label>
       </fieldset>
 
-      <fieldset class="dm-etape-bloc" data-titre="Ta moto" hidden>
-        <legend tabindex="-1">Ta moto</legend>
+      <fieldset class="dm-etape-bloc" data-titre="Ton véhicule" hidden>
+        <legend tabindex="-1">Ton véhicule</legend>
         <label>Marque *<input name="marque" required></label>
         <label>Modèle *<input name="modele" required></label>
         <label>Année *<input name="annee" inputmode="numeric" required></label>
       </fieldset>
 
-      <fieldset class="dm-etape-bloc" data-titre="Confort de selle : pilote" hidden>
+      <fieldset class="dm-etape-bloc" data-titre="Ta demande" hidden>
+        <legend tabindex="-1">Ta demande</legend>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-demande">
+          <p id="g-demande">Que souhaites-tu ? *</p>
+          <label class="dm-choix"><input type="radio" name="demande" value="Selle confort complète" required> Selle confort complète</label>
+          <label class="dm-choix"><input type="radio" name="demande" value="Confort"> Confort</label>
+          <label class="dm-choix"><input type="radio" name="demande" value="Housse"> Housse</label>
+          <label class="dm-choix"><input type="radio" name="demande" value="Réparation"> Réparation</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dm-etape-bloc" data-titre="Confort de selle : pilote" data-p="complete confort" hidden>
         <legend tabindex="-1">Confort de selle : pilote</legend>
         <label>Taille et poids *<input name="pilote_taille_poids" placeholder="ex. 1,78 m, 75 kg" required></label>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-haut">
@@ -431,7 +442,7 @@ html:has(dialog[open]){overflow:hidden}
         </div>
       </fieldset>
 
-      <fieldset class="dm-etape-bloc" data-titre="Passager (facultatif)" hidden>
+      <fieldset class="dm-etape-bloc" data-titre="Passager (facultatif)" data-p="complete confort" hidden>
         <legend tabindex="-1">Passager (facultatif)</legend>
         <p class="dm-aide">Ne remplis rien ici si tu n'as pas besoin de confort passager : passe à l'étape suivante.</p>
         <label>Taille et poids<input name="passager_taille_poids"></label>
@@ -450,7 +461,7 @@ html:has(dialog[open]){overflow:hidden}
         </div>
       </fieldset>
 
-      <fieldset class="dm-etape-bloc" data-titre="Housse de selle" hidden>
+      <fieldset class="dm-etape-bloc" data-titre="Housse de selle" data-p="complete housse" hidden>
         <legend tabindex="-1">Housse de selle</legend>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-mat">
           <p id="g-mat">Matière *</p>
@@ -473,6 +484,7 @@ html:has(dialog[open]){overflow:hidden}
           <label class="dm-choix"><input type="radio" name="broderie" value="Autre"> Autre</label>
         </div>
         <label>Design de la broderie et couleur<textarea name="broderie_design" rows="2"></textarea></label>
+        <div id="dm-commun">
         <label>Toutes autres informations ou demandes spécifiques<textarea name="remarques" rows="3"></textarea></label>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-remise">
           <p id="g-remise">Remise de la selle *</p>
@@ -482,6 +494,12 @@ html:has(dialog[open]){overflow:hidden}
         <label>Photos d'idée, ou de ta selle si elle est en mauvais état <small>(facultatif, 6 au maximum)</small><input id="devis-photos" type="file" accept="image/*" multiple></label>
         <div class="dm-apercus" id="devis-apercus" hidden></div>
         <label class="piege" aria-hidden="true">Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dm-etape-bloc" data-titre="Réparation" data-p="reparation" hidden>
+        <legend tabindex="-1">Réparation</legend>
+        <label>Décris la réparation *<textarea name="reparation" rows="4" required></textarea></label>
       </fieldset>
 
       <fieldset class="dm-etape-bloc" data-titre="Vérifie et envoie" hidden>
@@ -526,7 +544,16 @@ const URL_DEVIS = "";   // Adresse du script Google de Jeremy (devis.gs). Vide =
 const MAX_PHOTOS = 6;
 const modal = document.getElementById("devis-modal");
 const formDevis = document.getElementById("form-devis");
-const etapes = [...formDevis.querySelectorAll(".dm-etape-bloc")];
+const toutes = [...formDevis.querySelectorAll(".dm-etape-bloc")];
+let etapes = toutes;
+// Parcours choisi à l'étape « Ta demande » : chaque étape porte data-p (parcours qui la montrent) ; les étapes hors parcours sont désactivées (champs ni vérifiés ni envoyés).
+const PARCOURS = { "Selle confort complète": "complete", "Confort": "confort", "Housse": "housse", "Réparation": "reparation" };
+function calculerEtapes() {
+  const r = formDevis.querySelector('input[name="demande"]:checked'), p = r ? PARCOURS[r.value] : "complete";   // avant le choix : le parcours le plus long (le compteur ne fait que baisser)
+  etapes = toutes.filter(e => !e.dataset.p || e.dataset.p.split(" ").includes(p));
+  toutes.forEach(e => { e.disabled = !etapes.includes(e); });
+  etapes[etapes.length - 2].append(document.getElementById("dm-commun"));   // remarques, remise, photos : à la fin de chaque parcours
+}
 const champPhotos = document.getElementById("devis-photos");
 const apercus = document.getElementById("devis-apercus");
 const suite = document.getElementById("devis-suite");
@@ -536,11 +563,12 @@ let courante = 0;
 function dire(texte) { suite.textContent = texte; suite.hidden = !texte; }
 
 function afficherEtape(i, focus = true) {
+  calculerEtapes();
   courante = i;
-  etapes.forEach((e, k) => { e.hidden = k !== i; });
+  toutes.forEach(e => { e.hidden = e !== etapes[i]; });
   document.getElementById("dm-etape").textContent = `Étape ${i + 1} sur ${etapes.length} : ${etapes[i].dataset.titre}`;
   const barre = document.getElementById("dm-barre");
-  barre.setAttribute("aria-valuenow", i + 1);
+  barre.setAttribute("aria-valuenow", i + 1); barre.setAttribute("aria-valuemax", etapes.length);
   document.getElementById("dm-barre-i").style.width = ((i + 1) / etapes.length * 100) + "%";
   btnRetour.textContent = i === 0 ? "Annuler" : "Retour";
   btnSuivant.hidden = i === etapes.length - 1;
@@ -573,7 +601,7 @@ function reponses() {
 
 const LIBELLES = [
   ["Nom et prénom", "nom"], ["E-mail", "mail"], ["Adresse postale", "adresse"], ["Téléphone", "tel"], ["SIRET", "siret"],
-  ["Marque", "marque"], ["Modèle", "modele"], ["Année", "annee"],
+  ["Marque", "marque"], ["Modèle", "modele"], ["Année", "annee"], ["Demande", "demande"], ["Réparation", "reparation"],
   ["Pilote : taille et poids", "pilote_taille_poids"], ["Pilote : changement de hauteur", "pilote_hauteur"], ["Pilote : centimètres", "pilote_hauteur_cm"], ["Pilote : glisse", "pilote_glisse"],
   ["Selle chauffante", "chauffante"], ["Confort premium", "premium"],
   ["Passager : taille et poids", "passager_taille_poids"], ["Passager : changement de hauteur", "passager_hauteur"], ["Passager : centimètres", "passager_hauteur_cm"], ["Passager : glisse", "passager_glisse"],
@@ -669,7 +697,8 @@ function fermer() { modal.close(); }
 document.getElementById("dm-fermer").addEventListener("click", fermer);
 modal.addEventListener("close", () => { if (declencheur) declencheur.focus(); });   // Échap ferme aussi (natif) ; les réponses restent tant que la page n'est pas rechargée
 btnRetour.addEventListener("click", () => { if (courante === 0) fermer(); else afficherEtape(courante - 1); });
-btnSuivant.addEventListener("click", () => { if (etapeValide()) afficherEtape(courante + 1); });
+btnSuivant.addEventListener("click", () => { if (etapeValide()) { calculerEtapes(); afficherEtape(courante + 1); } });
+formDevis.querySelectorAll('input[name="demande"]').forEach(r => r.addEventListener("change", () => afficherEtape(courante, false)));
 formDevis.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && e.target.tagName !== "BUTTON") { e.preventDefault(); if (courante < etapes.length - 1) btnSuivant.click(); } });
 
 // ---- Photos jointes ----
