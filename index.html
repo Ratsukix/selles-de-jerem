@@ -506,7 +506,7 @@ html:has(dialog[open]){overflow:hidden}
         <legend tabindex="-1">Vérifie et envoie</legend>
         <p class="dm-aide">Relis tes réponses. Pour corriger, reviens en arrière avec le bouton « Retour ».</p>
         <dl class="dm-recap" id="dm-recap"></dl>
-        <p class="dm-aide">Ta demande s'ouvre dans ton application de mail : c'est toi qui l'envoies à Jeremy, uniquement pour préparer ton devis. Le site ne la garde pas. <a href="mentions-legales/">Voir les mentions légales</a>.</p>
+        <p class="dm-aide">Ta demande est envoyée directement à Jeremy par un service de formulaires (FormSubmit), uniquement pour préparer ton devis. Ce service indique la garder 30 jours, sans tes photos ; le site, lui, ne la garde pas. Si l'envoi ne marche pas, ton application de mail s'ouvre : c'est toi qui l'envoies. <a href="mentions-legales/">Voir les mentions légales</a>.</p>
         <p id="devis-suite" role="status" hidden></p>
       </fieldset>
     </div>
@@ -540,7 +540,7 @@ document.querySelectorAll(".piece").forEach(p => p.addEventListener("click", () 
 zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
 
 // ---- Devis en fenêtre : étapes, validation, galerie de surpiqûres (designs dans surpiqures.json) ----
-const URL_DEVIS = "";   // Adresse du script Google de Jeremy (devis.gs). Vide = envoi par l'appli de mail (méthode d'origine, inchangée).
+const URL_DEVIS = "https://formsubmit.co/ajax/selledejerem@gmail.com";   // Point d'envoi FormSubmit (https://formsubmit.co/ajax/<mail de Jeremy>). Vide = envoi par l'appli de mail (méthode d'origine, inchangée).
 const MAX_PHOTOS = 6;
 const modal = document.getElementById("devis-modal");
 const formDevis = document.getElementById("form-devis");
@@ -710,7 +710,7 @@ async function reduire(fichier) {
   toile.height = Math.round(image.height * echelle);
   toile.getContext("2d").drawImage(image, 0, 0, toile.width, toile.height);
   image.close();
-  return toile.toDataURL("image/jpeg", 0.8).split(",")[1];
+  return new Promise(ok => toile.toBlob(ok, "image/jpeg", 0.8));
 }
 
 champPhotos.addEventListener("change", () => {
@@ -732,17 +732,24 @@ champPhotos.addEventListener("change", () => {
 });
 
 // ---- Envoi : méthode d'origine (appli de mail, ou script Google si URL_DEVIS est remplie), seul le contenu s'élargit aux nouvelles questions ----
-function mailDevis(d) {
+// Le même message sert aux deux voies : mailto (appli de mail, photos à joindre à la main) ou envoi direct par le script Google (photos jointes par le script).
+function messageDevis(d, direct = false, nbPhotos = 0) {
   const lignes = LIBELLES.filter(([, k]) => (d[k] || "").trim()).map(([l, k]) => `${l} : ${d[k]}`);
+  const fin = !direct ? "(Je joins mes photos à ce mail.)" : nbPhotos ? `Photos jointes à ce message : ${nbPhotos}` : "Aucune photo jointe.";
   const corps = `Bonjour Jeremy,
 
 Je souhaite un devis pour une selle.
 
 ${lignes.join("\n")}
 
-(Je joins mes photos à ce mail.)`;
-  return "mailto:selledejerem@gmail.com?subject=" + encodeURIComponent(`Demande de devis : selle ${d.marque || ""} ${d.modele || ""}`.trim()) + "&body=" + encodeURIComponent(corps);
+${fin}`;
+  return { sujet: `Demande de devis : selle ${d.marque || ""} ${d.modele || ""}`.trim(), corps };
 }
+function mailDevis(d) {
+  const m = messageDevis(d);
+  return "mailto:selledejerem@gmail.com?subject=" + encodeURIComponent(m.sujet) + "&body=" + encodeURIComponent(m.corps);
+}
+function ouvrirMail(adresse) { location.href = adresse; }
 
 formDevis.addEventListener("submit", async e => {
   e.preventDefault();
@@ -750,23 +757,29 @@ formDevis.addEventListener("submit", async e => {
   const d = complet(reponses());
   if (!URL_DEVIS) {
     dire("Ton mail doit s'ouvrir : ajoute tes photos, puis envoie. Rien ne s'ouvre ? Écris à selledejerem@gmail.com.");
-    location.href = mailDevis(d);
+    ouvrirMail(mailDevis(d));
     return;
   }
   btnEnvoyer.disabled = true;
   dire("Envoi en cours…");
   try {
-    d.photos = await Promise.all([...champPhotos.files].map(reduire));
-    const r = await fetch(URL_DEVIS, { method: "POST", body: JSON.stringify(d) });
+    const photos = await Promise.all([...champPhotos.files].map(reduire)), m = messageDevis(d, true, photos.length);
+    const f = new FormData();
+    f.append("_subject", m.sujet); f.append("message", m.corps); f.append("_captcha", "false"); f.append("_template", "basic");
+    f.append("_honey", new FormData(formDevis).get("site") || "");
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.mail || "")) f.append("_replyto", d.mail);
+    photos.forEach((p, i) => f.append("attachment", p, `photo-${i + 1}.jpg`));
+    const r = await fetch(URL_DEVIS, { method: "POST", body: f, headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });   // sans réponse en 20 s : repli sur le mail
     const reponse = await r.json();
-    if (!reponse.ok) throw new Error(reponse.erreur);
+    if (!r.ok || String(reponse.success) !== "true") throw new Error(reponse.message || "refusé");
     formDevis.reset();
     apercus.replaceChildren();
     apercus.hidden = true;
     dire("C'est envoyé, merci ! Jeremy te répondra dès que possible.");
   } catch (err) {
     console.error(err);
-    dire("L'envoi n'a pas marché. Réessaie, ou écris à selledejerem@gmail.com avec tes photos.");
+    dire("L'envoi direct n'a pas marché : ton mail va s'ouvrir, ajoute tes photos puis envoie.");
+    ouvrirMail(mailDevis(d));   // repli : la méthode d'origine
   } finally {
     btnEnvoyer.disabled = false;
   }
