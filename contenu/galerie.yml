@@ -24,12 +24,6 @@ pieces:
       - img/husqvarna-1.jpg
       - img/husqvarna-2.jpg
     alt: Selle de Husqvarna TE450 rouge et noire à nervures
-  - titre: GSXF
-    descriptif: Confort Bultex, broderie, design sur mesure, 3 matières spéciales moto.
-    format: large
-    photos:
-      - img/gsxf.jpg
-    alt: Selle de GSXF noire en nid d'abeille, logo GSXF brodé
   - titre: Suzuki 1000 TLS
     descriptif: Confort et design avec broderie, 3 matières spéciales moto.
     format: normal
@@ -53,7 +47,7 @@ pieces:
       Mousse Bultex
 
       Broderie style dark ornemental
-    format: large
+    format: haute
     photos:
       - img/939967807-18167349958533993-4808053407481972765-n.jpg
       - img/934442332-18167349976533993-2396591453824834016-n-1.jpg
@@ -61,7 +55,7 @@ pieces:
     alt: Selle confort Honda CB650 R Néo rétro
   - titre: Kawasaki ER6N
     descriptif: Design avec broderie, 3 matières spéciales moto.
-    format: large
+    format: normal
     photos:
       - img/938035820-18166957597533993-3041211105433791351-n.jpg
       - img/938035819-18166957606533993-7966314536768735279-n.jpg
