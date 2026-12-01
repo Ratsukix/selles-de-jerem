@@ -29,13 +29,6 @@ pieces:
       - img/tls-a-1.jpg
       - img/tls-a-2.jpg
     alt: Selle de Suzuki TLS 1000 avec logo Suzuki rouge brodé
-  - titre: Suzuki 1000 TLS
-    descriptif: Confort et design avec broderie, 3 matières spéciales moto.
-    format: normal
-    photos:
-      - img/tls-b-1.jpg
-      - img/tls-b-2.jpg
-    alt: Deuxième selle de Suzuki TLS 1000, logo rouge brodé et surpiqûres rouges
   - titre: Kawasaki ER6N
     descriptif: Design avec broderie, 3 matières spéciales moto.
     format: normal
@@ -50,6 +43,13 @@ pieces:
       - img/887399648-18163936933533993-901312264151007383-n.jpg
       - img/889080863-18163936957533993-9032649694236127566-n.jpg
     alt: KTM Superduke 1290
+  - titre: Suzuki 1000 TLS
+    descriptif: Confort et design avec broderie, 3 matières spéciales moto.
+    format: normal
+    photos:
+      - img/tls-b-1.jpg
+      - img/tls-b-2.jpg
+    alt: Deuxième selle de Suzuki TLS 1000, logo rouge brodé et surpiqûres rouges
   - titre: Husqvarna TE450
     descriptif: Rabaissement au maximum, matières spéciales moto-cross.
     format: normal
