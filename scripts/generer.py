@@ -385,6 +385,9 @@ def generer_html(
             raise ErreurGeneration(f"Repère manquant dans modele/index.html : {repere}")
         resultat = resultat.replace(repere, valeur)
 
+    if "\r\n" not in modele:   # fins de ligne du modèle respectées (le dépôt stocke du LF) : sinon la page change d'octets sans changer d'aspect
+        resultat = resultat.replace("\r\n", "\n")
+
     if verifier_seulement:
         return sortie
 
