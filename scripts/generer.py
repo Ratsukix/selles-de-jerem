@@ -300,6 +300,16 @@ def generer_html(
     art_surtitre = verifier_longueur(str(artisan.get("surtitre", "")).strip(), MAX_TITRE, "artisan.surtitre")
     art_titre = verifier_longueur(str(artisan.get("titre", "")).strip(), MAX_TITRE, "artisan.titre")
     art_texte = verifier_longueur(str(artisan.get("texte", "")).strip(), MAX_DESCRIPTIF, "artisan.texte")
+    # Photo facultative de l'artisan : vide = aucun changement dans la page.
+    art_photo_brut = str(artisan.get("photo") or "").strip()
+    art_photo_html = ""
+    if art_photo_brut:
+        art_photo = verifier_photo(art_photo_brut, img_dir, "artisan.photo")
+        art_photo_alt = verifier_longueur(str(artisan.get("photo_alt") or "").strip(), MAX_DESCRIPTIF, "artisan.photo_alt")
+        art_photo_html = (
+            '\r\n      <img class="portrait" src="' + esc_attr(art_photo) + '" alt="'
+            + esc_attr(art_photo_alt or "Jérémy, artisan sellier") + '" loading="lazy">'
+        )
 
     # Validation & rendu de la galerie
     pieces_raw = galerie.get("pieces") or []
@@ -374,6 +384,7 @@ def generer_html(
         "{{PRESTATIONS_TITRE}}": esc_texte(presta_titre),
         "{{PRESTATIONS_CHAPO}}": esc_texte(presta_chapo),
         "{{PRESTATIONS_LISTE}}": "\r\n".join(lignes_presta),
+        "{{ARTISAN_PHOTO}}": art_photo_html,
         "{{ARTISAN_SURTITRE}}": esc_texte(art_surtitre),
         "{{ARTISAN_TITRE}}": esc_texte(art_titre),
         "{{ARTISAN_TEXTE}}": esc_texte(art_texte),

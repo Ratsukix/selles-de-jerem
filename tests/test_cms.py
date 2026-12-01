@@ -62,7 +62,7 @@ class TestCMS(unittest.TestCase):
             "titre": "Ducati Monster",
             "descriptif": "Selle sur mesure",
             "format": "normal",
-            "photos": ["img/ktm-1.jpg", "img/ktm-2.jpg", "img/mt07.jpg"],
+            "photos": ["img/ktm-1.jpg", "img/ktm-2.jpg", "img/gsxf.jpg"],
             "alt": "Selle Ducati",
         })
         galerie_path.write_text(yaml.dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
@@ -166,6 +166,39 @@ class TestCMS(unittest.TestCase):
         nb2, nb_yml2 = reduire_photos.reduire_dossier(self.img_dir, self.cms / "contenu")
         self.assertEqual(nb2, 0)
         self.assertEqual(nb_yml2, 0)
+
+    def _artisan(self, **champs) -> None:
+        chemin = self.cms / "contenu" / "accueil.yml"
+        data = yaml.safe_load(chemin.read_text(encoding="utf-8"))
+        data["artisan"].update(champs)
+        chemin.write_text(yaml.dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+    def test_photo_artisan_vide_page_inchangee(self) -> None:
+        self._artisan(photo="", photo_alt="ignorée")
+        sortie = generer.generer_html(self.cms, img_dir=self.img_dir)
+        self.assertEqual(sortie.read_bytes(), (RACINE / "index.html").read_bytes())
+
+    def test_photo_artisan_verticale(self) -> None:
+        Image.new("RGB", (900, 1600), (120, 80, 40)).save(self.img_dir / "essai-portrait.jpg")  # format iPhone vertical
+        self._artisan(photo="img/essai-portrait.jpg", photo_alt='Jérémy & son "atelier"')
+        html_out = generer.generer_html(self.cms, img_dir=self.img_dir).read_text(encoding="utf-8")
+        self.assertIn('<img class="portrait" src="img/essai-portrait.jpg" alt="Jérémy &amp; son &quot;atelier&quot;" loading="lazy">', html_out)
+        self.assertEqual(html_out.count('class="portrait"'), 1)
+        self.assertIn("Moi, c'est Jérémy", html_out)
+
+    def test_photo_artisan_sans_description(self) -> None:
+        Image.new("RGB", (1600, 900), (10, 10, 10)).save(self.img_dir / "essai-paysage.png")
+        self._artisan(photo="/img/essai-paysage.png", photo_alt="")
+        html_out = generer.generer_html(self.cms, img_dir=self.img_dir).read_text(encoding="utf-8")
+        self.assertIn('src="img/essai-paysage.png" alt="Jérémy, artisan sellier"', html_out)
+
+    def test_photo_artisan_introuvable_erreur(self) -> None:
+        self._artisan(photo="img/absente.jpg")
+        avant = (self.cms / "index.html").read_bytes() if (self.cms / "index.html").exists() else None
+        with self.assertRaises(generer.ErreurGeneration):
+            generer.generer_html(self.cms, img_dir=self.img_dir)
+        apres = (self.cms / "index.html").read_bytes() if (self.cms / "index.html").exists() else None
+        self.assertEqual(avant, apres)
 
     def test_cli_code_sortie_erreur(self) -> None:
         res = subprocess.run(

@@ -161,6 +161,20 @@ content:
             type: text
             description: 500 caractères au plus
             required: true
+          - name: photo
+            label: Ta photo (facultative)
+            type: image
+            description: Laisse vide pour ne pas afficher de photo. Les photos verticales du téléphone sont acceptées.
+            options:
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+          - name: photo_alt
+            label: Description de la photo
+            type: string
+            description: Courte phrase décrivant la photo, par exemple « Jérémy dans son atelier » (500 caractères au plus)
 
   - name: galerie
     label: Galerie des réalisations

@@ -117,6 +117,7 @@ dialog p{color:var(--os);text-align:center;margin:10px 0 0;font-weight:500}
 /* Jeremy */
 .jeremy{display:grid;gap:30px;align-items:center}
 @media (min-width:760px){.jeremy{grid-template-columns:240px 1fr}}
+.jeremy img.portrait{width:100%;max-width:340px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:12px;margin:0 0 22px;box-shadow:none;display:block}
 .jeremy img{width:150px;height:150px;border-radius:50%;margin:0 auto;box-shadow:0 0 0 6px var(--noir),0 0 0 8px var(--brique)}
 
 /* Contact */
@@ -288,7 +289,7 @@ html:has(dialog[open]){overflow:hidden}
 <section id="jeremy" style="padding-top:0">
   <div class="conteneur jeremy">
     <img src="img/logo.jpg" alt="Logo Les Selles de Jerem" width="150" height="150" loading="lazy">
-    <div>
+    <div>{{ARTISAN_PHOTO}}
       <p class="surtitre">{{ARTISAN_SURTITRE}}</p>
       <h2>{{ARTISAN_TITRE}}</h2>
       <!-- À COMPLÉTER par Jeremy si besoin : parcours, depuis quand, photo de lui ou de l'atelier. Aucun avis client affiché tant qu'il n'y en a pas de vrais. -->
