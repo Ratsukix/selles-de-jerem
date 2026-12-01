@@ -1,0 +1,7 @@
+# Fichiers de fabrication du site : non publiés sur selledejerem.fr
+exclude:
+  - modele
+  - contenu
+  - scripts
+  - tests
+  - LISEZ-MOI.md

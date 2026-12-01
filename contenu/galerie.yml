@@ -1,0 +1,61 @@
+pieces:
+- titre: KTM 1290 Superduke
+  descriptif: Confort et design, broderie marque, ruche asymétrique, matière spéciale moto.
+  format: haute
+  photos:
+  - img/ktm-1.jpg
+  - img/ktm-2.jpg
+  alt: Selle de KTM 1290 Superduke, logo KTM brodé, bande blanche et ruche asymétrique
+- titre: Suzuki TLS 1000
+  descriptif: Mousse confort, 3 matières spéciales moto, broderie.
+  format: normal
+  photos:
+  - img/tls-a-1.jpg
+  - img/tls-a-2.jpg
+  alt: Selle de Suzuki TLS 1000 avec logo Suzuki rouge brodé
+- titre: Husqvarna TE450
+  descriptif: Rabaissement au maximum, matières spéciales moto-cross.
+  format: normal
+  photos:
+  - img/husqvarna-1.jpg
+  - img/husqvarna-2.jpg
+  alt: Selle de Husqvarna TE450 rouge et noire à nervures
+- titre: GSXF
+  descriptif: Confort Bultex, broderie, design sur mesure, 3 matières spéciales moto.
+  format: large
+  photos:
+  - img/gsxf.jpg
+  alt: Selle de GSXF noire en nid d'abeille, logo GSXF brodé
+  aria_label: 'Agrandir : Suzuki GSXF'
+- titre: Suzuki 1000 TLS
+  descriptif: Confort et design avec broderie, 3 matières spéciales moto.
+  format: normal
+  photos:
+  - img/tls-b-1.jpg
+  - img/tls-b-2.jpg
+  alt: Deuxième selle de Suzuki TLS 1000, logo rouge brodé et surpiqûres rouges
+  aria_label: 'Agrandir : Suzuki TLS 1000, deuxième selle'
+- titre: Zontes 125
+  descriptif: Selle de scooter, surpiqûres rouges en nid d'abeille.
+  format: normal
+  photos:
+  - img/zontes-1.jpg
+  - img/zontes-2.jpg
+  alt: Selle de scooter Zontes 125, surpiqûres rouges en nid d'abeille
+  aria_label: 'Agrandir : scooter Zontes 125'
+- titre: MT07
+  descriptif: Mon design, réalisé chez mon ancien employeur.
+  format: large
+  photos:
+  - img/mt07.jpg
+  alt: Selle de MT07 en deux parties, noire et rouge
+  aria_label: 'Agrandir : Yamaha MT07'
+- titre: Honda CR 125
+  descriptif: Surpiqûres rouges en losanges.
+  format: large
+  photos:
+  - img/cr125.jpg
+  alt: Selle de Honda CR 125 noire, surpiqûres rouges en losanges
+appel:
+  titre: La prochaine, c'est la tienne ?
+  texte: Dis-moi quelle moto tu as et l'idée que tu as en tête.

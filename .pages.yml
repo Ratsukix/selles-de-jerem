@@ -1,0 +1,232 @@
+media:
+  input: img
+  output: img
+  categories:
+    - image
+  rename: safe
+
+content:
+  - name: accueil
+    label: Page d'accueil
+    type: file
+    path: contenu/accueil.yml
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: heros
+        label: En-tête de la page
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+            description: 120 caractères au plus
+            required: true
+          - name: titre
+            label: Grand titre
+            type: string
+            description: 120 caractères au plus
+            required: true
+          - name: texte
+            label: Texte de présentation
+            type: text
+            description: 500 caractères au plus
+            required: true
+
+      - name: points_forts
+        label: Points forts (3 maximum conseillés)
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            description: 120 caractères au plus
+            required: true
+          - name: texte
+            label: Texte
+            type: string
+            description: 500 caractères au plus
+            required: true
+
+      - name: realisations
+        label: Section Réalisations
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+            description: 120 caractères au plus
+          - name: titre
+            label: Titre
+            type: string
+            description: 120 caractères au plus
+            required: true
+          - name: chapo
+            label: Texte d'introduction
+            type: text
+            description: 500 caractères au plus
+
+      - name: avant_apres
+        label: Section Avant / après
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+            description: 120 caractères au plus
+          - name: titre
+            label: Titre
+            type: string
+            description: 120 caractères au plus
+            required: true
+          - name: chapo
+            label: Texte d'introduction
+            type: text
+            description: 500 caractères au plus
+          - name: avant_photo
+            label: Photo « Avant »
+            type: image
+            required: true
+          - name: avant_alt
+            label: Description de la photo « Avant »
+            type: string
+            description: 500 caractères au plus
+          - name: avant_legende
+            label: Étiquette « Avant »
+            type: string
+            description: 120 caractères au plus
+          - name: apres_photo
+            label: Photo « Après »
+            type: image
+            required: true
+          - name: apres_alt
+            label: Description de la photo « Après »
+            type: string
+            description: 500 caractères au plus
+          - name: apres_legende
+            label: Étiquette « Après »
+            type: string
+            description: 120 caractères au plus
+
+      - name: prestations
+        label: Section Prestations
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+            description: 120 caractères au plus
+          - name: titre
+            label: Titre
+            type: string
+            description: 120 caractères au plus
+            required: true
+          - name: chapo
+            label: Texte d'introduction
+            type: text
+            description: 500 caractères au plus
+          - name: liste
+            label: Liste des prestations
+            type: object
+            list: true
+            fields:
+              - name: titre
+                label: Nom de la prestation
+                type: string
+                description: 120 caractères au plus
+                required: true
+              - name: descriptif
+                label: Descriptif (facultatif)
+                type: text
+                description: 500 caractères au plus
+
+      - name: artisan
+        label: Section L'artisan
+        type: object
+        fields:
+          - name: surtitre
+            label: Surtitre
+            type: string
+            description: 120 caractères au plus
+          - name: titre
+            label: Titre
+            type: string
+            description: 120 caractères au plus
+            required: true
+          - name: texte
+            label: Texte de présentation
+            type: text
+            description: 500 caractères au plus
+            required: true
+
+  - name: galerie
+    label: Galerie des réalisations
+    type: file
+    path: contenu/galerie.yml
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: pieces
+        label: Pièces de la galerie
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre de la selle
+            type: string
+            description: 120 caractères au plus
+            required: true
+          - name: descriptif
+            label: Descriptif
+            type: text
+            description: 500 caractères au plus
+          - name: format
+            label: Taille de la carte
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: haute
+                  label: Grande verticale
+                - value: large
+                  label: Grande horizontale
+          - name: photos
+            label: Photos (1 à 6)
+            type: image
+            description: La 1re photo sert de couverture.
+            required: true
+            options:
+              multiple:
+                min: 1
+                max: 6
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+          - name: alt
+            label: Description de la 1re photo
+            type: string
+            description: Courte phrase décrivant la photo (500 caractères au plus)
+
+      - name: appel
+        label: Carte d'appel en fin de galerie
+        type: object
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            description: 120 caractères au plus
+            required: true
+          - name: texte
+            label: Texte
+            type: text
+            description: 500 caractères au plus
+            required: true

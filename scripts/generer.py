@@ -1,0 +1,429 @@
+#!/usr/bin/env python3
+"""Génère index.html à partir du modèle et des fichiers YAML."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import os
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+try:
+    import yaml as _pyyaml
+except ImportError:
+    _pyyaml = None
+
+
+MAX_TITRE = 120
+MAX_DESCRIPTIF = 500
+FORMATS_VALIDES = {"normal", "haute", "large"}
+
+
+class ErreurGeneration(Exception):
+    """Erreur métier ou de validation lors de la génération."""
+
+
+def _dequoter(val: str) -> str:
+    val = val.strip()
+    if len(val) >= 2 and val[0] == "'" and val[-1] == "'":
+        return val[1:-1].replace("''", "'")
+    if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+        return (
+            val[1:-1]
+            .replace('\\"', '"')
+            .replace("\\n", "\n")
+            .replace("\\\\", "\\")
+        )
+    return val
+
+
+def _parser_yaml_simple(texte: str) -> Any:
+    """Lecteur YAML minimaliste de secours (mappings, listes, scalaires)."""
+    lignes: list[tuple[int, str]] = []
+    for brut in texte.splitlines():
+        sans_tab = brut.replace("\t", "  ")
+        strip = sans_tab.lstrip(" ")
+        if not strip or strip.startswith("#"):
+            continue
+        indent = len(sans_tab) - len(strip)
+        lignes.append((indent, strip))
+
+    if not lignes:
+        return {}
+
+    def parse_bloc(idx: int, min_indent: int) -> tuple[Any, int]:
+        if idx >= len(lignes):
+            return {}, idx
+        indent0, contenu0 = lignes[idx]
+        if contenu0.startswith("- ") or contenu0 == "-":
+            return parse_liste(idx, indent0)
+        return parse_dict(idx, indent0)
+
+    def parse_liste(idx: int, indent_liste: int) -> tuple[list[Any], int]:
+        resultat: list[Any] = []
+        while idx < len(lignes):
+            indent, contenu = lignes[idx]
+            if indent < indent_liste or not (contenu.startswith("- ") or contenu == "-"):
+                break
+            if indent > indent_liste:
+                raise ErreurGeneration(f"Indentation YAML invalide près de : {contenu}")
+            reste = contenu[2:].strip() if contenu.startswith("- ") else ""
+            idx += 1
+            if not reste:
+                if idx < len(lignes) and lignes[idx][0] > indent_liste:
+                    val, idx = parse_bloc(idx, lignes[idx][0])
+                    resultat.append(val)
+                else:
+                    resultat.append(None)
+            elif ":" in reste and not reste.startswith(("'", '"')):
+                cle, _, val_str = reste.partition(":")
+                item: dict[str, Any] = {}
+                val_str = val_str.strip()
+                if val_str:
+                    item[_dequoter(cle)] = _dequoter(val_str)
+                elif idx < len(lignes) and (
+                    lignes[idx][0] > indent_liste
+                    or (lignes[idx][0] == indent_liste and lignes[idx][1].startswith("- "))
+                ):
+                    sous, idx = parse_bloc(idx, lignes[idx][0])
+                    item[_dequoter(cle)] = sous
+                else:
+                    item[_dequoter(cle)] = ""
+                if idx < len(lignes) and lignes[idx][0] > indent_liste and not lignes[idx][1].startswith("- "):
+                    suite, idx = parse_dict(idx, lignes[idx][0])
+                    item.update(suite)
+                resultat.append(item)
+            else:
+                resultat.append(_dequoter(reste))
+        return resultat, idx
+
+    def parse_dict(idx: int, indent_dict: int) -> tuple[dict[str, Any], int]:
+        resultat: dict[str, Any] = {}
+        while idx < len(lignes):
+            indent, contenu = lignes[idx]
+            if indent < indent_dict:
+                break
+            if indent > indent_dict:
+                raise ErreurGeneration(f"Indentation YAML invalide près de : {contenu}")
+            if contenu.startswith("- "):
+                break
+            if ":" not in contenu:
+                raise ErreurGeneration(f"Syntaxe YAML invalide : {contenu}")
+            cle, _, val_str = contenu.partition(":")
+            cle = _dequoter(cle)
+            val_str = val_str.strip()
+            idx += 1
+            if val_str:
+                resultat[cle] = _dequoter(val_str)
+            elif idx < len(lignes) and (
+                lignes[idx][0] > indent_dict
+                or (lignes[idx][0] == indent_dict and (lignes[idx][1].startswith("- ") or lignes[idx][1] == "-"))
+            ):
+                sous, idx = parse_bloc(idx, lignes[idx][0])
+                resultat[cle] = sous
+            else:
+                resultat[cle] = ""
+        return resultat, idx
+
+    obj, _ = parse_bloc(0, lignes[0][0])
+    return obj
+
+
+def charger_yaml(chemin: Path) -> Any:
+    """Charge un fichier YAML avec PyYAML ou le lecteur de secours."""
+    if not chemin.is_file():
+        raise ErreurGeneration(f"Fichier introuvable : {chemin}")
+    try:
+        texte = chemin.read_text(encoding="utf-8")
+    except OSError as exc:
+        raise ErreurGeneration(f"Impossible de lire {chemin} : {exc}") from exc
+
+    if _pyyaml is not None:
+        try:
+            donnees = _pyyaml.safe_load(texte)
+        except _pyyaml.YAMLError as exc:
+            raise ErreurGeneration(f"YAML invalide dans {chemin.name} : {exc}") from exc
+    else:
+        donnees = _parser_yaml_simple(texte)
+
+    if not isinstance(donnees, dict):
+        raise ErreurGeneration(f"Le fichier {chemin.name} doit contenir un objet YAML.")
+    return donnees
+
+
+def esc_texte(val: Any) -> str:
+    """Échappe &, <, > dans les textes en laissant les apostrophes intactes."""
+    return html.escape(str(val), quote=False)
+
+
+def esc_attr(val: Any) -> str:
+    """Échappe &, <, >, " dans les attributs HTML en laissant ' intact."""
+    return html.escape(str(val), quote=False).replace('"', "&quot;")
+
+
+def verifier_longueur(val: str, maximum: int, nom_champ: str) -> str:
+    """Vérifie qu'un texte ne dépasse pas la longueur maximale autorisée."""
+    if len(val) > maximum:
+        raise ErreurGeneration(
+            f"Le champ « {nom_champ} » dépasse {maximum} caractères ({len(val)})."
+        )
+    return val
+
+
+def normaliser_chemin_photo(chemin_brut: str) -> str:
+    """Normalise un chemin photo (retire un éventuel '/' initial)."""
+    return str(chemin_brut).strip().lstrip("/")
+
+
+def verifier_photo(chemin_rel: str, img_dir: Path, contexte: str) -> str:
+    """Vérifie qu'une photo existe dans le dossier img/."""
+    rel = normaliser_chemin_photo(chemin_rel)
+    if not rel:
+        raise ErreurGeneration(f"Chemin de photo vide ({contexte}).")
+    if rel.startswith("img/"):
+        cible = img_dir / rel[4:]
+    else:
+        cible = img_dir / rel
+        rel = f"img/{rel}"
+    if not cible.is_file():
+        raise ErreurGeneration(f"Photo introuvable dans img/ : {rel} ({contexte}).")
+    return rel
+
+
+def generer_html(
+    base_cms: Path,
+    img_dir: Path | None = None,
+    sortie: Path | None = None,
+    verifier_seulement: bool = False,
+) -> Path:
+    """Valide les données, génère le HTML et l'écrit atomiquement."""
+    modele_path = base_cms / "modele" / "index.html"
+    accueil_path = base_cms / "contenu" / "accueil.yml"
+    galerie_path = base_cms / "contenu" / "galerie.yml"
+
+    if img_dir is None:
+        img_dir = base_cms / "img" if (base_cms / "img").is_dir() else base_cms.parent / "img"
+    if sortie is None:
+        sortie = base_cms / "index.html"
+
+    if not modele_path.is_file():
+        raise ErreurGeneration(f"Modèle introuvable : {modele_path}")
+    try:
+        modele = modele_path.read_bytes().decode("utf-8")
+    except OSError as exc:
+        raise ErreurGeneration(f"Impossible de lire le modèle : {exc}") from exc
+
+    accueil = charger_yaml(accueil_path)
+    galerie = charger_yaml(galerie_path)
+
+    # Validation & préparation des blocs d'accueil
+    heros = accueil.get("heros") or {}
+    if not isinstance(heros, dict):
+        raise ErreurGeneration("Section « heros » invalide dans accueil.yml.")
+    heros_surtitre = verifier_longueur(str(heros.get("surtitre", "")).strip(), MAX_TITRE, "heros.surtitre")
+    heros_titre = verifier_longueur(str(heros.get("titre", "")).strip(), MAX_TITRE, "heros.titre")
+    heros_texte = verifier_longueur(str(heros.get("texte", "")).strip(), MAX_DESCRIPTIF, "heros.texte")
+    if not heros_titre:
+        raise ErreurGeneration("Le titre principal (heros.titre) ne peut pas être vide.")
+
+    points_raw = accueil.get("points_forts") or []
+    if not isinstance(points_raw, list):
+        raise ErreurGeneration("Section « points_forts » invalide dans accueil.yml.")
+    lignes_points: list[str] = []
+    for idx, pt in enumerate(points_raw, 1):
+        if not isinstance(pt, dict):
+            continue
+        t = str(pt.get("titre", "")).strip()
+        txt = str(pt.get("texte", "")).strip()
+        if not t:
+            print(f"Avertissement : point fort #{idx} ignoré (titre vide).", file=sys.stderr)
+            continue
+        verifier_longueur(t, MAX_TITRE, f"points_forts[{idx}].titre")
+        verifier_longueur(txt, MAX_DESCRIPTIF, f"points_forts[{idx}].texte")
+        lignes_points.append(f"    <li><b>{esc_texte(t)}</b><span>{esc_texte(txt)}</span></li>")
+    if not lignes_points:
+        raise ErreurGeneration("Aucun point fort valide dans accueil.yml.")
+
+    real = accueil.get("realisations") or {}
+    if not isinstance(real, dict):
+        raise ErreurGeneration("Section « realisations » invalide dans accueil.yml.")
+    real_surtitre = verifier_longueur(str(real.get("surtitre", "")).strip(), MAX_TITRE, "realisations.surtitre")
+    real_titre = verifier_longueur(str(real.get("titre", "")).strip(), MAX_TITRE, "realisations.titre")
+    real_chapo = verifier_longueur(str(real.get("chapo", "")).strip(), MAX_DESCRIPTIF, "realisations.chapo")
+
+    avap = accueil.get("avant_apres") or {}
+    if not isinstance(avap, dict):
+        raise ErreurGeneration("Section « avant_apres » invalide dans accueil.yml.")
+    avap_surtitre = verifier_longueur(str(avap.get("surtitre", "")).strip(), MAX_TITRE, "avant_apres.surtitre")
+    avap_titre = verifier_longueur(str(avap.get("titre", "")).strip(), MAX_TITRE, "avant_apres.titre")
+    avap_chapo = verifier_longueur(str(avap.get("chapo", "")).strip(), MAX_DESCRIPTIF, "avant_apres.chapo")
+    avap_avant_photo = verifier_photo(str(avap.get("avant_photo", "")), img_dir, "avant_apres.avant_photo")
+    avap_avant_alt = verifier_longueur(str(avap.get("avant_alt", "")).strip(), MAX_DESCRIPTIF, "avant_apres.avant_alt")
+    avap_avant_leg = verifier_longueur(str(avap.get("avant_legende", "")).strip(), MAX_TITRE, "avant_apres.avant_legende")
+    avap_apres_photo = verifier_photo(str(avap.get("apres_photo", "")), img_dir, "avant_apres.apres_photo")
+    avap_apres_alt = verifier_longueur(str(avap.get("apres_alt", "")).strip(), MAX_DESCRIPTIF, "avant_apres.apres_alt")
+    avap_apres_leg = verifier_longueur(str(avap.get("apres_legende", "")).strip(), MAX_TITRE, "avant_apres.apres_legende")
+
+    presta = accueil.get("prestations") or {}
+    if not isinstance(presta, dict):
+        raise ErreurGeneration("Section « prestations » invalide dans accueil.yml.")
+    presta_surtitre = verifier_longueur(str(presta.get("surtitre", "")).strip(), MAX_TITRE, "prestations.surtitre")
+    presta_titre = verifier_longueur(str(presta.get("titre", "")).strip(), MAX_TITRE, "prestations.titre")
+    presta_chapo = verifier_longueur(str(presta.get("chapo", "")).strip(), MAX_DESCRIPTIF, "prestations.chapo")
+    presta_liste_raw = presta.get("liste") or []
+    if not isinstance(presta_liste_raw, list):
+        raise ErreurGeneration("Champ « prestations.liste » invalide dans accueil.yml.")
+    lignes_presta: list[str] = []
+    for idx, pr in enumerate(presta_liste_raw, 1):
+        if not isinstance(pr, dict):
+            continue
+        t = str(pr.get("titre", "")).strip()
+        desc = str(pr.get("descriptif", "") or "").strip()
+        if not t:
+            print(f"Avertissement : prestation #{idx} ignorée (titre vide).", file=sys.stderr)
+            continue
+        verifier_longueur(t, MAX_TITRE, f"prestations.liste[{idx}].titre")
+        verifier_longueur(desc, MAX_DESCRIPTIF, f"prestations.liste[{idx}].descriptif")
+        if desc:
+            lignes_presta.append(f"      <article><h3>{esc_texte(t)}</h3><p>{esc_texte(desc)}</p></article>")
+        else:
+            lignes_presta.append(f"      <article><h3>{esc_texte(t)}</h3></article>")
+    if not lignes_presta:
+        raise ErreurGeneration("Aucune prestation valide dans accueil.yml.")
+
+    artisan = accueil.get("artisan") or {}
+    if not isinstance(artisan, dict):
+        raise ErreurGeneration("Section « artisan » invalide dans accueil.yml.")
+    art_surtitre = verifier_longueur(str(artisan.get("surtitre", "")).strip(), MAX_TITRE, "artisan.surtitre")
+    art_titre = verifier_longueur(str(artisan.get("titre", "")).strip(), MAX_TITRE, "artisan.titre")
+    art_texte = verifier_longueur(str(artisan.get("texte", "")).strip(), MAX_DESCRIPTIF, "artisan.texte")
+
+    # Validation & rendu de la galerie
+    pieces_raw = galerie.get("pieces") or []
+    if not isinstance(pieces_raw, list):
+        raise ErreurGeneration("Section « pieces » invalide dans galerie.yml.")
+    blocs_pieces: list[str] = []
+    for idx, piece in enumerate(pieces_raw, 1):
+        if not isinstance(piece, dict):
+            continue
+        t = str(piece.get("titre", "")).strip()
+        if not t:
+            print(f"Avertissement : pièce #{idx} ignorée (titre vide).", file=sys.stderr)
+            continue
+        verifier_longueur(t, MAX_TITRE, f"pieces[{idx}].titre")
+        desc = verifier_longueur(str(piece.get("descriptif", "") or "").strip(), MAX_DESCRIPTIF, f"pieces[{idx}].descriptif")
+        fmt = str(piece.get("format", "normal") or "normal").strip()
+        if fmt not in FORMATS_VALIDES:
+            raise ErreurGeneration(f"Format invalide « {fmt} » pour la pièce « {t} » (normal, haute ou large).")
+        photos_raw = piece.get("photos")
+        if not isinstance(photos_raw, list) or not photos_raw:
+            raise ErreurGeneration(f"La pièce « {t} » doit contenir au moins une photo.")
+        if len(photos_raw) > 6:
+            raise ErreurGeneration(f"La pièce « {t} » contient trop de photos (maximum 6).")
+        photos = [verifier_photo(str(p), img_dir, f"pièce « {t} »") for p in photos_raw]
+        alt = verifier_longueur(str(piece.get("alt", "") or "").strip(), MAX_DESCRIPTIF, f"pieces[{idx}].alt")
+        aria = str(piece.get("aria_label") or f"Agrandir : {t}").strip()
+
+        classe = "piece" if fmt == "normal" else f"piece {fmt}"
+        lignes_p = [
+            f'      <button class="{classe}" data-photos="{esc_attr(",".join(photos))}" aria-label="{esc_attr(aria)}">'
+        ]
+        if len(photos) > 1:
+            lignes_p.append(f'        <span class="nb">{len(photos)} photos</span>')
+        lignes_p.append(f'        <img src="{esc_attr(photos[0])}" loading="lazy" alt="{esc_attr(alt)}">')
+        lignes_p.append(
+            f'        <span class="legende"><strong>{esc_texte(t)}</strong><small>{esc_texte(desc)}</small></span>'
+        )
+        lignes_p.append("      </button>")
+        blocs_pieces.append("\r\n".join(lignes_p))
+
+    if not blocs_pieces:
+        raise ErreurGeneration("Aucune pièce valide dans galerie.yml.")
+
+    appel = galerie.get("appel") or {}
+    if not isinstance(appel, dict):
+        raise ErreurGeneration("Section « appel » invalide dans galerie.yml.")
+    appel_titre = verifier_longueur(str(appel.get("titre", "")).strip(), MAX_TITRE, "appel.titre")
+    appel_texte = verifier_longueur(str(appel.get("texte", "")).strip(), MAX_DESCRIPTIF, "appel.texte")
+
+    # Remplacement des repères
+    remplacements = {
+        "{{HEROS_SURTITRE}}": esc_texte(heros_surtitre),
+        "{{HEROS_TITRE}}": esc_texte(heros_titre),
+        "{{HEROS_TEXTE}}": esc_texte(heros_texte),
+        "{{POINTS_FORTS}}": "\r\n".join(lignes_points),
+        "{{REALISATIONS_SURTITRE}}": esc_texte(real_surtitre),
+        "{{REALISATIONS_TITRE}}": esc_texte(real_titre),
+        "{{REALISATIONS_CHAPO}}": esc_texte(real_chapo),
+        "{{GALERIE_PIECES}}": "\r\n".join(blocs_pieces),
+        "{{APPEL_TITRE}}": esc_texte(appel_titre),
+        "{{APPEL_TEXTE}}": esc_texte(appel_texte),
+        "{{AVAP_SURTITRE}}": esc_texte(avap_surtitre),
+        "{{AVAP_TITRE}}": esc_texte(avap_titre),
+        "{{AVAP_CHAPO}}": esc_texte(avap_chapo),
+        "{{AVAP_AVANT_PHOTO}}": esc_attr(avap_avant_photo),
+        "{{AVAP_AVANT_ALT}}": esc_attr(avap_avant_alt),
+        "{{AVAP_AVANT_LEGENDE}}": esc_texte(avap_avant_leg),
+        "{{AVAP_APRES_PHOTO}}": esc_attr(avap_apres_photo),
+        "{{AVAP_APRES_ALT}}": esc_attr(avap_apres_alt),
+        "{{AVAP_APRES_LEGENDE}}": esc_texte(avap_apres_leg),
+        "{{PRESTATIONS_SURTITRE}}": esc_texte(presta_surtitre),
+        "{{PRESTATIONS_TITRE}}": esc_texte(presta_titre),
+        "{{PRESTATIONS_CHAPO}}": esc_texte(presta_chapo),
+        "{{PRESTATIONS_LISTE}}": "\r\n".join(lignes_presta),
+        "{{ARTISAN_SURTITRE}}": esc_texte(art_surtitre),
+        "{{ARTISAN_TITRE}}": esc_texte(art_titre),
+        "{{ARTISAN_TEXTE}}": esc_texte(art_texte),
+    }
+
+    resultat = modele
+    for repere, valeur in remplacements.items():
+        if repere not in resultat:
+            raise ErreurGeneration(f"Repère manquant dans modele/index.html : {repere}")
+        resultat = resultat.replace(repere, valeur)
+
+    if verifier_seulement:
+        return sortie
+
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".index-", suffix=".tmp", dir=str(sortie.parent))
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(resultat.encode("utf-8"))
+        os.replace(tmp_name, sortie)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+    return sortie
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Génère index.html depuis modele/ et contenu/.")
+    parser.add_argument("action", nargs="?", choices=["selftest"], help="Optionnel : selftest")
+    parser.add_argument("--verifier", action="store_true", help="Valide sans écrire index.html")
+    args = parser.parse_args()
+
+    if args.action == "selftest":
+        import subprocess
+        test_file = Path(__file__).resolve().parent.parent / "tests" / "test_cms.py"
+        res = subprocess.run([sys.executable, str(test_file)], check=False)
+        sys.exit(res.returncode)
+
+    base_cms = Path(__file__).resolve().parent.parent
+    try:
+        cible = generer_html(base_cms, verifier_seulement=args.verifier)
+        if args.verifier:
+            print("Vérification réussie : aucune erreur détectée.")
+        else:
+            print(f"Page générée avec succès : {cible}")
+    except ErreurGeneration as exc:
+        print(f"Erreur : {exc}", file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

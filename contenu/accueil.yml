@@ -1,0 +1,42 @@
+heros:
+  surtitre: Sellerie moto · Montbellet (71)
+  titre: Une selle à ton image, faite pour ton véhicule
+  texte: 'Confort, design et broderie : chaque selle est pensée sur mesure, moto, quad et autres véhicules. Envoi partout en France et dans le monde.'
+points_forts:
+- titre: Confort
+  texte: Une mousse adaptée à ta morphologie
+- titre: Matières moto
+  texte: Matière spécifique à l'utilisation extérieure sur tout type de terrain
+- titre: Broderie
+  texte: Marque ou logo brodé, design sur mesure
+realisations:
+  surtitre: Réalisations
+  titre: Sorties de l'atelier
+  chapo: Route, roadster, moto-cross ou scooter. Touche une photo pour l'agrandir.
+avant_apres:
+  surtitre: Avant / après
+  titre: La 103 MPX d'un ami
+  chapo: Une vieille selle usée qui repart pour un tour.
+  avant_photo: img/mpx-avant.jpg
+  avant_alt: 'Avant : selle de 103 MPX usée et abîmée'
+  avant_legende: Avant
+  apres_photo: img/mpx-apres.jpg
+  apres_alt: 'Après : la même selle refaite'
+  apres_legende: Après
+prestations:
+  surtitre: Prestations
+  titre: Ce que je fais
+  chapo: Moto, quad, cyclomoteur. Uniquement sur rendez-vous.
+  liste:
+  - titre: Selle confort complète
+    descriptif: ''
+  - titre: Confort
+    descriptif: ''
+  - titre: Housse
+    descriptif: ''
+  - titre: Réparation
+    descriptif: ''
+artisan:
+  surtitre: L'artisan
+  titre: Moi, c'est Jeremy
+  texte: Je réalise tes selles à Montbellet, en Saône-et-Loire, et je les envoie partout en France et dans le monde. Tu as un projet moto ? Contacte-moi !

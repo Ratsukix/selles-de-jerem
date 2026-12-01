@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Selles de Jerem | Selles moto sur mesure, Montbellet (71)</title>
+<meta name="description" content="Selles moto sur mesure à Montbellet (71) : confort, broderie, matières spéciales moto, rabaissement. Envoi partout en France et dans le monde, uniquement sur rendez-vous.">
+<link rel="stylesheet" href="polices/polices.css">
+<style>
+:root{
+  --noir:#0e0c0b; --anthracite:#191614; --cuir:#231e1b;
+  --rouge:#c23a2e; --brique:#a4503f; --or:#b89a5e; --os:#efe7d6; --texte:#d9d0c1; --doux:#a79c8a;
+  --titre:"Cinzel",Georgia,"Times New Roman",serif;
+  --corps:"Karla",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--noir);color:var(--texte);font:17px/1.6 var(--corps)}
+img{max-width:100%;display:block}
+a{color:var(--os)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--os);outline-offset:3px}
+h1,h2,h3{font-family:var(--titre);color:var(--os);font-weight:700;letter-spacing:.03em;line-height:1.15;margin:0}
+h2{font-size:clamp(1.8rem,5vw,3rem)}
+.conteneur{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.surtitre{display:inline-flex;align-items:center;gap:12px;color:var(--or);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
+.chapo{color:var(--doux);max-width:38em;margin:14px 0 40px;font-size:1.08rem}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.7em 1.6em;border-radius:6px;font-weight:700;text-decoration:none;background:var(--rouge);color:#fff;border:0;outline:1.5px dashed rgba(255,255,255,.55);outline-offset:-6px;transition:background .15s}
+.bouton:hover{background:#d84a3d}
+.bouton.clair{background:rgba(14,12,11,.45);color:var(--os);outline:0;border:1.5px solid rgba(239,231,214,.55)}
+.bouton.clair:hover{background:rgba(239,231,214,.14)}
+
+/* Barre du haut */
+.barre{position:sticky;top:0;z-index:5;background:rgba(14,12,11,.92);border-bottom:1px solid #2a2421}
+.barre .conteneur{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titre);font-weight:700;color:var(--os);font-size:1rem;white-space:nowrap}
+.marque img{width:40px;height:40px;border-radius:50%}
+.barre nav{display:flex;gap:22px;font-weight:500}
+.barre nav a{text-decoration:none;color:var(--texte)}
+.barre nav a:hover{color:#fff}
+@media (max-width:640px){.barre nav a:not(:last-child){display:none}}
+
+/* Promo */
+.promo{background:var(--brique);color:#fff;text-align:center;padding:9px 16px;font-weight:500}
+.promo b{font-weight:700}
+
+/* Héros */
+.heros{position:relative;display:grid;padding:0;overflow:hidden;background:var(--noir)}
+.heros>img{width:100%;height:34svh;object-fit:cover;object-position:50% 58%}
+.heros .conteneur{position:relative;z-index:2;width:100%;padding-top:26px;padding-bottom:40px}
+.heros h1{font-size:clamp(2.1rem,6vw,4.6rem)}
+.heros p.texte{max-width:33em;font-size:1.16rem;color:var(--os);margin:16px 0 26px}
+.heros .actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (min-width:900px){
+  .heros{align-items:center;min-height:calc(100svh - 60px)}
+  .heros>img{position:absolute;top:0;bottom:0;right:0;left:44%;width:56%;height:100%;object-position:50% 50%}
+  .heros::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--noir) 44%,rgba(14,12,11,.55) 58%,transparent 76%)}
+  .heros .conteneur{padding-top:0;padding-bottom:0}
+  .heros .bloc{max-width:600px}
+}
+
+/* Points forts */
+.points{background:var(--anthracite);padding:0}
+.points ul{list-style:none;margin:0;padding:30px 0;display:grid;gap:22px 30px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.points li{border-left:2px dashed var(--rouge);padding-left:14px}
+.points b{display:block;color:var(--os);font-family:var(--titre);font-size:1.02rem;margin-bottom:2px}
+.points span{color:var(--doux);font-size:.97rem}
+
+/* Galerie */
+.galerie{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.piece{position:relative;padding:0;border:0;background:var(--cuir);color:inherit;font:inherit;text-align:left;cursor:zoom-in;border-radius:8px;overflow:hidden;display:block;width:100%}
+.piece img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .4s ease}
+.piece:hover img{transform:scale(1.04)}
+.piece.large,.piece.haute,.appel{grid-column:1/-1}
+.piece.haute img{aspect-ratio:4/5}
+.piece.large img{aspect-ratio:16/9}
+.legende{display:block;padding:12px 14px 15px}
+.legende strong{display:block;font-family:var(--titre);color:var(--os);font-size:1.03rem;line-height:1.25;margin-bottom:3px}
+.legende small{color:var(--doux);font-size:.9rem;line-height:1.4;display:block}
+.appel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;background:var(--brique);color:#fff;border-radius:8px;padding:30px 28px;outline:1.5px dashed rgba(255,255,255,.5);outline-offset:-8px}
+.appel h3{color:#fff;font-size:clamp(1.3rem,3vw,1.8rem)}
+.appel p{margin:0}
+.appel .bouton{background:var(--noir)}
+.nb{position:absolute;top:10px;right:10px;z-index:1;background:rgba(14,12,11,.75);color:var(--os);font-size:.76rem;padding:2px 8px;border-radius:4px}
+@media (min-width:760px){
+  .galerie{grid-template-columns:repeat(12,1fr)}
+  .piece{grid-column:span 3}
+  .piece.haute{grid-column:span 6;grid-row:span 2}
+  .piece.haute img{aspect-ratio:auto;height:calc(100% - 92px);min-height:560px}
+  .piece.large,.appel{grid-column:span 6}
+  .piece.large img{aspect-ratio:3/2}
+}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92svh;overflow:visible}
+dialog::backdrop{background:rgba(5,4,3,.93)}
+.defile{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;max-height:82svh}
+.defile img{scroll-snap-align:center;max-height:82svh;max-width:90vw;width:auto;border-radius:6px;flex:none}
+dialog p{color:var(--os);text-align:center;margin:10px 0 0;font-weight:500}
+.fermer{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid var(--os);background:rgba(14,12,11,.8);color:#fff;font-size:1.5rem;cursor:pointer}
+
+/* Avant / après */
+.avap{background:var(--anthracite)}
+.avap .duo{display:grid;gap:36px;align-items:center}
+@media (min-width:860px){.avap .duo{grid-template-columns:1fr 1fr}}
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paire figure{position:relative;margin:0}
+.paire img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.paire figcaption{position:absolute;bottom:10px;left:10px;background:rgba(14,12,11,.85);color:#fff;padding:2px 10px;border-radius:4px;font-size:.84rem;font-weight:700}
+
+/* Prestations */
+.presta{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.presta article{position:relative;background:var(--cuir);border-radius:8px;padding:26px 22px}
+.presta article::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(184,154,94,.38);border-radius:5px;pointer-events:none}
+.presta h3{font-size:1.08rem;margin-bottom:8px}
+.presta p{margin:0;color:var(--doux)}
+
+/* Jeremy */
+.jeremy{display:grid;gap:30px;align-items:center}
+@media (min-width:760px){.jeremy{grid-template-columns:240px 1fr}}
+.jeremy img{width:150px;height:150px;border-radius:50%;margin:0 auto;box-shadow:0 0 0 6px var(--noir),0 0 0 8px var(--brique)}
+
+/* Contact */
+.contact{background:linear-gradient(180deg,var(--noir),#1d100d);text-align:center}
+.contact .surtitre{justify-content:center}
+.contact .chapo{margin-left:auto;margin-right:auto}
+.contact .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:34px}
+.infos{list-style:none;padding:0;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;color:var(--doux)}
+.infos b{color:var(--os)}
+
+/* Devis */
+.devis{display:grid;gap:16px;max-width:640px;margin:0 auto 34px;text-align:left}
+@media (min-width:620px){.devis{grid-template-columns:1fr 1fr}.devis .large{grid-column:1/-1}}
+.devis label{display:grid;gap:6px;align-content:end;color:var(--os);font-weight:700}
+.devis small{color:var(--doux);font-weight:400}
+.devis input,.devis select,.devis textarea{width:100%;min-height:50px;padding:.7em .8em;border:1.5px solid rgba(239,231,214,.35);border-radius:6px;background:var(--anthracite);color:var(--os);font:inherit;font-weight:400}
+.devis textarea{min-height:130px;resize:vertical}
+.devis :focus{outline:2px solid var(--or);outline-offset:1px}
+.devis .bouton{border:0;cursor:pointer;width:100%;font:inherit;font-weight:700}
+#devis-suite{margin:0;color:var(--or)}
+.devis .aide{margin:0;color:var(--doux);font-size:.9em}
+.devis input[type=file]{padding:.6em;cursor:pointer}
+.apercus{display:flex;flex-wrap:wrap;gap:8px}
+.apercus img{width:76px;height:76px;object-fit:cover;border-radius:6px}
+.devis .piege{position:absolute;left:-9999px}
+footer{padding:26px 20px 34px;text-align:center;color:var(--doux);font-size:.9rem;border-top:2px dashed rgba(184,154,94,.28);background:#1d100d}
+footer p{margin:.2em 0}
+/* Devis en fenêtre (pop-up), étape par étape : mobile d'abord */
+#devis-ouvrir{font:inherit;font-weight:700;cursor:pointer}
+html:has(dialog[open]){overflow:hidden}
+#devis-modal{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;background:var(--anthracite);color:var(--os);overflow:hidden}
+#devis-modal[open]{display:flex}
+#devis-modal form{display:flex;flex-direction:column;width:100%;height:100%;max-width:680px;margin:0 auto}
+@media (min-width:700px){#devis-modal{inset:4vh 0;height:92vh;margin:auto;max-width:680px;border-radius:10px;border:1px solid rgba(239,231,214,.25)}}
+.dm-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 16px 10px}
+.dm-tete h2{margin:0;font-size:1.15rem;line-height:1.25}
+.dm-etape{margin:4px 0 0;color:var(--or);font-size:.95rem;text-align:left}
+.dm-fermer{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--os);background:rgba(14,12,11,.8);color:#fff;font-size:1.5rem;cursor:pointer}
+.dm-barre{height:6px;margin:0 16px;border-radius:3px;background:rgba(239,231,214,.18);overflow:hidden}
+.dm-barre i{display:block;height:100%;width:0;background:var(--or);transition:width .25s}
+.dm-corps{flex:1;overflow-y:auto;padding:14px 16px 20px;overscroll-behavior:contain}
+.dm-intro,.dm-aide{margin:0 0 12px;color:var(--doux);font-size:.92rem;text-align:left}
+#devis-modal fieldset{border:0;margin:0;padding:0;display:grid;gap:14px;min-width:0}
+#devis-modal fieldset[hidden]{display:none}
+#devis-modal legend{font-family:var(--titre);font-size:1.1rem;color:var(--or);padding:0;margin-bottom:12px}
+#devis-modal legend:focus{outline:2px solid var(--or);outline-offset:3px}
+#devis-modal label{display:grid;gap:6px;color:var(--os);font-weight:700;text-align:left}
+#devis-modal small{color:var(--doux);font-weight:400}
+#devis-modal input:not([type=radio]):not([type=file]),#devis-modal textarea{width:100%;min-height:50px;padding:.7em .8em;border:1.5px solid rgba(239,231,214,.35);border-radius:6px;background:var(--noir);color:var(--os);font:inherit}
+#devis-modal input[type=file]{padding:.6em;cursor:pointer}
+#devis-modal textarea{resize:vertical}
+#devis-modal :focus-visible{outline:2px solid var(--or);outline-offset:2px}
+#devis-modal .invalide{border-color:#e0705f!important}
+.dm-groupe{display:grid;gap:8px}
+.dm-groupe>p{margin:0;font-weight:700;text-align:left}
+.dm-choix{display:flex!important;align-items:center;gap:10px;min-height:48px;padding:.5em .8em;border:1.5px solid rgba(239,231,214,.35);border-radius:6px;background:var(--noir);font-weight:400!important;cursor:pointer}
+.dm-choix input{width:22px;height:22px;flex:none;accent-color:var(--rouge)}
+.dm-choix:has(input:checked){border-color:var(--or);background:var(--cuir)}
+.dm-galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:560px){.dm-galerie{grid-template-columns:repeat(3,1fr)}}
+.dm-design{position:relative;display:flex!important;flex-direction:column;gap:0;border:2px solid rgba(239,231,214,.35);border-radius:8px;background:var(--noir);overflow:hidden;cursor:pointer;font-weight:400!important}
+.dm-design:has(input:checked){border-color:var(--or);box-shadow:0 0 0 2px var(--or)}
+.dm-design input{position:absolute;opacity:0;pointer-events:none}
+.dm-design:has(input:focus-visible){outline:2px solid var(--or);outline-offset:2px}
+.dm-design img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--cuir)}
+.dm-design .sans-photo{width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:var(--cuir);color:var(--doux);font-size:.9rem;padding:8px;text-align:center}
+.dm-design span.nom{padding:8px 10px;font-weight:700;font-size:.95rem;text-align:left}
+.dm-design:has(input:checked) span.nom::before{content:"✓ ";color:var(--or)}
+.dm-loupe{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:1px solid var(--os);background:rgba(14,12,11,.85);color:#fff;font-size:1.15rem;cursor:pointer}
+.dm-apercus{display:flex;flex-wrap:wrap;gap:8px}
+.dm-apercus img{width:72px;height:72px;object-fit:cover;border-radius:6px}
+.dm-recap{margin:0;display:grid;gap:6px;text-align:left}
+.dm-recap dt{color:var(--or);font-size:.85rem;margin-top:8px}
+.dm-recap dd{margin:0;color:var(--os);overflow-wrap:anywhere}
+.dm-pied{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(239,231,214,.2);background:var(--anthracite)}
+.dm-pied .bouton{flex:1;border:0;cursor:pointer;font:inherit;font-weight:700}
+.dm-pied .bouton.clair{border:1.5px solid rgba(239,231,214,.55)}
+.dm-pied [hidden]{display:none}
+#devis-suite{margin:0;color:var(--or);text-align:left}
+#devis-modal .piege{position:absolute;left:-9999px}
+#zoom-design{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;background:rgba(5,4,3,.97);display:none;flex-direction:column;align-items:center;padding:60px 8px 10px}
+#zoom-design[open]{display:flex}
+.zd-cadre{flex:1;min-height:0;width:100%;overflow:auto;touch-action:pan-x pan-y pinch-zoom;text-align:center}
+.zd-cadre img{max-width:100%;max-height:100%;cursor:zoom-in;transition:none}
+.zd-cadre.zoome img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+#zoom-design .dm-fermer{position:fixed;top:10px;right:10px}
+#zoom-design p{margin:6px 0 0}
+.zd-aide{color:var(--doux)!important;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<!-- Promo tirée du post Instagram de novembre ; disparaît seule après le 29/11/2026. -->
+<div class="promo" id="promo"><b>-10 %</b> sur toutes les prestations de sellerie moto, pour toute commande jusqu'au <b>29 novembre</b> inclus</div>
+
+<div class="barre">
+  <div class="conteneur">
+    <a class="marque" href="#haut"><img src="img/logo.jpg" alt="" width="40" height="40">Les Selles de Jerem</a>
+    <nav aria-label="Menu">
+      <a href="#realisations">Réalisations</a>
+      <a href="#avant-apres">Avant / après</a>
+      <a href="#devis">Devis</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="heros" id="haut">
+  <img src="img/ktm-2.jpg" alt="Selle de KTM 1290 Superduke : bande blanche et surpiqûres en nid d'abeille">
+  <div class="conteneur"><div class="bloc">
+    <p class="surtitre">{{HEROS_SURTITRE}}</p>
+    <h1>{{HEROS_TITRE}}</h1>
+    <p class="texte">{{HEROS_TEXTE}}</p>
+    <div class="actions">
+      <a class="bouton" href="#devis">Demander un devis</a>
+      <a class="bouton clair" href="#realisations">Voir les réalisations</a>
+    </div>
+  </div></div>
+</header>
+
+<main>
+<section class="points" aria-label="Points forts">
+  <div class="conteneur"><ul>
+{{POINTS_FORTS}}
+  </ul></div>
+</section>
+
+<section id="realisations">
+  <div class="conteneur">
+    <p class="surtitre">{{REALISATIONS_SURTITRE}}</p>
+    <h2>{{REALISATIONS_TITRE}}</h2>
+    <p class="chapo">{{REALISATIONS_CHAPO}}</p>
+    <div class="galerie">
+{{GALERIE_PIECES}}
+      <div class="appel">
+        <h3>{{APPEL_TITRE}}</h3>
+        <p>{{APPEL_TEXTE}}</p>
+        <a class="bouton" href="#devis">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="avap" id="avant-apres">
+  <div class="conteneur duo">
+    <div>
+      <p class="surtitre">{{AVAP_SURTITRE}}</p>
+      <h2>{{AVAP_TITRE}}</h2>
+      <p class="chapo">{{AVAP_CHAPO}}</p>
+    </div>
+    <div class="paire">
+      <figure><img src="{{AVAP_AVANT_PHOTO}}" loading="lazy" alt="{{AVAP_AVANT_ALT}}"><figcaption>{{AVAP_AVANT_LEGENDE}}</figcaption></figure>
+      <figure><img src="{{AVAP_APRES_PHOTO}}" loading="lazy" alt="{{AVAP_APRES_ALT}}"><figcaption>{{AVAP_APRES_LEGENDE}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="prestations">
+  <div class="conteneur">
+    <p class="surtitre">{{PRESTATIONS_SURTITRE}}</p>
+    <h2>{{PRESTATIONS_TITRE}}</h2>
+    <p class="chapo">{{PRESTATIONS_CHAPO}}</p>
+    <div class="presta">
+{{PRESTATIONS_LISTE}}
+    </div>
+  </div>
+</section>
+
+<section id="jeremy" style="padding-top:0">
+  <div class="conteneur jeremy">
+    <img src="img/logo.jpg" alt="Logo Les Selles de Jerem" width="150" height="150" loading="lazy">
+    <div>
+      <p class="surtitre">{{ARTISAN_SURTITRE}}</p>
+      <h2>{{ARTISAN_TITRE}}</h2>
+      <!-- À COMPLÉTER par Jeremy si besoin : parcours, depuis quand, photo de lui ou de l'atelier. Aucun avis client affiché tant qu'il n'y en a pas de vrais. -->
+      <p class="chapo" style="margin-bottom:0">{{ARTISAN_TEXTE}}</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="conteneur">
+    <p class="surtitre">Devis</p>
+    <h2 id="devis">Demande ton devis</h2>
+    <p class="chapo">Une demande de devis pour ta selle : réponds à quelques questions, étape par étape, et ajoute tes photos.</p>
+    <div class="actions" style="margin-bottom:34px">
+      <button class="bouton" type="button" id="devis-ouvrir" aria-haspopup="dialog">Demander un devis</button>
+    </div>
+    <p class="chapo">Tu préfères écrire directement ?</p>
+    <div class="actions">
+      <a class="bouton" href="mailto:selledejerem@gmail.com?subject=Mon%20projet%20de%20selle">M'écrire un mail</a>
+      <a class="bouton clair" href="https://www.instagram.com/les_selles_de_jerem/" rel="noopener" target="_blank">Message sur Instagram</a>
+    </div>
+    <ul class="infos">
+      <li><b>Atelier :</b> Montbellet (71)</li>
+      <li><b>Envoi :</b> partout en France et dans le monde</li>
+      <li><b>Accueil :</b> uniquement sur rendez-vous</li>
+      <li><b>Mail :</b> <a href="mailto:selledejerem@gmail.com">selledejerem@gmail.com</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Les Selles de Jerem, sellerie moto à Montbellet (71)</p>
+  <p><a href="mentions-legales/">Mentions légales</a></p>
+</footer>
+
+<dialog id="zoom" aria-label="Photos en grand">
+  <form method="dialog"><button class="fermer" aria-label="Fermer">×</button></form>
+  <div class="defile" id="defile"></div>
+  <p id="zoom-titre"></p>
+</dialog>
+
+<dialog id="devis-modal" aria-labelledby="dm-titre">
+  <form id="form-devis" novalidate>
+    <header class="dm-tete">
+      <div>
+        <h2 id="dm-titre">Demande de devis : moto, quad, cyclomoteur</h2>
+        <p class="dm-etape" id="dm-etape" aria-live="polite"></p>
+      </div>
+      <button class="dm-fermer" type="button" id="dm-fermer" aria-label="Fermer la demande de devis">×</button>
+    </header>
+    <div class="dm-barre" id="dm-barre" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="Avancement de la demande"><i id="dm-barre-i"></i></div>
+
+    <div class="dm-corps">
+      <p class="dm-intro">Complète toutes les informations demandées (* = obligatoire). Jeremy te recontacte sous 72 h (jours ouvrés).</p>
+
+      <fieldset class="dm-etape-bloc" data-titre="Tes coordonnées">
+        <legend tabindex="-1">Tes coordonnées</legend>
+        <label>Nom et prénom *<input name="nom" autocomplete="name" required></label>
+        <label>Adresse e-mail *<input name="mail" type="email" autocomplete="email" required></label>
+        <label>Adresse postale *<textarea name="adresse" rows="3" autocomplete="street-address" required></textarea></label>
+        <label>Numéro de téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+        <label>Si tu es un professionnel, SIRET<input name="siret" inputmode="numeric"></label>
+      </fieldset>
+
+      <fieldset class="dm-etape-bloc" data-titre="Ton véhicule" hidden>
+        <legend tabindex="-1">Ton véhicule</legend>
+        <label>Marque *<input name="marque" required></label>
+        <label>Modèle *<input name="modele" required></label>
+        <label>Année *<input name="annee" inputmode="numeric" required></label>
+      </fieldset>
+
+      <fieldset class="dm-etape-bloc" data-titre="Ta demande" hidden>
+        <legend tabindex="-1">Ta demande</legend>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-demande">
+          <p id="g-demande">Que souhaites-tu ? *</p>
+          <label class="dm-choix"><input type="radio" name="demande" value="Selle confort complète" required> Selle confort complète</label>
+          <label class="dm-choix"><input type="radio" name="demande" value="Confort"> Confort</label>
+          <label class="dm-choix"><input type="radio" name="demande" value="Housse"> Housse</label>
+          <label class="dm-choix"><input type="radio" name="demande" value="Réparation"> Réparation</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dm-etape-bloc" data-titre="Confort de selle : pilote" data-p="complete confort" hidden>
+        <legend tabindex="-1">Confort de selle : pilote</legend>
+        <label>Taille et poids *<input name="pilote_taille_poids" placeholder="ex. 1,78 m, 75 kg" required></label>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-haut">
+          <p id="g-haut">Changement de hauteur ? *</p>
+          <label class="dm-choix"><input type="radio" name="pilote_hauteur" value="Oui, rehausser" required> Oui, rehausser</label>
+          <label class="dm-choix"><input type="radio" name="pilote_hauteur" value="Oui, rabaisser"> Oui, rabaisser</label>
+          <label class="dm-choix"><input type="radio" name="pilote_hauteur" value="Non"> Non</label>
+        </div>
+        <label>Si oui, combien de centimètres ?<input name="pilote_hauteur_cm" inputmode="numeric"></label>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-glisse">
+          <p id="g-glisse">Glisses-tu sur la selle ? *</p>
+          <label class="dm-choix"><input type="radio" name="pilote_glisse" value="Oui, en avant" required> Oui, en avant</label>
+          <label class="dm-choix"><input type="radio" name="pilote_glisse" value="Oui, en arrière"> Oui, en arrière</label>
+          <label class="dm-choix"><input type="radio" name="pilote_glisse" value="Non"> Non</label>
+        </div>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-chauf">
+          <p id="g-chauf">Selle chauffante ? *</p>
+          <label class="dm-choix"><input type="radio" name="chauffante" value="Oui" required> Oui</label>
+          <label class="dm-choix"><input type="radio" name="chauffante" value="Non"> Non</label>
+        </div>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-prem">
+          <p id="g-prem">Passage en confort PREMIUM ? *</p>
+          <p class="dm-aide">Valable pour la selle pilote + passager : la mousse confort HR est remplacée par de la mousse confort Bultex (+50 €).</p>
+          <label class="dm-choix"><input type="radio" name="premium" value="Oui" required> Oui</label>
+          <label class="dm-choix"><input type="radio" name="premium" value="Non"> Non</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dm-etape-bloc" data-titre="Passager (facultatif)" data-p="complete confort" hidden>
+        <legend tabindex="-1">Passager (facultatif)</legend>
+        <p class="dm-aide">Ne remplis rien ici si tu n'as pas besoin de confort passager : passe à l'étape suivante.</p>
+        <label>Taille et poids<input name="passager_taille_poids"></label>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-phaut">
+          <p id="g-phaut">Changement de hauteur ?</p>
+          <label class="dm-choix"><input type="radio" name="passager_hauteur" value="Oui, rehausser"> Oui, rehausser</label>
+          <label class="dm-choix"><input type="radio" name="passager_hauteur" value="Oui, rabaisser"> Oui, rabaisser</label>
+          <label class="dm-choix"><input type="radio" name="passager_hauteur" value="Non"> Non</label>
+        </div>
+        <label>Si oui, combien de centimètres ?<input name="passager_hauteur_cm" inputmode="numeric"></label>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-pglisse">
+          <p id="g-pglisse">Glisses-tu sur la selle ?</p>
+          <label class="dm-choix"><input type="radio" name="passager_glisse" value="Oui, en avant"> Oui, en avant</label>
+          <label class="dm-choix"><input type="radio" name="passager_glisse" value="Oui, en arrière"> Oui, en arrière</label>
+          <label class="dm-choix"><input type="radio" name="passager_glisse" value="Non"> Non</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dm-etape-bloc" data-titre="Housse de selle" data-p="complete housse" hidden>
+        <legend tabindex="-1">Housse de selle</legend>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-mat">
+          <p id="g-mat">Matière *</p>
+          <p class="dm-aide">Pas d'idée ? Choisis « Autre » : Jeremy te recontacte pour te conseiller.</p>
+          <label class="dm-choix"><input type="radio" name="matiere" value="Simili cuir uni antidérapant" required> Simili cuir uni antidérapant</label>
+          <label class="dm-choix"><input type="radio" name="matiere" value="Mix de simili cuir"> Mix de simili cuir</label>
+          <label class="dm-choix"><input type="radio" name="matiere" value="Cuir"> Cuir</label>
+          <label class="dm-choix"><input type="radio" name="matiere" value="Autre"> Autre</label>
+        </div>
+        <label>Couleur souhaitée, matière et fil *<textarea name="couleur" rows="3" required></textarea></label>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-surp">
+          <p id="g-surp">Design de surpiqûre *</p>
+          <p class="dm-aide">Touche une photo pour choisir ce design. Le bouton « Agrandir » (loupe) l'ouvre en grand. Selle unie : choisis « Aucune ».</p>
+          <div class="dm-galerie" id="galerie-surpiqure"></div>
+        </div>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-brod">
+          <p id="g-brod">Broderie ? *</p>
+          <label class="dm-choix"><input type="radio" name="broderie" value="Oui" required> Oui</label>
+          <label class="dm-choix"><input type="radio" name="broderie" value="Non"> Non</label>
+          <label class="dm-choix"><input type="radio" name="broderie" value="Autre"> Autre</label>
+        </div>
+        <label>Design de la broderie et couleur<textarea name="broderie_design" rows="2"></textarea></label>
+        <div id="dm-commun">
+        <label>Toutes autres informations ou demandes spécifiques<textarea name="remarques" rows="3"></textarea></label>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-remise">
+          <p id="g-remise">Remise de la selle *</p>
+          <label class="dm-choix"><input type="radio" name="remise" value="Remise en main propre" required> Remise en main propre</label>
+          <label class="dm-choix"><input type="radio" name="remise" value="Livraison"> Livraison</label>
+        </div>
+        <label>Photos d'idée, ou de ta selle si elle est en mauvais état <small>(facultatif, 6 au maximum)</small><input id="devis-photos" type="file" accept="image/*" multiple></label>
+        <div class="dm-apercus" id="devis-apercus" hidden></div>
+        <label class="piege" aria-hidden="true">Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="dm-etape-bloc" data-titre="Réparation" data-p="reparation" hidden>
+        <legend tabindex="-1">Réparation</legend>
+        <label>Décris la réparation *<textarea name="reparation" rows="4" required></textarea></label>
+      </fieldset>
+
+      <fieldset class="dm-etape-bloc" data-titre="Vérifie et envoie" hidden>
+        <legend tabindex="-1">Vérifie et envoie</legend>
+        <p class="dm-aide">Relis tes réponses. Pour corriger, reviens en arrière avec le bouton « Retour ».</p>
+        <dl class="dm-recap" id="dm-recap"></dl>
+        <p class="dm-aide">Ta demande est envoyée directement à Jeremy par un service de formulaires (FormSubmit), uniquement pour préparer ton devis. Ce service indique la garder 30 jours, sans tes photos ; le site, lui, ne la garde pas. Si l'envoi ne marche pas, ton application de mail s'ouvre : c'est toi qui l'envoies. <a href="mentions-legales/">Voir les mentions légales</a>.</p>
+        <p id="devis-suite" role="status" hidden></p>
+      </fieldset>
+    </div>
+
+    <footer class="dm-pied">
+      <button class="bouton clair" type="button" id="dm-retour">Retour</button>
+      <button class="bouton" type="button" id="dm-suivant">Suivant</button>
+      <button class="bouton" type="submit" id="devis-bouton" hidden>Envoyer ma demande de devis</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="zoom-design" aria-label="Design de surpiqûre en grand">
+  <button class="dm-fermer" type="button" id="zd-fermer" aria-label="Fermer la photo">×</button>
+  <div class="zd-cadre" id="zd-cadre"><img id="zd-img" alt=""></div>
+  <p id="zd-legende"></p>
+  <p class="zd-aide">Touche la photo pour zoomer, ou pince avec deux doigts.</p>
+</dialog>
+
+<script>
+if (new Date() >= new Date("2026-11-30")) document.getElementById("promo").remove();
+
+const zoom = document.getElementById("zoom");
+document.querySelectorAll(".piece").forEach(p => p.addEventListener("click", () => {
+  document.getElementById("defile").replaceChildren(...p.dataset.photos.split(",").map(s => {
+    const i = new Image(); i.src = s; i.alt = p.querySelector("img").alt; return i;
+  }));
+  document.getElementById("zoom-titre").textContent = p.querySelector("strong").textContent;
+  zoom.showModal();
+}));
+zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
+
+// ---- Devis en fenêtre : étapes, validation, galerie de surpiqûres (designs dans surpiqures.json) ----
+const URL_DEVIS = "https://formsubmit.co/ajax/selledejerem@gmail.com";   // Point d'envoi FormSubmit (https://formsubmit.co/ajax/<mail de Jeremy>). Vide = envoi par l'appli de mail (méthode d'origine, inchangée).
+const MAX_PHOTOS = 6;
+const modal = document.getElementById("devis-modal");
+const formDevis = document.getElementById("form-devis");
+const toutes = [...formDevis.querySelectorAll(".dm-etape-bloc")];
+let etapes = toutes;
+// Parcours choisi à l'étape « Ta demande » : chaque étape porte data-p (parcours qui la montrent) ; les étapes hors parcours sont désactivées (champs ni vérifiés ni envoyés).
+const PARCOURS = { "Selle confort complète": "complete", "Confort": "confort", "Housse": "housse", "Réparation": "reparation" };
+function calculerEtapes() {
+  const r = formDevis.querySelector('input[name="demande"]:checked'), p = r ? PARCOURS[r.value] : "complete";   // avant le choix : le parcours le plus long (le compteur ne fait que baisser)
+  etapes = toutes.filter(e => !e.dataset.p || e.dataset.p.split(" ").includes(p));
+  toutes.forEach(e => { e.disabled = !etapes.includes(e); });
+  etapes[etapes.length - 2].append(document.getElementById("dm-commun"));   // remarques, remise, photos : à la fin de chaque parcours
+}
+const champPhotos = document.getElementById("devis-photos");
+const apercus = document.getElementById("devis-apercus");
+const suite = document.getElementById("devis-suite");
+const btnRetour = document.getElementById("dm-retour"), btnSuivant = document.getElementById("dm-suivant"), btnEnvoyer = document.getElementById("devis-bouton");
+let courante = 0;
+
+function dire(texte) { suite.textContent = texte; suite.hidden = !texte; }
+
+function afficherEtape(i, focus = true) {
+  calculerEtapes();
+  courante = i;
+  toutes.forEach(e => { e.hidden = e !== etapes[i]; });
+  document.getElementById("dm-etape").textContent = `Étape ${i + 1} sur ${etapes.length} : ${etapes[i].dataset.titre}`;
+  const barre = document.getElementById("dm-barre");
+  barre.setAttribute("aria-valuenow", i + 1); barre.setAttribute("aria-valuemax", etapes.length);
+  document.getElementById("dm-barre-i").style.width = ((i + 1) / etapes.length * 100) + "%";
+  btnRetour.textContent = i === 0 ? "Annuler" : "Retour";
+  btnSuivant.hidden = i === etapes.length - 1;
+  btnEnvoyer.hidden = i !== etapes.length - 1;
+  if (i === etapes.length - 1) recap();
+  dire("");
+  formDevis.querySelector(".dm-corps").scrollTop = 0;
+  if (focus) etapes[i].querySelector("legend").focus();
+}
+
+// Champs obligatoires de l'étape affichée : le premier qui manque reçoit le focus et un message.
+function etapeValide() {
+  const champs = [...etapes[courante].querySelectorAll("input,textarea")].filter(c => c.name !== "site");
+  formDevis.querySelectorAll(".invalide").forEach(c => c.classList.remove("invalide"));
+  for (const c of champs) {
+    if (!c.checkValidity()) {
+      (c.type === "radio" ? c.closest(".dm-groupe") : c).classList.add("invalide");
+      c.reportValidity();
+      return false;
+    }
+  }
+  return true;
+}
+
+function reponses() {
+  const d = Object.fromEntries(new FormData(formDevis));
+  delete d.site;
+  return d;
+}
+
+const LIBELLES = [
+  ["Nom et prénom", "nom"], ["E-mail", "mail"], ["Adresse postale", "adresse"], ["Téléphone", "tel"], ["SIRET", "siret"],
+  ["Marque", "marque"], ["Modèle", "modele"], ["Année", "annee"], ["Demande", "demande"], ["Réparation", "reparation"],
+  ["Pilote : taille et poids", "pilote_taille_poids"], ["Pilote : changement de hauteur", "pilote_hauteur"], ["Pilote : centimètres", "pilote_hauteur_cm"], ["Pilote : glisse", "pilote_glisse"],
+  ["Selle chauffante", "chauffante"], ["Confort premium", "premium"],
+  ["Passager : taille et poids", "passager_taille_poids"], ["Passager : changement de hauteur", "passager_hauteur"], ["Passager : centimètres", "passager_hauteur_cm"], ["Passager : glisse", "passager_glisse"],
+  ["Matière", "matiere"], ["Couleur, matière et fil", "couleur"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"]
+];
+
+function complet(d) {
+  const choix = designs.find(x => x.id === d.surpiqure);
+  return { ...d, surpiqure_nom: choix ? `${choix.nom} (${choix.id})` : d.surpiqure };
+}
+
+function recap() {
+  const d = complet(reponses()), dl = document.getElementById("dm-recap");
+  dl.replaceChildren(...LIBELLES.filter(([, k]) => (d[k] || "").trim()).flatMap(([l, k]) => {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = l; dd.textContent = d[k];
+    return [dt, dd];
+  }));
+  const n = champPhotos.files.length;
+  if (n) { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = "Photos"; dd.textContent = `${n} photo(s) à joindre dans ton mail`; dl.append(dt, dd); }
+}
+
+// ---- Galerie de choix (surpiqûre) : un seul choix, photo zoomable, AUCUN prix affiché ----
+// Les designs sont dans surpiqures.json : {id, nom, photo, legende, a_venir}. Un design « a_venir » ou sans photo (hors « aucune » et « autre ») reste masqué.
+let designs = [];
+const DESIGNS_SECOURS = [
+  { id: "aucune", nom: "Aucune (selle unie)", legende: "Selle unie, sans surpiqûre." },
+  { id: "autre", nom: "Autre / à définir avec toi", legende: "Jeremy te recontacte pour définir le design." }
+];
+
+async function chargerDesigns() {
+  try {
+    const r = await fetch("surpiqures.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error("http " + r.status);
+    designs = (await r.json()).filter(x => x && x.id && x.nom && !x.a_venir && (x.photo || x.id === "aucune" || x.id === "autre"));
+  } catch (e) { designs = DESIGNS_SECOURS; }
+  if (!designs.length) designs = DESIGNS_SECOURS;
+  construireGalerie(document.getElementById("galerie-surpiqure"), "surpiqure", designs);
+}
+
+function construireGalerie(conteneur, nomChamp, liste) {
+  conteneur.replaceChildren(...liste.map((x, k) => {
+    const lab = document.createElement("label");
+    lab.className = "dm-design";
+    const radio = document.createElement("input");
+    radio.type = "radio"; radio.name = nomChamp; radio.value = x.id; radio.required = k === 0;
+    lab.append(radio);
+    if (x.photo) {
+      const img = new Image();
+      img.src = x.photo; img.alt = x.nom; img.loading = "lazy";
+      lab.append(img);
+    } else {
+      const sp = document.createElement("div");
+      sp.className = "sans-photo"; sp.textContent = x.legende || x.nom;
+      lab.append(sp);
+    }
+    const nom = document.createElement("span");
+    nom.className = "nom"; nom.textContent = x.nom;
+    lab.append(nom);
+    if (x.photo) {
+      const loupe = document.createElement("button");
+      loupe.type = "button"; loupe.className = "dm-loupe"; loupe.textContent = "🔍";
+      loupe.setAttribute("aria-label", "Agrandir : " + x.nom);
+      loupe.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); agrandir(x); });
+      lab.append(loupe);
+    }
+    return lab;
+  }));
+}
+
+const zoomDesign = document.getElementById("zoom-design"), zdCadre = document.getElementById("zd-cadre");
+function agrandir(x) {
+  const img = document.getElementById("zd-img");
+  img.src = x.photo; img.alt = x.nom;
+  zdCadre.classList.remove("zoome");
+  document.getElementById("zd-legende").textContent = x.nom + (x.legende ? " : " + x.legende : "");
+  zoomDesign.showModal();
+}
+document.getElementById("zd-img").addEventListener("click", () => zdCadre.classList.toggle("zoome"));
+document.getElementById("zd-fermer").addEventListener("click", () => zoomDesign.close());
+zoomDesign.addEventListener("click", e => { if (e.target === zoomDesign) zoomDesign.close(); });
+
+// ---- Ouverture, fermeture, navigation ----
+let declencheur = null;
+document.getElementById("devis-ouvrir").addEventListener("click", e => {
+  declencheur = e.currentTarget;
+  if (!designs.length) chargerDesigns();
+  afficherEtape(courante, false);
+  modal.showModal();
+  etapes[courante].querySelector("legend").focus();
+});
+function fermer() { modal.close(); }
+document.getElementById("dm-fermer").addEventListener("click", fermer);
+modal.addEventListener("close", () => { if (declencheur) declencheur.focus(); });   // Échap ferme aussi (natif) ; les réponses restent tant que la page n'est pas rechargée
+btnRetour.addEventListener("click", () => { if (courante === 0) fermer(); else afficherEtape(courante - 1); });
+btnSuivant.addEventListener("click", () => { if (etapeValide()) { calculerEtapes(); afficherEtape(courante + 1); } });
+formDevis.querySelectorAll('input[name="demande"]').forEach(r => r.addEventListener("change", () => afficherEtape(courante, false)));
+formDevis.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && e.target.tagName !== "BUTTON") { e.preventDefault(); if (courante < etapes.length - 1) btnSuivant.click(); } });
+
+// ---- Photos jointes ----
+async function reduire(fichier) {
+  const image = await createImageBitmap(fichier);
+  const echelle = Math.min(1, 1600 / Math.max(image.width, image.height));
+  const toile = document.createElement("canvas");
+  toile.width = Math.round(image.width * echelle);
+  toile.height = Math.round(image.height * echelle);
+  toile.getContext("2d").drawImage(image, 0, 0, toile.width, toile.height);
+  image.close();
+  return new Promise(ok => toile.toBlob(ok, "image/jpeg", 0.8));
+}
+
+champPhotos.addEventListener("change", () => {
+  apercus.replaceChildren();
+  const fichiers = [...champPhotos.files];
+  if (fichiers.length > MAX_PHOTOS) {
+    champPhotos.value = "";
+    apercus.hidden = true;
+    return alert(`Choisis ${MAX_PHOTOS} photos au maximum.`);
+  }
+  apercus.hidden = !fichiers.length;
+  fichiers.forEach(f => {
+    const img = new Image();
+    img.alt = f.name;
+    img.src = URL.createObjectURL(f);
+    img.onload = () => URL.revokeObjectURL(img.src);
+    apercus.append(img);
+  });
+});
+
+// ---- Envoi : méthode d'origine (appli de mail, ou script Google si URL_DEVIS est remplie), seul le contenu s'élargit aux nouvelles questions ----
+// Le même message sert aux deux voies : mailto (appli de mail, photos à joindre à la main) ou envoi direct par le script Google (photos jointes par le script).
+function messageDevis(d, direct = false, nbPhotos = 0) {
+  const lignes = LIBELLES.filter(([, k]) => (d[k] || "").trim()).map(([l, k]) => `${l} : ${d[k]}`);
+  const fin = !direct ? "(Je joins mes photos à ce mail.)" : nbPhotos ? `Photos jointes à ce message : ${nbPhotos}` : "Aucune photo jointe.";
+  const corps = `Bonjour Jeremy,
+
+Je souhaite un devis pour une selle.
+
+${lignes.join("\n")}
+
+${fin}`;
+  return { sujet: `Demande de devis : selle ${d.marque || ""} ${d.modele || ""}`.trim(), corps };
+}
+function mailDevis(d) {
+  const m = messageDevis(d);
+  return "mailto:selledejerem@gmail.com?subject=" + encodeURIComponent(m.sujet) + "&body=" + encodeURIComponent(m.corps);
+}
+function ouvrirMail(adresse) { location.href = adresse; }
+
+formDevis.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!etapeValide()) return;
+  const d = complet(reponses());
+  if (!URL_DEVIS) {
+    dire("Ton mail doit s'ouvrir : ajoute tes photos, puis envoie. Rien ne s'ouvre ? Écris à selledejerem@gmail.com.");
+    ouvrirMail(mailDevis(d));
+    return;
+  }
+  btnEnvoyer.disabled = true;
+  dire("Envoi en cours…");
+  try {
+    const photos = await Promise.all([...champPhotos.files].map(reduire)), m = messageDevis(d, true, photos.length);
+    const f = new FormData();
+    f.append("_subject", m.sujet); f.append("message", m.corps); f.append("_captcha", "false"); f.append("_template", "basic");
+    f.append("_honey", new FormData(formDevis).get("site") || "");
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.mail || "")) f.append("_replyto", d.mail);
+    photos.forEach((p, i) => f.append("attachment", p, `photo-${i + 1}.jpg`));
+    const r = await fetch(URL_DEVIS, { method: "POST", body: f, headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });   // sans réponse en 20 s : repli sur le mail
+    const reponse = await r.json();
+    if (!r.ok || String(reponse.success) !== "true") throw new Error(reponse.message || "refusé");
+    formDevis.reset();
+    apercus.replaceChildren();
+    apercus.hidden = true;
+    dire("C'est envoyé, merci ! Jeremy te répondra dès que possible.");
+  } catch (err) {
+    console.error(err);
+    dire("L'envoi direct n'a pas marché : ton mail va s'ouvrir, ajoute tes photos puis envoie.");
+    ouvrirMail(mailDevis(d));   // repli : la méthode d'origine
+  } finally {
+    btnEnvoyer.disabled = false;
+  }
+});
+afficherEtape(0, false);
+
+</script>
+</body>
+</html>
