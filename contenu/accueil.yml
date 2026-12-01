@@ -17,12 +17,12 @@ realisations:
   chapo: Route, roadster, moto-cross ou scooter. Touche une photo pour l'agrandir.
 avant_apres:
   surtitre: Avant / après
-  titre: La 103 MPX d'un ami
+  titre: "Yamaha 125 DTMX "
   chapo: Une vieille selle usée qui repart pour un tour.
-  avant_photo: img/mpx-avant.jpg
-  avant_alt: "Avant : selle de 103 MPX usée et abîmée"
+  avant_photo: img/img-20261104-140252.jpg
+  avant_alt: "Avant : selle de Yamaha 125 DTMX usée et abîmée"
   avant_legende: Avant
-  apres_photo: img/mpx-apres.jpg
+  apres_photo: img/aad.jpg
   apres_alt: "Après : la même selle refaite"
   apres_legende: Après
 prestations:
