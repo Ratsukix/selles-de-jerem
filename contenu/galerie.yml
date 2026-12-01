@@ -37,15 +37,12 @@ pieces:
     photos:
       - img/zontes-1.jpg
       - img/zontes-2.jpg
-    alt: Selle de scooter Zontes 125, surpiqûres rouges en nid d'abeille
-  - titre: "Selle Honda CB650R "
+    alt: Selle de scooter Zontes 125, surpiqûres rouges en nid d'abeille.
+  - titre: "Honda CB650R "
     descriptif: |-
-      Selle confort complète
-
-      Matières spéciales motos
-
-      Mousse Bultex
-
+      Selle confort complète,
+      Matières spéciales motos,
+      Mousse Bultex,
       Broderie style dark ornemental
     format: haute
     photos:
@@ -60,6 +57,16 @@ pieces:
       - img/938035820-18166957597533993-3041211105433791351-n.jpg
       - img/938035819-18166957606533993-7966314536768735279-n.jpg
     alt: "Selle Kawasaki ER6N "
+  - titre: KTM Superduke 1290
+    descriptif: Design et matière spéciale moto.
+    format: large
+    photos:
+      - img/887399648-18163936933533993-901312264151007383-n.jpg
+      - img/889080863-18163936957533993-9032649694236127566-n.jpg
+    alt: KTM Superduke 1290
 appel:
   titre: La prochaine, c'est la tienne ?
-  texte: Dis-moi quelle moto tu as et l'idée que tu as en tête.
+  texte: |-
+    Dis-moi quelle moto tu as et l'idée que tu as en tête.
+    Tu hésites ou n'as pas d'idée concrète?
+    Contacte moi, je suis là pour te guider ! 
