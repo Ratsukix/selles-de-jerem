@@ -10,27 +10,6 @@ pieces:
     alt: >-
       Selle de KTM 1290 Superduke, logo KTM brodé, bande blanche et ruche
       asymétrique
-  - titre: Suzuki TLS 1000
-    descriptif: Mousse confort, 3 matières spéciales moto, broderie.
-    format: normal
-    photos:
-      - img/tls-a-1.jpg
-      - img/tls-a-2.jpg
-    alt: Selle de Suzuki TLS 1000 avec logo Suzuki rouge brodé
-  - titre: Husqvarna TE450
-    descriptif: Rabaissement au maximum, matières spéciales moto-cross.
-    format: normal
-    photos:
-      - img/husqvarna-1.jpg
-      - img/husqvarna-2.jpg
-    alt: Selle de Husqvarna TE450 rouge et noire à nervures
-  - titre: Suzuki 1000 TLS
-    descriptif: Confort et design avec broderie, 3 matières spéciales moto.
-    format: normal
-    photos:
-      - img/tls-b-1.jpg
-      - img/tls-b-2.jpg
-    alt: Deuxième selle de Suzuki TLS 1000, logo rouge brodé et surpiqûres rouges
   - titre: "Honda CB650R "
     descriptif: |-
       Selle confort complète,
@@ -43,6 +22,20 @@ pieces:
       - img/934442332-18167349976533993-2396591453824834016-n-1.jpg
       - img/934442332-18167349976533993-2396591453824834016-n.jpg
     alt: Selle confort Honda CB650 R Néo rétro
+  - titre: Suzuki TLS 1000
+    descriptif: Mousse confort, 3 matières spéciales moto, broderie.
+    format: normal
+    photos:
+      - img/tls-a-1.jpg
+      - img/tls-a-2.jpg
+    alt: Selle de Suzuki TLS 1000 avec logo Suzuki rouge brodé
+  - titre: Suzuki 1000 TLS
+    descriptif: Confort et design avec broderie, 3 matières spéciales moto.
+    format: normal
+    photos:
+      - img/tls-b-1.jpg
+      - img/tls-b-2.jpg
+    alt: Deuxième selle de Suzuki TLS 1000, logo rouge brodé et surpiqûres rouges
   - titre: Kawasaki ER6N
     descriptif: Design avec broderie, 3 matières spéciales moto.
     format: normal
@@ -57,6 +50,13 @@ pieces:
       - img/887399648-18163936933533993-901312264151007383-n.jpg
       - img/889080863-18163936957533993-9032649694236127566-n.jpg
     alt: KTM Superduke 1290
+  - titre: Husqvarna TE450
+    descriptif: Rabaissement au maximum, matières spéciales moto-cross.
+    format: normal
+    photos:
+      - img/husqvarna-1.jpg
+      - img/husqvarna-2.jpg
+    alt: Selle de Husqvarna TE450 rouge et noire à nervures
   - titre: Zontes 125
     descriptif: Selle de scooter, surpiqûres rouges en nid d'abeille.
     format: normal
