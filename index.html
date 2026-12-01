@@ -501,6 +501,7 @@ Broderie style dark ornemental</small></span>
         </div>
         <label>Photos d'idée, ou de ta selle si elle est en mauvais état <small>(facultatif, 6 au maximum)</small><input id="devis-photos" type="file" accept="image/*" multiple></label>
         <div class="dm-apercus" id="devis-apercus" hidden></div>
+        <p class="dm-aide" id="photos-erreur" role="alert" hidden></p>
         <label class="piege" aria-hidden="true">Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label>
         </div>
       </fieldset>
@@ -716,12 +717,28 @@ async function reduire(fichier) {
   const toile = document.createElement("canvas");
   toile.width = Math.round(image.width * echelle);
   toile.height = Math.round(image.height * echelle);
-  toile.getContext("2d").drawImage(image, 0, 0, toile.width, toile.height);
+  const dessin = toile.getContext("2d");
+  dessin.fillStyle = "#fff"; dessin.fillRect(0, 0, toile.width, toile.height);   // PNG transparent : fond blanc, sinon le JPEG devient noir
+  dessin.drawImage(image, 0, 0, toile.width, toile.height);
   image.close();
   return new Promise(ok => toile.toBlob(ok, "image/jpeg", 0.8));
 }
 
-champPhotos.addEventListener("change", () => {
+const MSG_PHOTOS = "Seules les photos sont acceptées (JPG, PNG).";
+const erreurPhotos = document.getElementById("photos-erreur");
+async function estPhoto(f) {
+  if (f.type && !f.type.startsWith("image/")) return false;
+  try { (await createImageBitmap(f)).close(); return true; } catch { return false; }   // faux .jpg, PDF, HEIC non lisible : refusés
+}
+async function garderPhotos() {   // retire du champ tout fichier qui n'est pas une photo lisible ; renvoie le nombre retiré
+  const tous = [...champPhotos.files], ok = await Promise.all(tous.map(estPhoto)), bons = tous.filter((_, i) => ok[i]);
+  if (bons.length !== tous.length) { const dt = new DataTransfer(); bons.forEach(f => dt.items.add(f)); champPhotos.files = dt.files; }
+  erreurPhotos.textContent = MSG_PHOTOS; erreurPhotos.hidden = bons.length === tous.length;
+  return tous.length - bons.length;
+}
+
+champPhotos.addEventListener("change", async () => {
+  await garderPhotos();
   apercus.replaceChildren();
   const fichiers = [...champPhotos.files];
   if (fichiers.length > MAX_PHOTOS) {
@@ -771,7 +788,12 @@ formDevis.addEventListener("submit", async e => {
   btnEnvoyer.disabled = true;
   dire("Envoi en cours…");
   try {
-    const photos = await Promise.all([...champPhotos.files].map(reduire)), m = messageDevis(d, true, photos.length);
+    const photos = await Promise.all([...champPhotos.files].map(f => reduire(f).catch(() => null)));
+    if (photos.some(x => !x)) {
+      await garderPhotos(); champPhotos.dispatchEvent(new Event("change"));
+      btnEnvoyer.disabled = false; dire(MSG_PHOTOS); return;
+    }
+    const m = messageDevis(d, true, photos.length);
     const f = new FormData();
     f.append("_subject", m.sujet); f.append("message", m.corps); f.append("_captcha", "false"); f.append("_template", "basic");
     f.append("_honey", new FormData(formDevis).get("site") || "");
@@ -783,6 +805,7 @@ formDevis.addEventListener("submit", async e => {
     formDevis.reset();
     apercus.replaceChildren();
     apercus.hidden = true;
+    erreurPhotos.hidden = true;
     dire("C'est envoyé, merci ! Jeremy te répondra dès que possible.");
   } catch (err) {
     console.error(err);
