@@ -18,7 +18,9 @@ realisations:
 avant_apres:
   surtitre: Avant / après
   titre: "Yamaha 125 DTMX "
-  chapo: Une vieille selle usée qui repart pour un tour.
+  chapo: >-
+    Une simple réparation faite à temps donne une seconde vie à une selle et
+    évite les surcoûts !
   avant_photo: img/img-20261104-140252.jpg
   avant_alt: "Avant : selle de Yamaha 125 DTMX usée et abîmée"
   avant_legende: Avant
