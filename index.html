@@ -736,7 +736,7 @@ function mailDevis(d) {
   const lignes = LIBELLES.filter(([, k]) => (d[k] || "").trim()).map(([l, k]) => `${l} : ${d[k]}`);
   const corps = `Bonjour Jeremy,
 
-Je souhaite un devis pour une selle de moto.
+Je souhaite un devis pour une selle.
 
 ${lignes.join("\n")}
 
