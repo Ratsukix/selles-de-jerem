@@ -4,5 +4,11 @@
   "nom": "Blanc",
   "photo": "img/fils/blanc.jpg",
   "mini": "img/fils/mini/blanc.jpg.jpg"
+ },
+ {
+  "id": "noir-20261205-190720",
+  "nom": "Noir",
+  "photo": "img/fils/noir.jpg",
+  "mini": "img/fils/mini/noir.jpg.jpg"
  }
 ]
