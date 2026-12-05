@@ -481,7 +481,7 @@ Contacte moi, je suis là pour te guider !</p>
       <fieldset class="dm-etape-bloc" data-titre="Tes matières" data-p="complete housse" data-matieres hidden>
         <legend tabindex="-1">Tes matières</legend>
         <div class="dm-groupe" role="group" aria-labelledby="g-ref">
-          <p id="g-ref">Choisis tes matières * <small>(3 au maximum)</small></p>
+          <p id="g-ref">Choisis tes matières * <small>(4 au maximum)</small></p>
           <p class="dm-aide">Touche une photo pour la choisir, la loupe l'ouvre en grand. Pas d'idée ? Coche la case ci-dessous.</p>
           <label class="dm-choix"><input type="checkbox" id="mat-conseil"> Je ne sais pas, conseille-moi</label>
           <label>Chercher une matière<input type="search" id="mat-cherche" placeholder="nom ou référence" autocomplete="off"></label>
@@ -722,8 +722,8 @@ async function chargerFils() {
   document.getElementById("bloc-fil").hidden = !fils.length;
 }
 
-// ---- Matières (matieres.json, fabriqué depuis le panneau « Matières ») : jusqu'à 3 choix, recherche et catégories ----
-const MAX_MATIERES = 3;
+// ---- Matières (matieres.json, fabriqué depuis le panneau « Matières ») : jusqu'à 4 choix, recherche et catégories ----
+const MAX_MATIERES = 4;
 let matieres = [], catChoisie = "";
 const galMat = document.getElementById("galerie-matieres"), matConseil = document.getElementById("mat-conseil"), matCherche = document.getElementById("mat-cherche");
 const sansAccent = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
