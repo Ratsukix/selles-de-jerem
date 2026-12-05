@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import sys
@@ -199,6 +200,45 @@ class TestCMS(unittest.TestCase):
             generer.generer_html(self.cms, img_dir=self.img_dir)
         apres = (self.cms / "index.html").read_bytes() if (self.cms / "index.html").exists() else None
         self.assertEqual(avant, apres)
+
+    def test_matieres_panneau(self) -> None:
+        """Photos allégées, miniatures, fiches masquées ou incomplètes ignorées sans bloquer le site."""
+        photos, fiches = self.img_dir / "matieres", self.cms / "contenu" / "matieres"
+        photos.mkdir(exist_ok=True)
+        fiches.mkdir(exist_ok=True)
+        for ancienne in fiches.glob("*.yml"):
+            ancienne.unlink()
+        exif = Image.Exif()
+        exif[0x010F] = "AppareilTest"
+        Image.new("RGB", (3000, 2000), (90, 20, 20)).save(photos / "grande.jpg", exif=exif)
+        Image.new("RGBA", (500, 400), (0, 80, 0, 200)).save(photos / "verte.png")
+        (photos / "cassee.jpg").write_bytes(b"pas une image")
+
+        def fiche(nom_fichier: str, **champs) -> None:
+            (fiches / nom_fichier).write_text(yaml.safe_dump(champs, allow_unicode=True), encoding="utf-8")
+
+        fiche("a.yml", nom="Rouge R1", photo="img/matieres/grande.jpg", categorie="Cuir")
+        fiche("b.yml", nom="Verte <V2>", photo="img/matieres/verte.png", categorie="Cuir", disponible=True)
+        fiche("c.yml", nom="Masquée", photo="img/matieres/grande.jpg", disponible=False)
+        fiche("d.yml", nom="Sans photo", photo="img/matieres/absente.jpg")
+        reduire_photos.reduire_dossier(self.img_dir, self.cms / "contenu")
+        with Image.open(photos / "grande.jpg") as im:
+            self.assertEqual(max(im.size), 1200)
+            self.assertEqual(len(im.getexif()), 0)
+        self.assertFalse((photos / "verte.png").exists())
+        sortie = generer.generer_html(self.cms, img_dir=self.img_dir)
+        liste = json.loads((sortie.parent / "matieres.json").read_text(encoding="utf-8"))
+        self.assertEqual([m["nom"] for m in liste], ["Rouge R1", "Verte <V2>"])
+        self.assertEqual(liste[1]["photo"], "img/matieres/verte.jpg")
+        for m in liste:
+            with Image.open(self.cms / m["mini"]) as im:
+                self.assertEqual(im.size, (360, 360))
+        fiche("b.yml", nom="Verte <V2>", photo="img/matieres/verte.png", categorie="Cuir")   # fiche enregistrée après la conversion
+        sortie = generer.generer_html(self.cms, img_dir=self.img_dir)
+        self.assertEqual(len(json.loads((sortie.parent / "matieres.json").read_text(encoding="utf-8"))), 2)
+        (photos / "verte.jpg").unlink()
+        reduire_photos.reduire_dossier(self.img_dir, self.cms / "contenu")
+        self.assertEqual(len(list((photos / "mini").glob("*.jpg"))), 1)
 
     def test_cli_code_sortie_erreur(self) -> None:
         res = subprocess.run(

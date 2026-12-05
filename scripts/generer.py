@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import os
 import sys
 import tempfile
@@ -191,6 +192,43 @@ def verifier_photo(chemin_rel: str, img_dir: Path, contexte: str) -> str:
     if not cible.is_file():
         raise ErreurGeneration(f"Photo introuvable dans img/ : {rel} ({contexte}).")
     return rel
+
+
+def nom_miniature(photo: str) -> str:
+    """img/matieres/sous/a.jpg -> img/matieres/mini/sous--a.jpg.jpg (nom unique, quelle que soit l'extension)."""
+    reste = photo.removeprefix("img/matieres/").replace("/", "--")
+    return f"img/matieres/mini/{reste}.jpg"
+
+
+def liste_matieres(base_cms: Path, img_dir: Path) -> list[dict[str, str]]:
+    """Matières du panneau (une fiche par fichier contenu/matieres/*.yml).
+
+    Une fiche incomplète est ignorée avec un message : elle ne doit jamais bloquer la mise à jour du reste du site.
+    """
+    resultat: list[dict[str, str]] = []
+    for fiche in sorted((base_cms / "contenu" / "matieres").glob("*.yml")):
+        try:
+            donnees = charger_yaml(fiche)
+            if donnees.get("disponible") is False or str(donnees.get("disponible")).lower() == "false":
+                continue
+            nom = verifier_longueur(str(donnees.get("nom") or "").strip(), MAX_TITRE, "Nom de la matière")
+            if not nom:
+                raise ErreurGeneration("nom vide")
+            brut = normaliser_chemin_photo(str(donnees.get("photo") or ""))
+            # Photo PNG/WEBP déjà convertie en .jpg avant que la fiche soit enregistrée : on suit le nouveau nom.
+            enjpg = str(Path(brut).with_suffix(".jpg").as_posix()) if brut else ""
+            if brut.startswith("img/") and not (img_dir / brut[4:]).is_file() and (img_dir / enjpg[4:]).is_file():
+                brut = enjpg
+            photo = verifier_photo(brut, img_dir, nom)
+        except ErreurGeneration as exc:
+            print(f"Matière ignorée ({fiche.name}) : {exc}", file=sys.stderr)
+            continue
+        mini = nom_miniature(photo) if photo.startswith("img/matieres/") else photo
+        if not (img_dir / mini[4:]).is_file():
+            mini = photo
+        resultat.append({"id": fiche.stem, "nom": nom, "categorie": str(donnees.get("categorie") or "").strip()[:60],
+                         "photo": photo, "mini": mini})
+    return sorted(resultat, key=lambda m: (m["categorie"].casefold(), m["nom"].casefold()))
 
 
 def generer_html(
@@ -399,10 +437,13 @@ def generer_html(
     if "\r\n" not in modele:   # fins de ligne du modèle respectées (le dépôt stocke du LF) : sinon la page change d'octets sans changer d'aspect
         resultat = resultat.replace("\r\n", "\n")
 
+    matieres = liste_matieres(base_cms, img_dir)
+
     if verifier_seulement:
         return sortie
 
     sortie.parent.mkdir(parents=True, exist_ok=True)
+    (sortie.parent / "matieres.json").write_bytes((json.dumps(matieres, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     fd, tmp_name = tempfile.mkstemp(prefix=".index-", suffix=".tmp", dir=str(sortie.parent))
     try:
         with os.fdopen(fd, "wb") as f:

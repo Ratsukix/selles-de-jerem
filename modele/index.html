@@ -166,7 +166,7 @@ html:has(dialog[open]){overflow:hidden}
 #devis-modal legend:focus{outline:2px solid var(--or);outline-offset:3px}
 #devis-modal label{display:grid;gap:6px;color:var(--os);font-weight:700;text-align:left}
 #devis-modal small{color:var(--doux);font-weight:400}
-#devis-modal input:not([type=radio]):not([type=file]),#devis-modal textarea{width:100%;min-height:50px;padding:.7em .8em;border:1.5px solid rgba(239,231,214,.35);border-radius:6px;background:var(--noir);color:var(--os);font:inherit}
+#devis-modal input:not([type=radio]):not([type=file]):not([type=checkbox]),#devis-modal textarea{width:100%;min-height:50px;padding:.7em .8em;border:1.5px solid rgba(239,231,214,.35);border-radius:6px;background:var(--noir);color:var(--os);font:inherit}
 #devis-modal input[type=file]{padding:.6em;cursor:pointer}
 #devis-modal textarea{resize:vertical}
 #devis-modal :focus-visible{outline:2px solid var(--or);outline-offset:2px}
@@ -187,6 +187,12 @@ html:has(dialog[open]){overflow:hidden}
 .dm-design span.nom{padding:8px 10px;font-weight:700;font-size:.95rem;text-align:left}
 .dm-design:has(input:checked) span.nom::before{content:"✓ ";color:var(--or)}
 .dm-loupe{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:1px solid var(--os);background:rgba(14,12,11,.85);color:#fff;font-size:1.15rem;cursor:pointer}
+#galerie-matieres [hidden]{display:none!important}
+#galerie-matieres img{aspect-ratio:1/1}
+.dm-cats{display:flex;flex-wrap:wrap;gap:8px}
+.dm-cats button{min-height:44px;padding:0 14px;border:1.5px solid rgba(239,231,214,.35);border-radius:22px;background:var(--noir);color:var(--os);font:inherit;cursor:pointer}
+.dm-cats button[aria-pressed=true]{border-color:var(--or);background:var(--cuir)}
+.dm-choisies{position:sticky;top:-14px;z-index:2;margin:0;padding:10px 0;background:var(--anthracite);color:var(--or);font-weight:700;text-align:left}
 .dm-apercus{display:flex;flex-wrap:wrap;gap:8px}
 .dm-apercus img{width:72px;height:72px;object-fit:cover;border-radius:6px}
 .dm-recap{margin:0;display:grid;gap:6px;text-align:left}
@@ -421,6 +427,20 @@ html:has(dialog[open]){overflow:hidden}
         </div>
       </fieldset>
 
+      <fieldset class="dm-etape-bloc" data-titre="Tes matières" data-p="complete housse" data-matieres hidden>
+        <legend tabindex="-1">Tes matières</legend>
+        <div class="dm-groupe" role="group" aria-labelledby="g-ref">
+          <p id="g-ref">Choisis tes matières * <small>(3 au maximum)</small></p>
+          <p class="dm-aide">Touche une photo pour la choisir, la loupe l'ouvre en grand. Pas d'idée ? Coche la case ci-dessous.</p>
+          <label class="dm-choix"><input type="checkbox" id="mat-conseil"> Je ne sais pas, conseille-moi</label>
+          <label>Chercher une matière<input type="search" id="mat-cherche" placeholder="nom ou référence" autocomplete="off"></label>
+          <div class="dm-cats" id="mat-cats" role="group" aria-label="Catégories"></div>
+          <p class="dm-choisies" id="mat-choisies" aria-live="polite"></p>
+          <div class="dm-galerie" id="galerie-matieres"></div>
+          <p class="dm-aide" id="mat-vide" role="status" hidden>Aucune matière ne correspond à ta recherche.</p>
+        </div>
+      </fieldset>
+
       <fieldset class="dm-etape-bloc" data-titre="Housse de selle" data-p="complete housse" hidden>
         <legend tabindex="-1">Housse de selle</legend>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-mat">
@@ -480,7 +500,7 @@ html:has(dialog[open]){overflow:hidden}
   </form>
 </dialog>
 
-<dialog id="zoom-design" aria-label="Design de surpiqûre en grand">
+<dialog id="zoom-design" aria-label="Photo en grand">
   <button class="dm-fermer" type="button" id="zd-fermer" aria-label="Fermer la photo">×</button>
   <div class="zd-cadre" id="zd-cadre"><img id="zd-img" alt=""></div>
   <p id="zd-legende"></p>
@@ -511,7 +531,7 @@ let etapes = toutes;
 const PARCOURS = { "Selle confort complète": "complete", "Confort": "confort", "Housse": "housse", "Réparation": "reparation" };
 function calculerEtapes() {
   const r = formDevis.querySelector('input[name="demande"]:checked'), p = r ? PARCOURS[r.value] : "complete";   // avant le choix : le parcours le plus long (le compteur ne fait que baisser)
-  etapes = toutes.filter(e => !e.dataset.p || e.dataset.p.split(" ").includes(p));
+  etapes = toutes.filter(e => (!e.dataset.p || e.dataset.p.split(" ").includes(p)) && (!e.hasAttribute("data-matieres") || matieres.length));   // aucune matière enregistrée : l'étape n'apparaît pas
   toutes.forEach(e => { e.disabled = !etapes.includes(e); });
   etapes[etapes.length - 2].append(document.getElementById("dm-commun"));   // remarques, remise, photos : à la fin de chaque parcours
 }
@@ -566,12 +586,12 @@ const LIBELLES = [
   ["Pilote : taille et poids", "pilote_taille_poids"], ["Pilote : changement de hauteur", "pilote_hauteur"], ["Pilote : centimètres", "pilote_hauteur_cm"], ["Pilote : glisse", "pilote_glisse"],
   ["Selle chauffante", "chauffante"], ["Confort premium", "premium"],
   ["Passager : taille et poids", "passager_taille_poids"], ["Passager : changement de hauteur", "passager_hauteur"], ["Passager : centimètres", "passager_hauteur_cm"], ["Passager : glisse", "passager_glisse"],
-  ["Matière", "matiere"], ["Couleur, matière et fil", "couleur"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"]
+  ["Matières choisies", "matieres_noms"], ["Matière", "matiere"], ["Couleur, matière et fil", "couleur"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"]
 ];
 
 function complet(d) {
   const choix = designs.find(x => x.id === d.surpiqure);
-  return { ...d, surpiqure_nom: choix ? `${choix.nom} (${choix.id})` : d.surpiqure };
+  return { ...d, surpiqure_nom: choix ? `${choix.nom} (${choix.id})` : d.surpiqure, matieres_noms: nomsMatieres() };
 }
 
 function recap() {
@@ -633,6 +653,78 @@ function construireGalerie(conteneur, nomChamp, liste) {
   }));
 }
 
+// ---- Matières (matieres.json, fabriqué depuis le panneau « Matières ») : jusqu'à 3 choix, recherche et catégories ----
+const MAX_MATIERES = 3;
+let matieres = [], catChoisie = "";
+const galMat = document.getElementById("galerie-matieres"), matConseil = document.getElementById("mat-conseil"), matCherche = document.getElementById("mat-cherche");
+const sansAccent = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const cochees = () => [...galMat.querySelectorAll("input:checked")].map(c => matieres[c.value]);
+
+function nomsMatieres() {
+  if (galMat.closest("fieldset").disabled) return "";   // parcours sans matière : rien dans le message
+  const noms = cochees().map(m => m.categorie ? `${m.nom} (${m.categorie})` : m.nom);
+  if (matConseil.checked) noms.push("à conseiller");
+  return noms.join(", ");
+}
+
+function majMatieres() {
+  const noms = cochees().map(m => m.nom);
+  document.getElementById("mat-choisies").textContent = noms.length ? `Choisies (${noms.length}/${MAX_MATIERES}) : ${noms.join(", ")}` : "";
+  galMat.querySelectorAll("input").forEach(c => { c.disabled = !c.checked && noms.length >= MAX_MATIERES; c.parentElement.style.opacity = c.disabled ? ".55" : ""; });
+  matConseil.setCustomValidity(matieres.length && !noms.length && !matConseil.checked ? "Choisis au moins une matière, ou coche « Je ne sais pas »." : "");
+}
+
+function filtrerMatieres() {
+  const q = sansAccent(matCherche.value.trim());
+  let n = 0;
+  [...galMat.children].forEach((carte, i) => {
+    const m = matieres[i], vu = (!catChoisie || m.categorie === catChoisie) && (!q || sansAccent(`${m.nom} ${m.categorie}`).includes(q));
+    carte.hidden = !vu; n += vu;
+  });
+  document.getElementById("mat-vide").hidden = n > 0;
+}
+
+function construireMatieres() {
+  galMat.replaceChildren(...matieres.map((m, i) => {
+    const lab = document.createElement("label");
+    lab.className = "dm-design";
+    const c = document.createElement("input");
+    c.type = "checkbox"; c.value = i;
+    const img = new Image();
+    img.loading = "lazy"; img.src = m.mini || m.photo; img.alt = "";
+    const nom = document.createElement("span");
+    nom.className = "nom"; nom.textContent = m.nom;
+    const loupe = document.createElement("button");
+    loupe.type = "button"; loupe.className = "dm-loupe"; loupe.textContent = "🔍";
+    loupe.setAttribute("aria-label", "Agrandir : " + m.nom);
+    loupe.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); agrandir({ nom: m.nom, photo: m.photo, legende: m.categorie }); });
+    lab.append(c, img, nom, loupe);
+    return lab;
+  }));
+  const cats = [...new Set(matieres.map(m => m.categorie).filter(Boolean))], zone = document.getElementById("mat-cats");
+  zone.replaceChildren(...(cats.length > 1 ? ["", ...cats] : []).map(cat => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = cat || "Toutes"; b.setAttribute("aria-pressed", cat === catChoisie);
+    b.addEventListener("click", () => { catChoisie = cat; zone.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); filtrerMatieres(); });
+    return b;
+  }));
+  majMatieres(); filtrerMatieres();
+}
+
+async function chargerMatieres() {
+  try {
+    const r = await fetch("matieres.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error("http " + r.status);
+    matieres = (await r.json()).filter(m => m && m.nom && m.photo);
+  } catch (e) { matieres = []; }
+  construireMatieres();
+}
+galMat.addEventListener("change", majMatieres);
+matConseil.addEventListener("change", majMatieres);
+matCherche.addEventListener("input", filtrerMatieres);
+matCherche.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); } });
+formDevis.addEventListener("reset", () => setTimeout(() => { catChoisie = ""; construireMatieres(); }));   // après un envoi réussi : sélection vidée
+
 const zoomDesign = document.getElementById("zoom-design"), zdCadre = document.getElementById("zd-cadre");
 function agrandir(x) {
   const img = document.getElementById("zd-img");
@@ -650,6 +742,7 @@ let declencheur = null;
 document.getElementById("devis-ouvrir").addEventListener("click", e => {
   declencheur = e.currentTarget;
   if (!designs.length) chargerDesigns();
+  if (!matieres.length) chargerMatieres().then(() => afficherEtape(courante, false));
   afficherEtape(courante, false);
   modal.showModal();
   etapes[courante].querySelector("legend").focus();

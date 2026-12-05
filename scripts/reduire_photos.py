@@ -11,10 +11,17 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from generer import nom_miniature
+
 MAX_COTE = 1800
 MAX_POIDS = 600 * 1024  # 600 Ko
 QUALITE_JPEG = 82
 EXTENSIONS_IMAGE = {".jpg", ".jpeg", ".png"}
+# Photos de matières (img/matieres/, plus de 100) : plus petites, informations de la photo (lieu, appareil) retirées, miniature carrée.
+MATIERE_COTE = 1200
+MATIERE_POIDS = 300 * 1024
+COTE_MINI = 360
+EXTENSIONS_MATIERE = EXTENSIONS_IMAGE | {".webp"}
 
 
 def _vers_rgb(im: Image.Image) -> Image.Image:
@@ -34,7 +41,7 @@ def _mettre_a_jour_yaml(contenu_dir: Path, remplacements: dict[str, str]) -> lis
     if not remplacements or not contenu_dir.is_dir():
         return []
     modifies: list[Path] = []
-    for yml in sorted(contenu_dir.glob("*.yml")):
+    for yml in sorted(contenu_dir.rglob("*.yml")):
         texte = yml.read_text(encoding="utf-8")
         nouveau = texte
         for ancien, cible in remplacements.items():
@@ -53,21 +60,33 @@ def reduire_dossier(img_dir: Path, contenu_dir: Path) -> tuple[int, int]:
     nb_reduites = 0
     remplacements: dict[str, str] = {}
 
-    for chemin in sorted(img_dir.iterdir()):
-        if not chemin.is_file() or chemin.suffix.lower() not in EXTENSIONS_IMAGE:
+    for chemin in sorted(img_dir.iterdir()) + _photos_matieres(img_dir):
+        matiere = chemin.parent != img_dir
+        if not chemin.is_file() or chemin.suffix.lower() not in (EXTENSIONS_MATIERE if matiere else EXTENSIONS_IMAGE):
             continue
+        max_cote, max_poids = (MATIERE_COTE, MATIERE_POIDS) if matiere else (MAX_COTE, MAX_POIDS)
 
         poids = chemin.stat().st_size
-        with Image.open(chemin) as im_orig:
+        try:
+            im_orig = Image.open(chemin)
+            im_orig.load()
+        except Exception as exc:
+            if not matiere:
+                raise
+            print(f"Photo de matière illisible, ignorée : {chemin.name} ({exc})", file=sys.stderr)
+            continue
+        with im_orig:
+            a_convertir = matiere and chemin.suffix.lower() not in {".jpg", ".jpeg"}
+            infos = matiere and len(im_orig.getexif()) > 0
             im = ImageOps.exif_transpose(im_orig)
             largeur, hauteur = im.size
             plus_grand = max(largeur, hauteur)
 
-            if plus_grand <= MAX_COTE and poids <= MAX_POIDS:
+            if plus_grand <= max_cote and poids <= max_poids and not a_convertir and not infos:
                 continue
 
-            if plus_grand > MAX_COTE:
-                echelle = MAX_COTE / plus_grand
+            if plus_grand > max_cote:
+                echelle = max_cote / plus_grand
                 nouvelle_taille = (
                     max(1, round(largeur * echelle)),
                     max(1, round(hauteur * echelle)),
@@ -75,7 +94,7 @@ def reduire_dossier(img_dir: Path, contenu_dir: Path) -> tuple[int, int]:
                 im = im.resize(nouvelle_taille, Image.Resampling.LANCZOS)
 
             im_rgb = _vers_rgb(im)
-            est_png = chemin.suffix.lower() == ".png"
+            est_png = chemin.suffix.lower() == ".png" or a_convertir   # à enregistrer sous un nom en .jpg
 
             if est_png:
                 cible = chemin.with_suffix(".jpg")
@@ -86,7 +105,7 @@ def reduire_dossier(img_dir: Path, contenu_dir: Path) -> tuple[int, int]:
             else:
                 cible = chemin
 
-            fd, tmp_path = tempfile.mkstemp(prefix=".img-", suffix=".jpg", dir=str(img_dir))
+            fd, tmp_path = tempfile.mkstemp(prefix=".img-", suffix=".jpg", dir=str(chemin.parent))
             os.close(fd)
             try:
                 im_rgb.save(tmp_path, format="JPEG", quality=QUALITE_JPEG, optimize=True)
@@ -98,12 +117,44 @@ def reduire_dossier(img_dir: Path, contenu_dir: Path) -> tuple[int, int]:
 
         if est_png and cible != chemin:
             chemin.unlink()
-            remplacements[f"img/{chemin.name}"] = f"img/{cible.name}"
+            remplacements[f"img/{chemin.relative_to(img_dir).as_posix()}"] = f"img/{cible.relative_to(img_dir).as_posix()}"
 
         nb_reduites += 1
 
     yml_modifies = _mettre_a_jour_yaml(contenu_dir, remplacements)
+    _fabriquer_miniatures(img_dir)
     return nb_reduites, len(yml_modifies)
+
+
+def _photos_matieres(img_dir: Path) -> list[Path]:
+    """Toutes les photos de img/matieres/ (sous-dossiers compris), sans les miniatures."""
+    base = img_dir / "matieres"
+    if not base.is_dir():
+        return []
+    return sorted(p for p in base.rglob("*")
+                  if p.is_file() and p.suffix.lower() in EXTENSIONS_MATIERE and p.relative_to(base).parts[0] != "mini")
+
+
+def _fabriquer_miniatures(img_dir: Path) -> None:
+    """Miniature carrée de chaque photo de matière ; retire les miniatures sans photo."""
+    voulues: set[Path] = set()
+    for photo in _photos_matieres(img_dir):
+        cible = img_dir.parent / nom_miniature(f"img/{photo.relative_to(img_dir).as_posix()}")
+        try:
+            with Image.open(photo) as im:
+                mini = ImageOps.fit(_vers_rgb(ImageOps.exif_transpose(im)), (COTE_MINI, COTE_MINI), Image.Resampling.LANCZOS)
+        except Exception as exc:
+            print(f"Miniature impossible : {photo.name} ({exc})", file=sys.stderr)
+            continue
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        mini.info.clear()
+        mini.save(cible, format="JPEG", quality=78, optimize=True)
+        voulues.add(cible)
+    dossier = img_dir / "matieres" / "mini"
+    if dossier.is_dir():
+        for ancienne in dossier.glob("*.jpg"):
+            if ancienne not in voulues:
+                ancienne.unlink()
 
 
 def main() -> None:

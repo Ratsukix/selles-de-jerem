@@ -6,6 +6,54 @@ media:
   rename: safe
 
 content:
+  - name: matieres
+    label: Matières
+    type: collection
+    path: contenu/matieres
+    format: yaml
+    filename: '{primary}-{year}{month}{day}-{hour}{minute}{second}.yml'
+    view:
+      fields: [photo, nom, categorie, disponible]
+      primary: nom
+      sort: [nom, categorie]
+      search: [nom, categorie]
+      default:
+        sort: nom
+        order: asc
+    fields:
+      - name: photo
+        label: Photo de la matière
+        type: image
+        required: true
+        options:
+          path: img/matieres
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+      - name: nom
+        label: Nom ou référence
+        type: string
+        description: Ce que ton client verra et ce que tu recevras dans le devis (120 caractères au plus)
+        required: true
+      - name: categorie
+        label: Catégorie
+        type: select
+        required: true
+        default: Simili cuir
+        options:
+          values:
+            - Simili cuir uni antidérapant
+            - Simili cuir
+            - Cuir
+            - Autre
+      - name: disponible
+        label: Proposée aux clients
+        type: boolean
+        description: Décoche pour la masquer (plus en stock, par exemple) sans la supprimer
+        default: true
+
   - name: accueil
     label: Page d'accueil
     type: file
