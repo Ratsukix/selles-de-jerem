@@ -240,6 +240,32 @@ class TestCMS(unittest.TestCase):
         reduire_photos.reduire_dossier(self.img_dir, self.cms / "contenu")
         self.assertEqual(len(list((photos / "mini").glob("*.jpg"))), 1)
 
+    def test_panneaux_fils_et_surpiqures(self) -> None:
+        """Même fonctionnement que les matières ; « Aucune » et « Autre » entourent toujours les surpiqûres."""
+        for panneau in ("fils", "surpiqures"):
+            photos, fiches = self.img_dir / panneau, self.cms / "contenu" / panneau
+            photos.mkdir(exist_ok=True)
+            fiches.mkdir(exist_ok=True)
+            for ancienne in fiches.glob("*.yml"):
+                ancienne.unlink()
+        sortie = generer.generer_html(self.cms, img_dir=self.img_dir)
+        lire = lambda n: json.loads((sortie.parent / n).read_text(encoding="utf-8"))
+        self.assertEqual(lire("fils.json"), [])
+        self.assertEqual([x["id"] for x in lire("surpiqures.json")], ["aucune", "autre"])
+        for panneau in ("fils", "surpiqures"):
+            Image.new("RGB", (2000, 1500), (10, 10, 90)).save(self.img_dir / panneau / "bleu.png")
+            (self.cms / "contenu" / panneau / "a.yml").write_text(
+                yaml.safe_dump({"nom": "Bleu", "photo": f"img/{panneau}/bleu.png", "legende": "Essai"}, allow_unicode=True), encoding="utf-8")
+        reduire_photos.reduire_dossier(self.img_dir, self.cms / "contenu")
+        sortie = generer.generer_html(self.cms, img_dir=self.img_dir)
+        self.assertEqual([x["nom"] for x in lire("fils.json")], ["Bleu"])
+        self.assertEqual([x["id"] for x in lire("surpiqures.json")], ["aucune", "a", "autre"])
+        for fichier, taille in (("fils.json", (480, 360)), ("surpiqures.json", (480, 360))):
+            entree = next(x for x in lire(fichier) if x["id"] == "a")
+            self.assertTrue(entree["photo"].endswith("bleu.jpg"))
+            with Image.open(self.cms / entree["mini"]) as im:
+                self.assertEqual(im.size, taille)
+
     def test_cli_code_sortie_erreur(self) -> None:
         res = subprocess.run(
             [sys.executable, str(SCRIPTS_DIR / "generer.py"), "--verifier"],

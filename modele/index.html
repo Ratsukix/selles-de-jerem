@@ -172,6 +172,7 @@ html:has(dialog[open]){overflow:hidden}
 #devis-modal :focus-visible{outline:2px solid var(--or);outline-offset:2px}
 #devis-modal .invalide{border-color:#e0705f!important}
 .dm-groupe{display:grid;gap:8px}
+.dm-groupe[hidden]{display:none}
 .dm-groupe>p{margin:0;font-weight:700;text-align:left}
 .dm-choix{display:flex!important;align-items:center;gap:10px;min-height:48px;padding:.5em .8em;border:1.5px solid rgba(239,231,214,.35);border-radius:6px;background:var(--noir);font-weight:400!important;cursor:pointer}
 .dm-choix input{width:22px;height:22px;flex:none;accent-color:var(--rouge)}
@@ -452,6 +453,11 @@ html:has(dialog[open]){overflow:hidden}
           <label class="dm-choix"><input type="radio" name="matiere" value="Autre"> Autre</label>
         </div>
         <label>Couleur souhaitée, matière et fil *<textarea name="couleur" rows="3" required></textarea></label>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-fil" id="bloc-fil" hidden>
+          <p id="g-fil">Fil *</p>
+          <p class="dm-aide">Touche une photo pour choisir ton fil, la loupe l'ouvre en grand. Pas d'idée ? Choisis « Je ne sais pas ».</p>
+          <div class="dm-galerie" id="galerie-fil"></div>
+        </div>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-surp">
           <p id="g-surp">Design de surpiqûre *</p>
           <p class="dm-aide">Touche une photo pour choisir ce design. Le bouton « Agrandir » (loupe) l'ouvre en grand. Selle unie : choisis « Aucune ».</p>
@@ -586,12 +592,12 @@ const LIBELLES = [
   ["Pilote : taille et poids", "pilote_taille_poids"], ["Pilote : changement de hauteur", "pilote_hauteur"], ["Pilote : centimètres", "pilote_hauteur_cm"], ["Pilote : glisse", "pilote_glisse"],
   ["Selle chauffante", "chauffante"], ["Confort premium", "premium"],
   ["Passager : taille et poids", "passager_taille_poids"], ["Passager : changement de hauteur", "passager_hauteur"], ["Passager : centimètres", "passager_hauteur_cm"], ["Passager : glisse", "passager_glisse"],
-  ["Matières choisies", "matieres_noms"], ["Matière", "matiere"], ["Couleur, matière et fil", "couleur"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"]
+  ["Matières choisies", "matieres_noms"], ["Matière", "matiere"], ["Couleur, matière et fil", "couleur"], ["Fil", "fil_nom"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"]
 ];
 
 function complet(d) {
-  const choix = designs.find(x => x.id === d.surpiqure);
-  return { ...d, surpiqure_nom: choix ? `${choix.nom} (${choix.id})` : d.surpiqure, matieres_noms: nomsMatieres() };
+  const choix = designs.find(x => x.id === d.surpiqure), fil = fils.find(x => x.id === d.fil);
+  return { ...d, surpiqure_nom: choix ? choix.nom : d.surpiqure, fil_nom: d.fil === "conseil" ? "à conseiller" : fil ? fil.nom : "", matieres_noms: nomsMatieres() };
 }
 
 function recap() {
@@ -632,7 +638,7 @@ function construireGalerie(conteneur, nomChamp, liste) {
     lab.append(radio);
     if (x.photo) {
       const img = new Image();
-      img.src = x.photo; img.alt = x.nom; img.loading = "lazy";
+      img.src = x.mini || x.photo; img.alt = x.nom; img.loading = "lazy";
       lab.append(img);
     } else {
       const sp = document.createElement("div");
@@ -651,6 +657,19 @@ function construireGalerie(conteneur, nomChamp, liste) {
     }
     return lab;
   }));
+}
+
+// ---- Fils (fils.json, panneau « Fils ») : un seul choix ; sans aucun fil enregistré, le bloc n'apparaît pas ----
+let fils = [];
+const FIL_CONSEIL = { id: "conseil", nom: "Je ne sais pas, conseille-moi", legende: "Jeremy te conseille." };
+async function chargerFils() {
+  try {
+    const r = await fetch("fils.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error("http " + r.status);
+    fils = (await r.json()).filter(x => x && x.id && x.nom && x.photo);
+  } catch (e) { fils = []; }
+  if (fils.length) construireGalerie(document.getElementById("galerie-fil"), "fil", [FIL_CONSEIL, ...fils]);
+  document.getElementById("bloc-fil").hidden = !fils.length;
 }
 
 // ---- Matières (matieres.json, fabriqué depuis le panneau « Matières ») : jusqu'à 3 choix, recherche et catégories ----
@@ -742,6 +761,7 @@ let declencheur = null;
 document.getElementById("devis-ouvrir").addEventListener("click", e => {
   declencheur = e.currentTarget;
   if (!designs.length) chargerDesigns();
+  if (!fils.length) chargerFils();
   if (!matieres.length) chargerMatieres().then(() => afficherEtape(courante, false));
   afficherEtape(courante, false);
   modal.showModal();

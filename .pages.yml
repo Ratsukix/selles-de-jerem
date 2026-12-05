@@ -54,6 +54,84 @@ content:
         description: Décoche pour la masquer (plus en stock, par exemple) sans la supprimer
         default: true
 
+  - name: fils
+    label: Fils
+    type: collection
+    path: contenu/fils
+    format: yaml
+    filename: '{primary}-{year}{month}{day}-{hour}{minute}{second}.yml'
+    view:
+      fields: [photo, nom, disponible]
+      primary: nom
+      sort: [nom]
+      search: [nom]
+      default:
+        sort: nom
+        order: asc
+    fields:
+      - name: photo
+        label: Photo du fil
+        type: image
+        required: true
+        options:
+          path: img/fils
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+      - name: nom
+        label: Nom ou référence
+        type: string
+        description: Ce que ton client verra et ce que tu recevras dans le devis (120 caractères au plus)
+        required: true
+      - name: disponible
+        label: Proposé aux clients
+        type: boolean
+        description: Décoche pour le masquer (plus en stock, par exemple) sans le supprimer
+        default: true
+
+  - name: surpiqures
+    label: Surpiqûres
+    type: collection
+    path: contenu/surpiqures
+    format: yaml
+    filename: '{primary}-{year}{month}{day}-{hour}{minute}{second}.yml'
+    view:
+      fields: [photo, nom, disponible]
+      primary: nom
+      sort: [nom]
+      search: [nom]
+      default:
+        sort: nom
+        order: asc
+    fields:
+      - name: photo
+        label: Photo de la surpiqûre
+        type: image
+        required: true
+        options:
+          path: img/surpiqures
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+      - name: nom
+        label: Nom du modèle
+        type: string
+        description: Ce que ton client verra et ce que tu recevras dans le devis (120 caractères au plus)
+        required: true
+      - name: legende
+        label: Petite explication (facultatif)
+        type: string
+        description: Affichée quand le client ouvre la photo en grand (500 caractères au plus)
+      - name: disponible
+        label: Proposée aux clients
+        type: boolean
+        description: Décoche pour la masquer sans la supprimer
+        default: true
+
   - name: accueil
     label: Page d'accueil
     type: file

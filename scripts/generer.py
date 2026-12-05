@@ -194,24 +194,28 @@ def verifier_photo(chemin_rel: str, img_dir: Path, contexte: str) -> str:
     return rel
 
 
+# Panneaux que Jeremy remplit seul : contenu/<panneau>/*.yml, photos dans img/<panneau>/, taille de la miniature.
+PANNEAUX = {"matieres": (360, 360), "fils": (480, 360), "surpiqures": (480, 360)}
+
+
 def nom_miniature(photo: str) -> str:
-    """img/matieres/sous/a.jpg -> img/matieres/mini/sous--a.jpg.jpg (nom unique, quelle que soit l'extension)."""
-    reste = photo.removeprefix("img/matieres/").replace("/", "--")
-    return f"img/matieres/mini/{reste}.jpg"
+    """img/<panneau>/sous/a.jpg -> img/<panneau>/mini/sous--a.jpg.jpg (nom unique, quelle que soit l'extension)."""
+    _, panneau, reste = photo.split("/", 2)
+    return f"img/{panneau}/mini/{reste.replace('/', '--')}.jpg"
 
 
-def liste_matieres(base_cms: Path, img_dir: Path) -> list[dict[str, str]]:
-    """Matières du panneau (une fiche par fichier contenu/matieres/*.yml).
+def liste_panneau(base_cms: Path, img_dir: Path, panneau: str) -> list[dict[str, str]]:
+    """Fiches d'un panneau (une par fichier contenu/<panneau>/*.yml).
 
     Une fiche incomplète est ignorée avec un message : elle ne doit jamais bloquer la mise à jour du reste du site.
     """
     resultat: list[dict[str, str]] = []
-    for fiche in sorted((base_cms / "contenu" / "matieres").glob("*.yml")):
+    for fiche in sorted((base_cms / "contenu" / panneau).glob("*.yml")):
         try:
             donnees = charger_yaml(fiche)
             if donnees.get("disponible") is False or str(donnees.get("disponible")).lower() == "false":
                 continue
-            nom = verifier_longueur(str(donnees.get("nom") or "").strip(), MAX_TITRE, "Nom de la matière")
+            nom = verifier_longueur(str(donnees.get("nom") or "").strip(), MAX_TITRE, "Nom ou référence")
             if not nom:
                 raise ErreurGeneration("nom vide")
             brut = normaliser_chemin_photo(str(donnees.get("photo") or ""))
@@ -221,14 +225,30 @@ def liste_matieres(base_cms: Path, img_dir: Path) -> list[dict[str, str]]:
                 brut = enjpg
             photo = verifier_photo(brut, img_dir, nom)
         except ErreurGeneration as exc:
-            print(f"Matière ignorée ({fiche.name}) : {exc}", file=sys.stderr)
+            print(f"Fiche ignorée ({panneau}/{fiche.name}) : {exc}", file=sys.stderr)
             continue
-        mini = nom_miniature(photo) if photo.startswith("img/matieres/") else photo
+        mini = nom_miniature(photo) if photo.startswith(f"img/{panneau}/") else photo
         if not (img_dir / mini[4:]).is_file():
             mini = photo
-        resultat.append({"id": fiche.stem, "nom": nom, "categorie": str(donnees.get("categorie") or "").strip()[:60],
-                         "photo": photo, "mini": mini})
-    return sorted(resultat, key=lambda m: (m["categorie"].casefold(), m["nom"].casefold()))
+        entree = {"id": fiche.stem, "nom": nom, "photo": photo, "mini": mini}
+        for champ, maximum in (("categorie", 60), ("legende", MAX_DESCRIPTIF)):
+            valeur = str(donnees.get(champ) or "").strip()[:maximum]
+            if valeur:
+                entree[champ] = valeur
+        resultat.append(entree)
+    return sorted(resultat, key=lambda m: (m.get("categorie", "").casefold(), m["nom"].casefold()))
+
+
+# Les surpiqûres du devis gardent toujours « Aucune » et « Autre » autour des modèles de Jeremy.
+SURPIQURE_AUCUNE = {"id": "aucune", "nom": "Aucune (selle unie)", "legende": "Selle unie, sans surpiqûre."}
+SURPIQURE_AUTRE = {"id": "autre", "nom": "Autre / à définir avec toi", "legende": "Jeremy te recontacte pour définir le design."}
+
+
+def fichiers_panneaux(base_cms: Path, img_dir: Path) -> dict[str, list[dict[str, str]]]:
+    """Contenu des fichiers JSON lus par le devis."""
+    listes = {p: liste_panneau(base_cms, img_dir, p) for p in PANNEAUX}
+    listes["surpiqures"] = [SURPIQURE_AUCUNE, *listes["surpiqures"], SURPIQURE_AUTRE]
+    return listes
 
 
 def generer_html(
@@ -437,13 +457,14 @@ def generer_html(
     if "\r\n" not in modele:   # fins de ligne du modèle respectées (le dépôt stocke du LF) : sinon la page change d'octets sans changer d'aspect
         resultat = resultat.replace("\r\n", "\n")
 
-    matieres = liste_matieres(base_cms, img_dir)
+    panneaux = fichiers_panneaux(base_cms, img_dir)
 
     if verifier_seulement:
         return sortie
 
     sortie.parent.mkdir(parents=True, exist_ok=True)
-    (sortie.parent / "matieres.json").write_bytes((json.dumps(matieres, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
+    for panneau, contenu in panneaux.items():
+        (sortie.parent / f"{panneau}.json").write_bytes((json.dumps(contenu, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     fd, tmp_name = tempfile.mkstemp(prefix=".index-", suffix=".tmp", dir=str(sortie.parent))
     try:
         with os.fdopen(fd, "wb") as f:

@@ -11,17 +11,17 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
-from generer import nom_miniature
+from generer import PANNEAUX, nom_miniature
 
 MAX_COTE = 1800
 MAX_POIDS = 600 * 1024  # 600 Ko
 QUALITE_JPEG = 82
 EXTENSIONS_IMAGE = {".jpg", ".jpeg", ".png"}
-# Photos de matières (img/matieres/, plus de 100) : plus petites, informations de la photo (lieu, appareil) retirées, miniature carrée.
-MATIERE_COTE = 1200
-MATIERE_POIDS = 300 * 1024
-COTE_MINI = 360
-EXTENSIONS_MATIERE = EXTENSIONS_IMAGE | {".webp"}
+# Photos des panneaux (img/matieres/, img/fils/, img/surpiqures/) : plus petites, informations de la photo (lieu, appareil)
+# retirées, miniature à la taille du panneau.
+PANNEAU_COTE = 1200
+PANNEAU_POIDS = 300 * 1024
+EXTENSIONS_PANNEAU = EXTENSIONS_IMAGE | {".webp"}
 
 
 def _vers_rgb(im: Image.Image) -> Image.Image:
@@ -60,24 +60,24 @@ def reduire_dossier(img_dir: Path, contenu_dir: Path) -> tuple[int, int]:
     nb_reduites = 0
     remplacements: dict[str, str] = {}
 
-    for chemin in sorted(img_dir.iterdir()) + _photos_matieres(img_dir):
-        matiere = chemin.parent != img_dir
-        if not chemin.is_file() or chemin.suffix.lower() not in (EXTENSIONS_MATIERE if matiere else EXTENSIONS_IMAGE):
+    for chemin in sorted(img_dir.iterdir()) + [p for nom in PANNEAUX for p in _photos_panneau(img_dir, nom)]:
+        panneau = chemin.parent != img_dir
+        if not chemin.is_file() or chemin.suffix.lower() not in (EXTENSIONS_PANNEAU if panneau else EXTENSIONS_IMAGE):
             continue
-        max_cote, max_poids = (MATIERE_COTE, MATIERE_POIDS) if matiere else (MAX_COTE, MAX_POIDS)
+        max_cote, max_poids = (PANNEAU_COTE, PANNEAU_POIDS) if panneau else (MAX_COTE, MAX_POIDS)
 
         poids = chemin.stat().st_size
         try:
             im_orig = Image.open(chemin)
             im_orig.load()
         except Exception as exc:
-            if not matiere:
+            if not panneau:
                 raise
-            print(f"Photo de matière illisible, ignorée : {chemin.name} ({exc})", file=sys.stderr)
+            print(f"Photo illisible, ignorée : {chemin.name} ({exc})", file=sys.stderr)
             continue
         with im_orig:
-            a_convertir = matiere and chemin.suffix.lower() not in {".jpg", ".jpeg"}
-            infos = matiere and len(im_orig.getexif()) > 0
+            a_convertir = panneau and chemin.suffix.lower() not in {".jpg", ".jpeg"}
+            infos = panneau and len(im_orig.getexif()) > 0
             im = ImageOps.exif_transpose(im_orig)
             largeur, hauteur = im.size
             plus_grand = max(largeur, hauteur)
@@ -122,27 +122,28 @@ def reduire_dossier(img_dir: Path, contenu_dir: Path) -> tuple[int, int]:
         nb_reduites += 1
 
     yml_modifies = _mettre_a_jour_yaml(contenu_dir, remplacements)
-    _fabriquer_miniatures(img_dir)
+    for nom, taille in PANNEAUX.items():
+        _fabriquer_miniatures(img_dir, nom, taille)
     return nb_reduites, len(yml_modifies)
 
 
-def _photos_matieres(img_dir: Path) -> list[Path]:
-    """Toutes les photos de img/matieres/ (sous-dossiers compris), sans les miniatures."""
-    base = img_dir / "matieres"
+def _photos_panneau(img_dir: Path, nom: str) -> list[Path]:
+    """Toutes les photos de img/<panneau>/ (sous-dossiers compris), sans les miniatures."""
+    base = img_dir / nom
     if not base.is_dir():
         return []
     return sorted(p for p in base.rglob("*")
-                  if p.is_file() and p.suffix.lower() in EXTENSIONS_MATIERE and p.relative_to(base).parts[0] != "mini")
+                  if p.is_file() and p.suffix.lower() in EXTENSIONS_PANNEAU and p.relative_to(base).parts[0] != "mini")
 
 
-def _fabriquer_miniatures(img_dir: Path) -> None:
-    """Miniature carrée de chaque photo de matière ; retire les miniatures sans photo."""
+def _fabriquer_miniatures(img_dir: Path, nom: str, taille: tuple[int, int]) -> None:
+    """Miniature de chaque photo d'un panneau ; retire les miniatures sans photo."""
     voulues: set[Path] = set()
-    for photo in _photos_matieres(img_dir):
+    for photo in _photos_panneau(img_dir, nom):
         cible = img_dir.parent / nom_miniature(f"img/{photo.relative_to(img_dir).as_posix()}")
         try:
             with Image.open(photo) as im:
-                mini = ImageOps.fit(_vers_rgb(ImageOps.exif_transpose(im)), (COTE_MINI, COTE_MINI), Image.Resampling.LANCZOS)
+                mini = ImageOps.fit(_vers_rgb(ImageOps.exif_transpose(im)), taille, Image.Resampling.LANCZOS)
         except Exception as exc:
             print(f"Miniature impossible : {photo.name} ({exc})", file=sys.stderr)
             continue
@@ -150,7 +151,7 @@ def _fabriquer_miniatures(img_dir: Path) -> None:
         mini.info.clear()
         mini.save(cible, format="JPEG", quality=78, optimize=True)
         voulues.add(cible)
-    dossier = img_dir / "matieres" / "mini"
+    dossier = img_dir / nom / "mini"
     if dossier.is_dir():
         for ancienne in dossier.glob("*.jpg"):
             if ancienne not in voulues:
