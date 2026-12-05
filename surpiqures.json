@@ -5,6 +5,12 @@
   "legende": "Selle unie, sans surpiqûre."
  },
  {
+  "id": "hexagones-20261205-161548",
+  "nom": "Hexagones",
+  "photo": "img/surpiqures/r.jpg",
+  "mini": "img/surpiqures/mini/r.jpg.jpg"
+ },
+ {
   "id": "hexagones-imbriques-20261205-161312",
   "nom": "Hexagones imbriqués",
   "photo": "img/surpiqures/a710506c81762ff85f4594c6b11424ba.jpg",
