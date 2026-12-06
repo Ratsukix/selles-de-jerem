@@ -166,5 +166,12 @@
   "photo": "img/matieres/mx-20.jpg",
   "mini": "img/matieres/mini/mx-20.jpg.jpg",
   "categorie": "Simili cuir"
+ },
+ {
+  "id": "similicuir-lisse-noir-hx2-20261206-160844",
+  "nom": "Similicuir lisse noir HX2",
+  "photo": "img/matieres/hx2.jpg",
+  "mini": "img/matieres/mini/hx2.jpg.jpg",
+  "categorie": "Simili cuir"
  }
 ]
