@@ -22,6 +22,18 @@
   "reco": []
  },
  {
+  "id": "grip-bleu-husqvarna-hx31-20261206-221837",
+  "nom": "Grip bleu Husqvarna HX31",
+  "photo": "img/matieres/hx31.jpg",
+  "mini": "img/matieres/mini/hx31.jpg.jpg",
+  "categorie": "Simili cuir",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Tout-Terrain"
+  ],
+  "reco": []
+ },
+ {
   "id": "grip-cross-bleu-mx9-20261206-125736",
   "nom": "Grip cross bleu MX9",
   "photo": "img/matieres/mx-9.jpg",
