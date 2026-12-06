@@ -104,6 +104,18 @@
   "reco": []
  },
  {
+  "id": "grip-jaune-hx36-20261206-222044",
+  "nom": "Grip jaune HX36",
+  "photo": "img/matieres/hx36.jpg",
+  "mini": "img/matieres/mini/hx36.jpg.jpg",
+  "categorie": "Simili cuir",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Tout-Terrain"
+  ],
+  "reco": []
+ },
+ {
   "id": "grip-orange-hx35-20261206-222002",
   "nom": "Grip orange HX35",
   "photo": "img/matieres/hx35.jpg",
