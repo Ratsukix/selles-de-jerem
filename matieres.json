@@ -282,6 +282,18 @@
   "coup_de_coeur": true
  },
  {
+  "id": "vintage-chocolat-au-lait-hx16-20261206-220310",
+  "nom": "Vintage chocolat au lait HX16",
+  "photo": "img/matieres/hx16.jpg",
+  "mini": "img/matieres/mini/hx16.jpg.jpg",
+  "categorie": "Simili cuir",
+  "matiere_type": null,
+  "styles": [
+   "Vintage"
+  ],
+  "reco": []
+ },
+ {
   "id": "simili-gris-hx5-20261206-210649",
   "nom": "Simili gris HX5",
   "photo": "img/matieres/hx5.jpg",
