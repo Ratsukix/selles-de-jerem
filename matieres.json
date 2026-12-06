@@ -5,5 +5,12 @@
   "photo": "img/matieres/img-1165.jpg",
   "mini": "img/matieres/mini/img-1165.jpg.jpg",
   "categorie": "Autre"
+ },
+ {
+  "id": "test-2-20261206-115704",
+  "nom": "test!2",
+  "photo": "img/matieres/tyuio.jpg",
+  "mini": "img/matieres/mini/tyuio.jpg.jpg",
+  "categorie": "Simili cuir"
  }
 ]
