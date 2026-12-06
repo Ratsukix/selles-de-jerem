@@ -1,16 +1,16 @@
 [
  {
+  "id": "test-2-20261206-115704",
+  "nom": "Grip cross vert MX8",
+  "photo": "img/matieres/tyuio.jpg",
+  "mini": "img/matieres/mini/tyuio.jpg.jpg",
+  "categorie": "Simili cuir"
+ },
+ {
   "id": "nom-ou-ref-20261205-142855",
   "nom": "Simili  noir MX1",
   "photo": "img/matieres/mx-1.jpg",
   "mini": "img/matieres/mini/mx-1.jpg.jpg",
-  "categorie": "Simili cuir"
- },
- {
-  "id": "test-2-20261206-115704",
-  "nom": "test!2",
-  "photo": "img/matieres/tyuio.jpg",
-  "mini": "img/matieres/mini/tyuio.jpg.jpg",
   "categorie": "Simili cuir"
  }
 ]
