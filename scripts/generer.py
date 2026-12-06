@@ -7,6 +7,7 @@ import argparse
 import html
 import json
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -21,6 +22,17 @@ except ImportError:
 MAX_TITRE = 120
 MAX_DESCRIPTIF = 500
 FORMATS_VALIDES = {"normal", "haute", "large"}
+TYPES_MATIERE_VALIDES = ("simili cuir", "cuir")
+RECOS_VALIDES = ("assise pilote", "assise passager", "flancs", "passepoil")
+MAX_STYLES = 10
+MAX_LONGUEUR_STYLE = 40
+COULEURS_VALIDES = {
+    couleur.casefold(): couleur
+    for couleur in (
+        "Noir", "Blanc", "Gris", "Beige", "Marron", "Rouge", "Orange",
+        "Jaune", "Vert", "Bleu", "Violet", "Rose", "Doré", "Argenté",
+    )
+}
 
 
 class ErreurGeneration(Exception):
@@ -117,7 +129,19 @@ def _parser_yaml_simple(texte: str) -> Any:
             cle = _dequoter(cle)
             val_str = val_str.strip()
             idx += 1
-            if val_str:
+            if cle in ("couleur", "styles", "reco") and val_str.startswith("[") and val_str.endswith("]"):
+                # Accepte aussi les listes YAML écrites sur une seule ligne.
+                scalaire = r'''"(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^\s,\[\]{}'"][^,\[\]{}]*'''
+                elements = val_str[1:-1].strip()
+                if re.fullmatch(rf"(?:{scalaire})(?:\s*,\s*(?:{scalaire}))*\s*,?", elements):
+                    resultat[cle] = [_dequoter(item.group()) for item in re.finditer(scalaire, elements)]
+                else:
+                    resultat[cle] = []
+            elif cle == "coup_de_coeur" and val_str.lower() in ("true", "false"):
+                resultat[cle] = val_str.lower() == "true"
+            elif cle in ("coup_de_coeur", "matiere_type", "styles", "reco") and val_str.lower() in ("null", "~"):
+                resultat[cle] = None
+            elif val_str:
                 resultat[cle] = _dequoter(val_str)
             elif idx < len(lignes) and (
                 lignes[idx][0] > indent_dict
@@ -204,12 +228,62 @@ def nom_miniature(photo: str) -> str:
     return f"img/{panneau}/mini/{reste.replace('/', '--')}.jpg"
 
 
-def liste_panneau(base_cms: Path, img_dir: Path, panneau: str) -> list[dict[str, str]]:
+def champs_matiere(donnees: dict[str, Any], fiche: Path) -> dict[str, Any]:
+    def signaler(champ: str, valeur: Any) -> None:
+        print(f"Matière {fiche.name} : valeur ignorée pour {champ} ({valeur!r})", file=sys.stderr)
+
+    def vide(valeur: Any) -> bool:
+        return valeur is None or (isinstance(valeur, str) and not valeur.strip())
+
+    def lire_liste(champ: str) -> list[Any]:
+        valeur = donnees.get(champ)
+        if isinstance(valeur, list):
+            return valeur
+        if not vide(valeur):
+            signaler(champ, valeur)
+        return []
+
+    matiere_type = donnees.get("matiere_type")
+    if matiere_type not in TYPES_MATIERE_VALIDES:
+        if not vide(matiere_type):
+            signaler("matiere_type", matiere_type)
+        matiere_type = None
+
+    styles: dict[str, str] = {}
+    for valeur in lire_liste("styles"):
+        if vide(valeur):
+            continue
+        if not isinstance(valeur, str):
+            signaler("styles", valeur)
+            continue
+        style = valeur.strip()[:MAX_LONGUEUR_STYLE].rstrip()
+        styles.setdefault(style.casefold(), style)
+        if len(styles) == MAX_STYLES:
+            break
+
+    reco: list[str] = []
+    for valeur in lire_liste("reco"):
+        if valeur in RECOS_VALIDES:
+            if valeur not in reco:
+                reco.append(valeur)
+        elif not vide(valeur):
+            signaler("reco", valeur)
+
+    champs = {"matiere_type": matiere_type, "styles": list(styles.values()), "reco": reco}
+    coup_de_coeur = donnees.get("coup_de_coeur")
+    if coup_de_coeur is True:
+        champs["coup_de_coeur"] = True
+    elif coup_de_coeur is not False and not vide(coup_de_coeur) and coup_de_coeur != "false":
+        signaler("coup_de_coeur", coup_de_coeur)
+    return champs
+
+
+def liste_panneau(base_cms: Path, img_dir: Path, panneau: str) -> list[dict[str, Any]]:
     """Fiches d'un panneau (une par fichier contenu/<panneau>/*.yml).
 
     Une fiche incomplète est ignorée avec un message : elle ne doit jamais bloquer la mise à jour du reste du site.
     """
-    resultat: list[dict[str, str]] = []
+    resultat: list[dict[str, Any]] = []
     for fiche in sorted((base_cms / "contenu" / panneau).glob("*.yml")):
         try:
             donnees = charger_yaml(fiche)
@@ -230,11 +304,24 @@ def liste_panneau(base_cms: Path, img_dir: Path, panneau: str) -> list[dict[str,
         mini = nom_miniature(photo) if photo.startswith(f"img/{panneau}/") else photo
         if not (img_dir / mini[4:]).is_file():
             mini = photo
-        entree = {"id": fiche.stem, "nom": nom, "photo": photo, "mini": mini}
+        entree: dict[str, Any] = {"id": fiche.stem, "nom": nom, "photo": photo, "mini": mini}
         for champ, maximum in (("categorie", 60), ("legende", MAX_DESCRIPTIF)):
             valeur = str(donnees.get(champ) or "").strip()[:maximum]
             if valeur:
                 entree[champ] = valeur
+        if panneau == "matieres":
+            brut_couleur = donnees.get("couleur")
+            valeurs = brut_couleur if isinstance(brut_couleur, list) else [brut_couleur]
+            couleurs: list[str] = []
+            for valeur in valeurs:
+                if not isinstance(valeur, str):
+                    continue
+                couleur = COULEURS_VALIDES.get(valeur.strip().casefold())
+                if couleur and couleur not in couleurs:
+                    couleurs.append(couleur)
+            if couleurs:
+                entree["couleurs"] = couleurs
+            entree.update(champs_matiere(donnees, fiche))
         resultat.append(entree)
     return sorted(resultat, key=lambda m: (m.get("categorie", "").casefold(), m["nom"].casefold()))
 
@@ -244,7 +331,7 @@ SURPIQURE_AUCUNE = {"id": "aucune", "nom": "Aucune (selle unie)", "legende": "Se
 SURPIQURE_AUTRE = {"id": "autre", "nom": "Autre / à définir avec toi", "legende": "Jeremy te recontacte pour définir le design."}
 
 
-def fichiers_panneaux(base_cms: Path, img_dir: Path) -> dict[str, list[dict[str, str]]]:
+def fichiers_panneaux(base_cms: Path, img_dir: Path) -> dict[str, list[dict[str, Any]]]:
     """Contenu des fichiers JSON lus par le devis."""
     listes = {p: liste_panneau(base_cms, img_dir, p) for p in PANNEAUX}
     listes["surpiqures"] = [SURPIQURE_AUCUNE, *listes["surpiqures"], SURPIQURE_AUTRE]

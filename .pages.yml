@@ -53,6 +53,33 @@ content:
         type: boolean
         description: Décoche pour la masquer (plus en stock, par exemple) sans la supprimer
         default: true
+      - name: coup_de_coeur
+        label: Coup de cœur du sellier
+        type: boolean
+        default: false
+        description: Affiche un badge « Coup de cœur du sellier » sur cette matière
+      - name: matiere_type
+        label: Matière (type)
+        type: select
+        options:
+          values:
+            - simili cuir
+            - cuir
+      - name: styles
+        label: Univers / style
+        type: string
+        list: true
+        description: Suggestions — vintage, cross, routière.
+      - name: reco
+        label: Conseillé pour
+        type: select
+        options:
+          multiple: true
+          values:
+            - assise pilote
+            - assise passager
+            - flancs
+            - passepoil
 
   - name: fils
     label: Fils

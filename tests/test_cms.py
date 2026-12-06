@@ -3,13 +3,16 @@
 
 from __future__ import annotations
 
+import io
 import json
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 import yaml
@@ -239,6 +242,52 @@ class TestCMS(unittest.TestCase):
         (photos / "verte.jpg").unlink()
         reduire_photos.reduire_dossier(self.img_dir, self.cms / "contenu")
         self.assertEqual(len(list((photos / "mini").glob("*.jpg"))), 1)
+
+    def test_champs_facultatifs_des_matieres(self) -> None:
+        photo = next((self.img_dir / "matieres").glob("*.jpg"))
+        fiches = self.cms / "contenu" / "matieres"
+        styles = ["Vintage", "cross", "routière", "X" * 40, *(f"style {n}" for n in range(6))]
+        trop_de_styles = ", ".join(["' Vintage '", "vintage", "''", *styles[1:3], "X" * 41, *styles[4:], "en trop"])
+        cas = {
+            "absents": "",
+            "vides": "matiere_type:\nstyles: []\nreco: null\ncoup_de_coeur:\n",
+            "inconnus": "matiere_type: plastique\nreco: [toit, flancs, flancs, assise pilote]\n",
+            "vrai": f"matiere_type: cuir\nstyles: [{trop_de_styles}]\ncoup_de_coeur: true\n",
+            "faux": "matiere_type: simili cuir\ncoup_de_coeur: false\nreco:\n  - passepoil\n",
+            "texte-false": 'coup_de_coeur: "false"\nstyles:\n  - custom\n  - Custom\n',
+            "texte-true": 'coup_de_coeur: "true"\n',
+        }
+        for nom, champs in cas.items():
+            (fiches / f"{nom}.yml").write_text(
+                f"nom: {nom}\nphoto: img/matieres/{photo.name}\n{champs}", encoding="utf-8"
+            )
+
+        def meta(**champs):
+            return {"matiere_type": None, "styles": [], "reco": [], **champs}
+
+        cles = ("matiere_type", "styles", "reco", "coup_de_coeur")
+        attendu = {
+            "absents": meta(),
+            "vides": meta(),
+            "inconnus": meta(reco=["flancs", "assise pilote"]),
+            "vrai": meta(matiere_type="cuir", styles=styles, coup_de_coeur=True),
+            "faux": meta(matiere_type="simili cuir", reco=["passepoil"]),
+            "texte-false": meta(styles=["custom"]),
+            "texte-true": meta(),
+        }
+        for lecteur in (yaml, None):
+            with self.subTest(lecteur=lecteur), patch.object(generer, "_pyyaml", lecteur):
+                messages = io.StringIO()
+                with redirect_stderr(messages):
+                    sortie = generer.generer_html(self.cms, img_dir=self.img_dir)
+                entrees = json.loads((sortie.parent / "matieres.json").read_text(encoding="utf-8"))
+                self.assertEqual({
+                    entree["id"]: {champ: entree[champ] for champ in cles if champ in entree}
+                    for entree in entrees if entree["id"] in cas
+                }, attendu)
+                self.assertIn("matiere_type ('plastique')", messages.getvalue())
+                self.assertIn("reco ('toit')", messages.getvalue())
+                self.assertIn("coup_de_coeur ('true')", messages.getvalue())
 
     def test_panneaux_fils_et_surpiqures(self) -> None:
         """Même fonctionnement que les matières ; « Aucune » et « Autre » entourent toujours les surpiqûres."""
