@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: blob:; font-src 'self' file:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<title>Atelier de la selle · Les Selles de Jerem</title>
+<link rel="stylesheet" href="../polices/polices.css">
+<style>
+:root {
+  color-scheme: dark;
+  --fond: #141210;
+  --panneau: #1d1916;
+  --champ: #171411;
+  --trait: #735f51;
+  --texte: #f7ede0;
+  --doux: #c7b5a5;
+  --cuivre: #f1ae7c;
+  --titre: Cinzel, Georgia, serif;
+  --corps: Karla, system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 1rem/1.45 var(--corps) }
+button, input, select, textarea { font: inherit }
+button { cursor: pointer }
+button, input, select, textarea { color: inherit }
+:focus-visible { outline: 2px solid var(--cuivre); outline-offset: 3px }
+button:disabled { cursor: default }
+p, h1, h2, h3, figure, dl, dd { margin: 0 }
+.entete { display: flex; align-items: center; gap: .75rem; min-height: 60px; padding: 8px clamp(14px, 3vw, 42px); border-bottom: 1px solid var(--trait) }
+.entete img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; border: 1px solid #6b5342 }
+.marque { font-family: var(--titre); font-weight: 700; font-size: .86rem; letter-spacing: .07em }
+.atelier { background: var(--fond) }
+.mentions { padding: 18px clamp(14px, 3vw, 42px) 26px; border-top: 1px solid var(--trait); display: grid; gap: 6px }
+.mentions h2 { font-size: .95rem; letter-spacing: .04em }
+.scene {
+  position: sticky; top: 0; z-index: 3; min-width: 0; display: flex; flex-direction: column;
+  justify-content: space-between; isolation: isolate; overflow: hidden; border-bottom: 1px solid #59402e;
+  background: radial-gradient(ellipse at 42% 42%, #4e3729 0%, #2f251e 47%, #211915 72%, #171310 100%);
+}
+.scene::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: .26;
+  background: repeating-linear-gradient(115deg, #0000 0 2px, #e1b4940b 2px 3px, #0000 3px 6px);
+  mask-image: radial-gradient(ellipse at 34% 26%, black, transparent 90%);
+}
+.scene-titre { padding: 13px 15px 0 }
+.scene-titre p, .compteur { color: var(--cuivre); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .15em }
+h1 { font: 600 clamp(1.34rem, 3.3vw, 3.42rem)/1.08 var(--titre); margin-top: 3px }
+.viseur { width: 100%; max-width: 1180px; position: relative; margin: auto; overflow: hidden }
+.objet {
+  --pan-x: 0%; --pan-y: 0%; --echelle: 1;
+  position: relative; aspect-ratio: 920 / 450;
+  transform: translate(var(--pan-x), var(--pan-y)) scale(var(--echelle));
+  transition: transform 420ms cubic-bezier(.22,.74,.24,1);
+}
+.objet.zoome { --echelle: 1.55; cursor: grab; touch-action: none }
+.objet.zoome.deplacement { cursor: grabbing; transition: none }
+.objet svg { display: block; width: 100%; height: 100% }
+.repere {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  width: 44px; height: 44px; display: grid; place-items: center; border: 0; padding: 0;
+  border-radius: 50%; background: radial-gradient(circle, #251913eb 0 13px, #f4c4a499 13.5px 14.5px, transparent 15px);
+  color: #ffe6d2; transition: background .2s, color .2s;
+}
+.repere::before, .repere::after { content: ""; grid-area: 1/1; background: currentColor; width: 11px; height: 1.5px }
+.repere::after { transform: rotate(90deg) }
+.repere:hover, .repere[aria-pressed=true] {
+  background: radial-gradient(circle, var(--cuivre) 0 14.5px, transparent 15.5px);
+  color: #23170f;
+}
+.scene-pied { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 0 14px 9px }
+.scene-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto }
+.zone-active { color: var(--cuivre); font-size: .78rem; font-weight: 700 }
+.mention { color: #e0cbbb; font-size: .73rem; max-width: 30em }
+.outil { background: #211813; border: 1px solid #8a6952; border-radius: 7px; padding: .38rem .65rem; min-height: 44px; min-width: 44px; white-space: nowrap; font-size: .82rem }
+.outil:hover { border-color: var(--cuivre) }
+.pan-groupe { display: flex; gap: 4px; align-items: center }
+.surface { cursor: pointer }
+.configuration { min-width: 0; background: var(--panneau); padding: 18px 15px 0 }
+.avancement { display: flex; flex-direction: column; gap: .6rem; padding-bottom: 15px }
+.progression { height: 3px; border-radius: 2px; background: #41352d }
+.progression i { display: block; width: var(--avancement, 9%); height: 100%; border-radius: inherit; background: var(--cuivre); transition: width .28s }
+.corps { min-height: 230px }
+fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0 }
+.etape h2 { font: 700 clamp(1.45rem, 2.45vw, 2.2rem)/1.13 var(--corps); letter-spacing: -.035em; margin: 8px 0 6px }
+.etape h2:focus-visible { outline: 2px solid var(--cuivre); outline-offset: 4px; border-radius: 4px }
+.aide { color: var(--doux); font-size: .9rem }
+.questions { display: grid; gap: 17px; margin-top: 19px }
+.champ { display: grid; gap: .4rem; font-weight: 700 }
+.champ small { font-weight: 400 }
+input:not([type=radio]):not([type=checkbox]), select, textarea {
+  width: 100%; min-width: 0; max-width: 100%; min-height: 45px; border: 1px solid var(--trait); border-radius: 7px; background: var(--champ); padding: .59rem .73rem;
+}
+input[type=file] { overflow: hidden; text-overflow: ellipsis }
+input, select, textarea, button, .etape h2, .option { scroll-margin-top: 46vh; scroll-margin-bottom: 92px }
+textarea { resize: vertical }
+input[type=radio], input[type=checkbox] { accent-color: var(--cuivre); width: 17px; height: 17px; flex: none; margin: 0 }
+.choix { display: grid; gap: 7px }
+.choix legend { font-weight: 700; padding: 0; margin-bottom: 7px }
+.option {
+  display: flex; align-items: center; min-height: 44px; gap: 9px; padding: .48rem .7rem;
+  border: 1px solid var(--trait); border-radius: 7px; background: var(--champ); cursor: pointer;
+}
+.option:has(input:checked) { border-color: #c98859; background: #36261d }
+.option:hover { border-color: #b38060 }
+.desactive { opacity: .56 }
+.naviguer { display: flex; gap: 9px; padding: 14px 0 max(14px, env(safe-area-inset-bottom)); margin-top: 12px; border-top: 1px solid var(--trait); background: var(--panneau); position: sticky; bottom: 0; z-index: 2 }
+.primaire, .secondaire { min-height: 46px; border: 1px solid transparent; border-radius: 7px; font-weight: 700; padding: .58rem .85rem }
+.primaire { background: #edac7d; color: #24160e; flex: 1 }
+.primaire:hover { background: #ffc396 }
+.secondaire { background: transparent; border-color: #715644; color: var(--texte) }
+.secondaire:hover { border-color: var(--cuivre) }
+.secondaire:disabled { opacity: .45 }
+.zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px }
+.zone { background: var(--champ); border: 1px solid var(--trait); border-radius: 7px; padding: .47rem; min-height: 50px; text-align: left; font-weight: 700 }
+.zone small { display: block; color: var(--doux); font-weight: 400; overflow-wrap: anywhere }
+.zone[aria-pressed=true] { border-color: var(--cuivre) }
+.catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.carte { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--trait); border-radius: 7px; background: var(--champ); overflow: hidden; color: var(--texte) }
+.carte-boite { position: relative; display: flex; flex-direction: column; min-width: 0 }
+.carte-boite .carte { height: 100% }
+.loupe {
+  position: absolute; top: 4px; right: 4px; z-index: 2;
+  min-width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center;
+  border: 1px solid #8a6952; border-radius: 7px; background: #1d1916d9; color: var(--texte); font-size: .95rem;
+}
+.loupe:hover { border-color: var(--cuivre); background: #2b211bf2 }
+button.carte { padding: 0; font: inherit; text-align: left; cursor: pointer }
+.carte[aria-pressed=true], .carte:has(input:checked) { border-color: var(--cuivre); box-shadow: inset 0 0 0 1px var(--cuivre) }
+.carte img, .echantillon { width: 100%; height: 62px; display: block; object-fit: cover }
+.carte-reco {
+  position: absolute; top: 4px; left: 4px; max-width: calc(100% - 56px);
+  padding: .25rem .4rem; border-radius: 4px; background: var(--cuivre); color: #24160e;
+  font-size: .75rem; font-weight: 700; line-height: 1.2;
+}
+.carte > span:last-child { padding: .47rem .55rem; font-weight: 700; overflow-wrap: anywhere }
+.carte > span:last-child small { display: block; color: var(--doux); font-weight: 400 }
+.carte input { position: absolute; top: 7px; left: 7px }
+label.carte { cursor: pointer }
+.carte.sans-image { justify-content: center; min-height: 50px; padding-left: 1.4rem }
+.carte.sans-image input { top: 50%; transform: translateY(-50%) }
+.filtre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px }
+.filtre .champ:first-child, .filtre .champ:last-child { grid-column: 1 / -1 }
+.grip { background-image: radial-gradient(#ffffff44 13%, #0008 33%, transparent 62%); background-size: 5px 5px }
+.simili { background-image: repeating-radial-gradient(ellipse at 25% 60%, #ffffff26, #0003 1px 2px, transparent 4px 7px); background-size: 19px 13px }
+.cuir { background-image: radial-gradient(ellipse at 33% 29%, #ffffff49, #0000 75%), repeating-linear-gradient(121deg, #fff1, #0001 3px, transparent 7px) }
+.carbone { background-image: repeating-conic-gradient(#ffffff20 0% 25%, #0008 0% 50%); background-size: 8px 8px }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px }
+.recap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px 11px }
+.recap dt, .recap dd { padding-bottom: 7px; border-bottom: 1px solid var(--trait); overflow-wrap: anywhere }
+.recap dt { color: var(--doux) }
+.alerte { color: #ffc396; overflow-wrap: anywhere }
+.confirmation { padding: 12px; color: var(--texte); border: 1px solid #9a6d4f; background: #39291f; border-radius: 7px }
+.confirmation:empty { display: none }
+.bandeau-info { padding: 10px 12px; border: 1px solid #7f604b; background: #261d17; border-radius: 7px; font-size: .88rem; color: var(--doux) }
+.bandeau-info strong { color: var(--cuivre) }
+.profil-boite { border: 1px solid var(--trait); background: var(--champ); border-radius: 7px; padding: 10px 12px; display: grid; gap: 6px }
+.profil-entete { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .84rem; color: var(--doux) }
+.profil-badge { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--cuivre); font-weight: 700 }
+.profil-mini { width: 100%; height: 64px; display: block }
+.recap-liste { display: grid; gap: 16px }
+.recap-groupe { border: 1px solid var(--trait); border-radius: 7px; padding: 12px; background: var(--champ); display: grid; gap: 10px }
+.recap-entete { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+.recap-entete h3 { font-size: 1rem; color: var(--cuivre) }
+.recap-modifier { min-height: 44px; padding: .4rem .8rem; border: 1px solid #8a6952; border-radius: 7px; background: #211813; color: var(--texte); font-weight: 700; font-size: .86rem }
+.recap-modifier:hover { border-color: var(--cuivre) }
+dialog#modale-loupe {
+  max-width: min(92vw, 640px); border: 1px solid #8a6952; border-radius: 10px;
+  background: var(--panneau); color: var(--texte); padding: 16px; margin: auto;
+}
+dialog#modale-loupe::backdrop { background: #0c0907cc }
+.modale-corps { display: grid; gap: 12px }
+.modale-entete { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+.modale-entete h3 { font-size: 1.05rem; color: var(--cuivre) }
+.modale-corps img { max-width: 100%; max-height: 65vh; object-fit: contain; border-radius: 6px; background: #110d0b; margin: auto }
+@media (max-width: 799px) and (max-height: 560px) {
+  .viseur { width: min(100%, 106vh) }
+  .scene-titre { padding-top: 5px }
+  .scene-titre p { display: none }
+}
+@media (min-width: 800px) {
+  body { min-height: 100svh }
+  .atelier { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 34vw, 520px); min-height: calc(100svh - 60px) }
+  .scene { height: calc(100svh - 60px); border-right: 1px solid #59402e; border-bottom: 0 }
+  .scene-titre { padding: clamp(24px, 4vw, 65px) clamp(22px, 4vw, 63px) 0 }
+  .viseur { width: min(100%, max(280px, calc((100svh - 238px) * 2))) }
+  .scene-pied { padding: 0 clamp(22px, 4vw, 63px) 28px }
+  .mention { font-size: .86rem }
+  .outil { padding-inline: .85rem; font-size: .9rem }
+  .configuration { height: calc(100svh - 60px); padding: 27px clamp(20px, 2.7vw, 44px) 0; display: flex; flex-direction: column }
+  .configuration form { display: flex; flex: 1; flex-direction: column; min-height: 0 }
+  .corps { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; padding: 4px; margin: 0 -4px; scrollbar-color: #74523d #1d1916 }
+  .naviguer { position: static }
+  input, select, textarea, button, .etape h2, .option { scroll-margin-top: 16px; scroll-margin-bottom: 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important }
+}
+svg[viewBox="0 0 920 450"] { overflow: visible }
+figure.viseur { overflow: hidden !important; clip-path: none !important; contain: none !important }
+</style>
+</head>
+<body>
+<header class="entete"><img src="../img/logo.jpg" alt="" width="36" height="36"><span class="marque">Les Selles de Jerem</span></header>
+<main class="atelier">
+  <section class="scene" id="scene" aria-labelledby="titre-scene">
+    <header class="scene-titre"><p>Devis sur mesure</p><h1 id="titre-scene">Atelier de la selle</h1></header>
+    <figure class="viseur" aria-label="Aperçu interactif de la selle">
+      <div class="objet" id="objet">
+        <svg viewBox="0 0 920 450" role="img" aria-labelledby="titre-selle desc-selle">
+          <title id="titre-selle">Selle de moto vue de trois quarts</title>
+          <desc id="desc-selle">L’assise pilote est à gauche, le passager à droite. Les boutons ouvrent les réglages des zones.</desc>
+          <defs>
+            <path id="forme-flancs"/>
+            <path id="forme-pilote"/>
+            <path id="forme-passager"/>
+            <path id="couture"/>
+            <path id="bord-pilote"/>
+            <path id="séparation"/>
+            <path id="pli-flanc"/>
+            <radialGradient id="ombre">
+              <stop stop-color="#080503" stop-opacity=".95"/><stop offset=".63" stop-color="#0c0705" stop-opacity=".55"/><stop offset="1" stop-color="#130c08" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="chant" x1="0" x2=".22" y1="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#32251c"/><stop offset=".55" stop-color="#120d0b"/><stop offset="1" stop-color="#080605"/>
+            </linearGradient>
+            <linearGradient id="lumiere-pilote" x1=".26" y1="0" x2=".62" y2="1">
+              <stop stop-color="#ffdfbd" stop-opacity=".59"/><stop offset=".23" stop-color="#ffdbb8" stop-opacity=".28"/><stop offset=".48" stop-color="#eeb084" stop-opacity=".06"/><stop offset=".73" stop-color="#190e0b" stop-opacity=".27"/><stop offset="1" stop-color="#070505" stop-opacity=".66"/>
+            </linearGradient>
+            <linearGradient id="lumiere-passager" x1=".22" y1="0" x2=".67" y2="1">
+              <stop stop-color="#ffe2c3" stop-opacity=".62"/><stop offset=".25" stop-color="#eac4a9" stop-opacity=".31"/><stop offset=".47" stop-color="#f6ccb4" stop-opacity=".10"/><stop offset=".76" stop-color="#170b08" stop-opacity=".30"/><stop offset="1" stop-color="#080504" stop-opacity=".70"/>
+            </linearGradient>
+            <linearGradient id="lumiere-flancs" x1=".14" y1="0" x2=".57" y2=".97">
+              <stop stop-color="#f8c9a8" stop-opacity=".37"/><stop offset=".26" stop-color="#dea588" stop-opacity=".12"/><stop offset=".67" stop-color="#140d0b" stop-opacity=".42"/><stop offset="1" stop-color="#070605" stop-opacity=".86"/>
+            </linearGradient>
+            <radialGradient id="reflet" cx=".35" cy=".2" r=".67">
+              <stop stop-color="#ffd9bc" stop-opacity=".32"/><stop offset=".52" stop-color="#ffcca5" stop-opacity=".10"/><stop offset="1" stop-color="#ffbe92" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="arete" x1=".04" y1="0" x2=".9" y2=".88">
+              <stop stop-color="#f7c4a0" stop-opacity=".76"/><stop offset=".18" stop-color="#efc1a8" stop-opacity=".37"/><stop offset=".58" stop-color="#d3966e" stop-opacity=".09"/><stop offset=".86" stop-color="#ffd2b1" stop-opacity=".61"/><stop offset="1" stop-color="#402316" stop-opacity=".14"/>
+            </linearGradient>
+            <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency=".72 .91" numOctaves="2" seed="12"/>
+              <feColorMatrix type="saturate" values="0"/>
+              <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+              <feComposite in2="SourceAlpha" operator="in"/>
+            </filter>
+            <filter id="flou"><feGaussianBlur stdDeviation="2.5"/></filter>
+            <pattern id="texture-grip" patternUnits="userSpaceOnUse" width="7" height="5" patternTransform="rotate(-16)">
+              <ellipse cx="1.8" cy="2.4" rx="1.34" ry=".98" fill="#060302" opacity=".66"/>
+              <path d="M.6 2.8 Q1.6 3.8 2.8 2.9 M4 0 Q5 1 6 0" fill="none" stroke="#ffe0bf" stroke-width=".58" opacity=".47"/>
+              <ellipse cx="5.3" cy=".4" rx="1.24" ry=".85" fill="#100805" opacity=".6"/>
+            </pattern>
+            <pattern id="texture-simili" patternUnits="userSpaceOnUse" width="19" height="13" patternTransform="rotate(-14)">
+              <path d="M-1 6 Q2 3 6 4 Q10 5 10 2 L12 0 M10 2 Q12 6 15 6 T20 7 M6 4 Q7 7 3 9 L1 13 M3 9 Q9 7 12 10 T18 11 M15 6 Q13 8 12 10 M8 13 L9 10 M16 12 L17 13" fill="none" stroke="#110a08" stroke-width=".85" opacity=".72"/>
+              <path d="M0 5 Q3 2 6 3 M11 2 Q13 5 16 5 M4 10 Q9 8 11 11 M13 11 Q16 13 19 10" fill="none" stroke="#ffdbbe" stroke-width=".61" opacity=".57"/>
+            </pattern>
+            <pattern id="texture-cuir" patternUnits="userSpaceOnUse" width="24" height="14" patternTransform="rotate(-11)">
+              <path d="M0 4 Q9 2 13 4 T24 3 M0 12 Q6 7 14 9 Q19 11 24 7 M9 5 L12 8 M20 2 L17 5" fill="none" stroke="#160b06" stroke-width=".55" opacity=".55"/>
+              <path d="M0 4 Q8 3 13 5 T24 4 M2 12 Q9 8 15 10 M17 11 Q21 12 24 8" fill="none" stroke="#ffd4aa" stroke-width=".65" opacity=".60"/>
+            </pattern>
+            <pattern id="texture-carbone" patternUnits="userSpaceOnUse" width="12" height="8" patternTransform="skewX(-19) rotate(-11)">
+              <path d="M0 0H6V4H0ZM6 4H12V8H6Z" fill="#070605" opacity=".74"/>
+              <path d="M6 0H12V4H6ZM0 4H6V8H0Z" fill="#c6b8ae" opacity=".45"/>
+              <path d="M0 1H12 M0 3H12 M0 5H12 M0 7H12" fill="none" stroke="#080605" stroke-width=".67" opacity=".62"/>
+            </pattern>
+            <pattern id="alvéoles" patternUnits="userSpaceOnUse" width="42" height="36" patternTransform="translate(0 240) skewX(-16) scale(1 .68) rotate(-13)">
+              <path d="M0 9 10.5 3 21 9 21 21 10.5 27 0 21Z M21 9 31.5 3 42 9 42 21 31.5 27 21 21 M10.5 27V36 M31.5 27V36 M10.5 3V0 M31.5 3V0" fill="#0b0604" fill-opacity=".08" stroke="#090504" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M0 9 10.5 3 21 9 21 21 10.5 27 0 21Z M21 9 31.5 3 42 9 42 21 31.5 27 21 21 M10.5 27V36 M31.5 27V36 M10.5 3V0 M31.5 3V0" fill="none" stroke="#b48164" stroke-width="1.55" stroke-dasharray="2.1 1.65" stroke-linecap="round" stroke-linejoin="round" id="fil-motif"/>
+            </pattern>
+          </defs>
+          <ellipse cx="477" cy="375" rx="431" ry="73" fill="url(#ombre)"/>
+          <ellipse cx="467" cy="370" rx="350" ry="43" fill="url(#ombre)" opacity=".85" transform="rotate(-7 467 370)"/>
+          <path id="base" fill="url(#chant)" stroke="#0f0a08" stroke-width="2"/>
+          <g id="volume-flancs" class="surface" data-surface="flancs">
+            <use href="#forme-flancs" fill="#503c35" id="teinte-flancs"/>
+            <use href="#forme-flancs" fill="url(#texture-simili)" opacity=".88" id="motif-flancs"/>
+            <use href="#forme-flancs" fill="url(#lumiere-flancs)" pointer-events="none"/>
+            <use href="#forme-flancs" fill="#888" filter="url(#grain)" opacity=".32" style="mix-blend-mode:soft-light" pointer-events="none"/>
+          </g>
+          <g id="volume-pilote" class="surface" data-surface="pilote">
+            <use href="#forme-pilote" fill="#665049" id="teinte-pilote"/>
+            <use href="#forme-pilote" fill="url(#texture-simili)" opacity=".9" id="motif-pilote"/>
+            <use href="#forme-pilote" fill="url(#lumiere-pilote)" pointer-events="none"/>
+            <use href="#forme-pilote" fill="url(#reflet)" opacity=".43" pointer-events="none"/>
+            <use href="#forme-pilote" fill="#888" filter="url(#grain)" opacity=".36" style="mix-blend-mode:soft-light" pointer-events="none"/>
+          </g>
+          <g id="volume-passager" class="surface" data-surface="passager">
+            <use href="#forme-passager" fill="#454246" id="teinte-passager"/>
+            <use href="#forme-passager" fill="url(#texture-cuir)" opacity=".9" id="motif-passager"/>
+            <use href="#forme-passager" fill="url(#lumiere-passager)" pointer-events="none"/>
+            <use href="#forme-passager" fill="url(#reflet)" opacity=".52" pointer-events="none"/>
+            <use href="#forme-passager" fill="#888" filter="url(#grain)" opacity=".36" style="mix-blend-mode:soft-light" pointer-events="none"/>
+          </g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
+            <path id="liseret-haut" stroke="url(#arete)" stroke-width="2" opacity=".82" aria-hidden="true"/>
+            <use href="#pli-flanc" stroke="#100a08" stroke-width="3.2" opacity=".64"/>
+            <use href="#pli-flanc" stroke="#e0a17d" stroke-width="1.1" opacity=".33" transform="translate(0 -1.7)"/>
+            <use href="#couture" stroke="#060302" stroke-width="9.2" opacity=".48" transform="translate(0 1.5)" aria-hidden="true"/>
+            <use href="#couture" stroke="#120b08" stroke-width="6.8" opacity=".9" aria-hidden="true"/>
+            <use href="#couture" id="jonc" stroke="#956c52" stroke-width="3.6"/>
+            <use href="#couture" id="jonc-grain" stroke="url(#texture-cuir)" stroke-width="3.2"/>
+            <use href="#couture" stroke="url(#arete)" stroke-width="1.65" transform="translate(0 -1.2)"/>
+            <use href="#bord-pilote" stroke="#080403" stroke-width="4" opacity=".57" id="ombre-bord"/>
+            <use href="#bord-pilote" stroke="#bc8467" stroke-width="1.3" stroke-dasharray="2.9 3.1" opacity=".71" id="fil-bord"/>
+            <use href="#séparation" stroke="#150d0a" stroke-width="4.3" opacity=".85"/>
+            <use href="#séparation" stroke="url(#arete)" stroke-width="1.65" transform="translate(-1.5 -.2)"/>
+          </g>
+          <path id="surpiqures-pilote" fill="url(#alvéoles)" opacity=".92" pointer-events="none" hidden/>
+          <path id="surpiqures-passager" fill="url(#alvéoles)" opacity=".92" pointer-events="none" hidden/>
+          <path id="ligne-broderie" fill="none"/>
+          <text id="marquage" font-family="Karla, sans-serif" font-size="15" font-weight="700" letter-spacing="2.1" fill="#e1af87" stroke="#26160f" stroke-width=".85" paint-order="stroke fill" pointer-events="none" aria-hidden="true">
+            <textPath href="#ligne-broderie" startOffset="50%" text-anchor="middle" id="texte-brode"></textPath>
+          </text>
+        </svg>
+        <button class="repere" type="button" data-zone="pilote" style="--x:30%;--y:56%" aria-label="Régler l’assise pilote" aria-pressed="false"></button>
+        <button class="repere" type="button" data-zone="passager" style="--x:71%;--y:36%" aria-label="Régler l’assise passager" aria-pressed="false"></button>
+        <button class="repere" type="button" data-zone="flancs" style="--x:54%;--y:76%" aria-label="Régler les flancs" aria-pressed="false"></button>
+        <button class="repere" type="button" data-zone="passepoil" style="--x:82%;--y:60%" aria-label="Régler le passepoil" aria-pressed="false"></button>
+        <button class="repere" type="button" data-zone="surpiqures" style="--x:48%;--y:48%" aria-label="Régler les surpiqûres" aria-pressed="false"></button>
+        <button class="repere" type="button" data-zone="broderie" style="--x:81%;--y:36%" aria-label="Régler la broderie" aria-pressed="false"></button>
+      </div>
+    </figure>
+    <div class="scene-pied">
+      <small class="mention">Aperçu indicatif, le rendu réel dépend de ta selle</small>
+      <span class="zone-active" id="zone-active" aria-live="polite"></span>
+      <div class="scene-outils">
+        <div class="pan-groupe" id="pan-controles" hidden>
+          <button class="outil" type="button" data-pan="-12,0" aria-label="Déplacer la vue vers la gauche">←</button>
+          <button class="outil" type="button" data-pan="12,0" aria-label="Déplacer la vue vers la droite">→</button>
+          <button class="outil" type="button" data-pan="0,-10" aria-label="Déplacer la vue vers le haut">↑</button>
+          <button class="outil" type="button" data-pan="0,10" aria-label="Déplacer la vue vers le bas">↓</button>
+          <button class="outil" type="button" id="pan-centrer">Centrer</button>
+        </div>
+        <button class="outil" type="button" id="zoom" aria-pressed="false">Agrandir</button>
+      </div>
+    </div>
+  </section>
+  <aside class="configuration" aria-label="Configuration du devis">
+    <div class="avancement">
+      <p class="compteur" id="compteur">Étape 1 sur 10</p>
+      <div class="progression" id="progression" role="progressbar" aria-label="Avancement du devis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><i></i></div>
+    </div>
+    <p class="bandeau-info" id="erreur-catalogues" role="alert" hidden></p>
+    <form id="devis" novalidate>
+      <div class="corps" id="corps">
+        <p class="bandeau-info" id="bandeau-edition" hidden></p>
+        <fieldset class="etape" id="etape-vehicule" aria-labelledby="titre-vehicule">
+          <h2 id="titre-vehicule" tabindex="-1">Ton véhicule</h2>
+          <p class="aide">Commence par ta moto, ton quad ou ton cyclomoteur. Les champs marqués d’un astérisque sont obligatoires.</p>
+          <div class="questions">
+            <label class="champ">Type de véhicule *
+              <select name="vehicule" required><option value="">Choisis un véhicule</option><option>Moto</option><option>Quad</option><option>Cyclomoteur</option></select>
+            </label>
+            <label class="champ">Marque *<input name="marque" required></label>
+            <label class="champ">Modèle *<input name="modele" required></label>
+            <label class="champ">Année *<input name="annee" inputmode="numeric" required></label>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="projet" aria-labelledby="titre-projet" hidden>
+          <h2 id="titre-projet" tabindex="-1">Ta demande</h2>
+          <div class="questions">
+            <fieldset class="choix">
+              <legend>Que souhaites-tu ? *</legend>
+              <label class="option"><input type="radio" name="demande" value="Selle confort complète" required> Selle confort complète</label>
+              <label class="option"><input type="radio" name="demande" value="Confort"> Confort</label>
+              <label class="option"><input type="radio" name="demande" value="Housse"> Housse</label>
+              <label class="option"><input type="radio" name="demande" value="Réparation"> Réparation</label>
+            </fieldset>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="confort-pilote" data-parcours="complete confort" aria-labelledby="titre-confort-pilote" hidden>
+          <h2 id="titre-confort-pilote" tabindex="-1">Confort du pilote</h2>
+          <p class="aide">Choisis une rehausse ou un creusage pour voir le profil évoluer.</p>
+          <div class="questions">
+            <label class="champ">Taille et poids *<input name="pilote_taille_poids" placeholder="Ex. 1,78 m, 75 kg" required></label>
+            <fieldset class="choix">
+              <legend>Changement de hauteur ? *</legend>
+              <label class="option"><input type="radio" name="pilote_hauteur" value="Oui, rehausser" required> Oui, rehausser</label>
+              <label class="option"><input type="radio" name="pilote_hauteur" value="Oui, rabaisser"> Oui, rabaisser (creuser)</label>
+              <label class="option"><input type="radio" name="pilote_hauteur" value="Non"> Non</label>
+            </fieldset>
+            <label class="champ" data-cm="pilote">Si oui, combien de centimètres ? <small>Nombre positif facultatif (ex. 2,5)</small><input name="pilote_hauteur_cm" inputmode="decimal"></label>
+            <div class="profil-boite" id="profil-boite-pilote" aria-live="polite">
+              <div class="profil-entete"><span>Profil latéral avant / après</span><span class="profil-badge">Simulation de profil</span></div>
+              <svg class="profil-mini" viewBox="0 0 220 64" role="img" aria-label="Comparaison indicative du profil de mousse avant et après réglage">
+                <path id="profil-ref" fill="none" stroke="#8a7567" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path id="profil-actuel" fill="none" stroke="#f1ae7c" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <fieldset class="choix">
+              <legend>Glisses-tu sur la selle ? *</legend>
+              <label class="option"><input type="radio" name="pilote_glisse" value="Oui, en avant" required> Oui, en avant</label>
+              <label class="option"><input type="radio" name="pilote_glisse" value="Oui, en arrière"> Oui, en arrière</label>
+              <label class="option"><input type="radio" name="pilote_glisse" value="Non"> Non</label>
+            </fieldset>
+            <fieldset class="choix">
+              <legend>Selle chauffante ? *</legend>
+              <label class="option"><input type="radio" name="chauffante" value="Oui" required> Oui</label>
+              <label class="option"><input type="radio" name="chauffante" value="Non"> Non</label>
+            </fieldset>
+            <fieldset class="choix">
+              <legend>Passage en confort PREMIUM ? *</legend>
+              <p class="aide">Pour la selle pilote et passager, la mousse confort HR est remplacée par de la mousse confort Bultex (+50 €).</p>
+              <label class="option"><input type="radio" name="premium" value="Oui" required> Oui</label>
+              <label class="option"><input type="radio" name="premium" value="Non"> Non</label>
+            </fieldset>
+            <p class="aide" id="note-confort-pilote">La glisse, le chauffage et le confort PREMIUM sont pris en compte dans le devis sans modifier l’aperçu.</p>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="confort-passager" data-parcours="complete confort" aria-labelledby="titre-confort-passager" hidden>
+          <h2 id="titre-confort-passager" tabindex="-1">Confort du passager</h2>
+          <p class="aide">Cette étape est facultative.</p>
+          <div class="questions">
+            <label class="champ">Taille et poids<input name="passager_taille_poids"></label>
+            <fieldset class="choix">
+              <legend>Changement de hauteur ?</legend>
+              <label class="option"><input type="radio" name="passager_hauteur" value="Oui, rehausser"> Oui, rehausser</label>
+              <label class="option"><input type="radio" name="passager_hauteur" value="Oui, rabaisser"> Oui, rabaisser (creuser)</label>
+              <label class="option"><input type="radio" name="passager_hauteur" value="Non"> Non</label>
+            </fieldset>
+            <label class="champ" data-cm="passager">Si oui, combien de centimètres ? <small>Nombre positif facultatif (ex. 2,5)</small><input name="passager_hauteur_cm" inputmode="decimal"></label>
+            <fieldset class="choix">
+              <legend>Glisses-tu sur la selle ?</legend>
+              <label class="option"><input type="radio" name="passager_glisse" value="Oui, en avant"> Oui, en avant</label>
+              <label class="option"><input type="radio" name="passager_glisse" value="Oui, en arrière"> Oui, en arrière</label>
+              <label class="option"><input type="radio" name="passager_glisse" value="Non"> Non</label>
+            </fieldset>
+            <p class="aide">La hauteur modifie l’aperçu (simulation de profil) ; la glisse est intégrée au devis.</p>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="matieres" data-parcours="complete housse" aria-labelledby="titre-matieres" hidden>
+          <h2 id="titre-matieres" tabindex="-1">Tes matières</h2>
+          <p class="aide">Choisis une zone, puis une matière. 4 références maximum, réutilisables par zone.</p>
+          <div class="questions">
+            <div class="zones" id="zones" role="group" aria-label="Zones à habiller"></div>
+            <label class="option"><input type="checkbox" name="mat_conseil" value="À conseiller"> Je ne sais pas, conseille-moi</label>
+            <label class="option" id="controle-antiglisse"><input type="checkbox" id="antiglisse"> Antiglisse sur cette assise</label>
+            <div class="filtre">
+              <label class="champ">Chercher<input type="search" id="recherche" placeholder="Nom ou référence" autocomplete="off"></label>
+              <label class="champ">Matière<select id="filtre-matiere"><option value="">Toutes</option><option value="simili cuir">Simili cuir</option><option value="cuir">Cuir</option></select></label>
+              <label class="champ">Univers / style<select id="filtre-style"><option value="">Tous</option></select></label>
+              <label class="champ">Couleur<select id="filtre-couleur"><option value="">Toutes</option></select></label>
+            </div>
+            <p class="aide" id="compte-matieres" aria-live="polite"></p>
+            <div class="catalogue" id="catalogue-matieres" role="group" aria-label="Matières"></div>
+            <p class="aide" id="matieres-vides" role="status" hidden>Aucune matière ne correspond à ta recherche.</p>
+            <p class="aide">Pour plus de matières, me contacter</p>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="housse" data-parcours="complete housse" aria-labelledby="titre-housse" hidden>
+          <h2 id="titre-housse" tabindex="-1">Ta housse</h2>
+          <div class="questions">
+            <div class="bandeau-info" id="resume-zones-housse" aria-live="polite"></div>
+            <fieldset class="choix">
+              <legend>Matière souhaitée *</legend>
+              <p class="aide">Choisis « Autre » si tu veux te faire conseiller.</p>
+              <label class="option"><input type="radio" name="matiere" value="Simili cuir uni antidérapant" required> Simili cuir uni antidérapant</label>
+              <label class="option"><input type="radio" name="matiere" value="Mix de simili cuir"> Mix de simili cuir</label>
+              <label class="option"><input type="radio" name="matiere" value="Cuir"> Cuir</label>
+              <label class="option"><input type="radio" name="matiere" value="Autre"> Autre</label>
+            </fieldset>
+            <label class="champ">Couleur souhaitée, matière et fil *<textarea name="couleur" rows="3" required></textarea></label>
+            <p class="aide" id="mention-colorimetrie">En raison des différences de colorimétrie entre l'écran et la réalité, la couleur du produit reçu peut légèrement différer de celle visible en ligne.</p>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="finitions" data-parcours="complete housse" aria-labelledby="titre-finitions" hidden>
+          <h2 id="titre-finitions" tabindex="-1">Surpiqûres et fil</h2>
+          <p class="aide">Choisis un motif et un fil pour les voir sur la selle. Le choix « Autre » sera à préciser avec Jeremy.</p>
+          <div class="questions">
+            <fieldset class="choix">
+              <legend>Design de surpiqûre *</legend>
+              <div class="catalogue" id="catalogue-surpiqures"></div>
+              <p class="aide" id="info-surpiqure" aria-live="polite"></p>
+            </fieldset>
+            <fieldset class="choix" id="choix-fil">
+              <legend>Fil *</legend>
+              <div class="catalogue" id="catalogue-fils"></div>
+            </fieldset>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="broderie" data-parcours="complete housse" aria-labelledby="titre-broderie" hidden>
+          <h2 id="titre-broderie" tabindex="-1">Ta broderie</h2>
+          <div class="questions">
+            <fieldset class="choix">
+              <legend>Broderie ? *</legend>
+              <label class="option"><input type="radio" name="broderie" value="Oui" required> Oui</label>
+              <label class="option"><input type="radio" name="broderie" value="Non"> Non</label>
+              <label class="option"><input type="radio" name="broderie" value="Autre"> Autre</label>
+            </fieldset>
+            <label class="champ">Texte à broder <small>Aperçu indicatif · 18 caractères au maximum</small><input name="broderie_texte" maxlength="18"></label>
+            <label class="champ">Design de la broderie et couleur <small>Indique une couleur (ex. rouge, blanc) pour l’appliquer à l’aperçu</small><textarea name="broderie_design" rows="2"></textarea></label>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="reparation" data-parcours="reparation" aria-labelledby="titre-reparation" hidden>
+          <h2 id="titre-reparation" tabindex="-1">Ta réparation</h2>
+          <p class="aide">La réparation est étudiée sur devis ; l’aperçu visuel de la selle reste inchangé.</p>
+          <div class="questions"><label class="champ">Décris la réparation *<textarea name="reparation" rows="4" required></textarea></label></div>
+        </fieldset>
+        <fieldset class="etape" id="details" aria-labelledby="titre-details" hidden>
+          <h2 id="titre-details" tabindex="-1">Détails et photos</h2>
+          <div class="questions">
+            <label class="champ">Toutes autres informations ou demandes spécifiques<textarea name="remarques" rows="3"></textarea></label>
+            <fieldset class="choix">
+              <legend>Remise de la selle *</legend>
+              <label class="option"><input type="radio" name="remise" value="Remise en main propre" required> Remise en main propre</label>
+              <label class="option"><input type="radio" name="remise" value="Livraison"> Livraison</label>
+            </fieldset>
+            <label class="champ">Photos de ta selle actuelle ou photos d’idée
+              <small>Facultatif, 6 photos au maximum. Aperçu local uniquement.</small>
+              <input id="photos" type="file" accept="image/*" multiple aria-describedby="erreur-photos">
+            </label>
+            <p class="alerte" id="erreur-photos" role="status"></p>
+            <div class="photos" id="apercus-photos"></div>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="coordonnees" aria-labelledby="titre-coordonnees" hidden>
+          <h2 id="titre-coordonnees" tabindex="-1">Tes coordonnées</h2>
+          <div class="questions">
+            <label class="champ">Nom et prénom *<input name="nom" autocomplete="name" required></label>
+            <label class="champ">Adresse e-mail *<input name="mail" type="email" autocomplete="email" required></label>
+            <label class="champ">Adresse postale *<textarea name="adresse" rows="3" autocomplete="street-address" required></textarea></label>
+            <label class="champ">Numéro de téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+            <label class="champ">Si tu es un professionnel, SIRET<input name="siret" inputmode="numeric"></label>
+          </div>
+        </fieldset>
+        <fieldset class="etape" id="recapitulatif" aria-labelledby="titre-recapitulatif" hidden>
+          <h2 id="titre-recapitulatif" tabindex="-1">Ta selle, en résumé</h2>
+          <p class="aide">Compare tes choix à l’aperçu. Utilise « Modifier » sur une section ou « Retour » pour ajuster.</p>
+          <div class="questions">
+            <p class="confirmation" id="confirmation" role="status"></p>
+            <div class="recap-liste" id="recap"></div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="naviguer">
+        <button class="secondaire" type="button" id="retour" disabled>Retour</button>
+        <button class="primaire" type="submit" id="suite">Continuer</button>
+      </div>
+    </form>
+  </aside>
+</main>
+<footer class="mentions" id="mentions-legales">
+  <h2>Mentions légales</h2>
+  <p class="aide">En raison des différences de colorimétrie entre l'écran et la réalité, la couleur du produit reçu peut légèrement différer de celle visible en ligne.</p>
+</footer>
+<dialog id="modale-loupe" aria-labelledby="loupe-titre">
+  <div class="modale-corps">
+    <div class="modale-entete">
+      <h3 id="loupe-titre">Aperçu</h3>
+      <button class="outil" type="button" id="loupe-fermer">Fermer</button>
+    </div>
+    <img id="loupe-img" src="" alt="">
+    <p class="aide" id="loupe-legende"></p>
+  </div>
+</dialog>
+<script>
+"use strict";
+
+function demarrer(catalogues) {
+const $ = id => document.getElementById(id);
+const devis = $("devis");
+const sections = [...devis.querySelectorAll(".etape")];
+const reperes = [...document.querySelectorAll(".repere")];
+const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
+const parcours = { "Selle confort complète": "complete", Confort: "confort", Housse: "housse", "Réparation": "reparation" };
+const couleurs = {
+  Noir: "#434044", Blanc: "#cfbeaa", Gris: "#625d5c", Beige: "#b59070", Marron: "#775342",
+  Rouge: "#843933", Orange: "#b75b30", Jaune: "#b58b30", Vert: "#495f4b", Bleu: "#445570",
+  Violet: "#654b67", Rose: "#9b5b6d", Doré: "#b28b52", Argenté: "#8f8e90"
+};
+const rendus = [
+  { id: "apercu-grip", nom: "Antidérapant", couleurs: ["Noir"], teinte: "#454246", texture: "grip" },
+  { id: "apercu-simili", nom: "Simili grainé", couleurs: ["Noir"], teinte: "#4b4240", texture: "simili" },
+  { id: "apercu-cuir", nom: "Cuir brun", couleurs: ["Marron"], teinte: "#875f4a", texture: "cuir" },
+  { id: "apercu-carbone", nom: "Aspect carbone", couleurs: ["Gris"], teinte: "#515157", texture: "carbone" },
+  { id: "apercu-cuir-noir", nom: "Cuir noir", couleurs: ["Noir"], teinte: "#4b4546", texture: "cuir" },
+  { id: "apercu-simili-rouge", nom: "Simili grainé rouge", couleurs: ["Rouge"], teinte: "#853f37", texture: "simili" }
+];
+const matieres = [...rendus, ...catalogues.matieres.filter(m => m.id && m.nom && m.photo).map(m => ({
+  ...m, couleurs: m.couleurs || [],
+  teinte: couleurs[m.couleurs?.[0]] || "#665953", texture: "simili"
+}))];
+const fils = [
+  { id: "conseil", nom: "Je ne sais pas, conseille-moi", teinte: "#e5ba9b" },
+  ...catalogues.fils.filter(f => f.id && f.nom && f.photo).map(f => ({
+    ...f, teinte: couleurs[f.couleurs?.[0]] || (f.photo === "../img/fils/ktm-seeklogo.jpg" ? "#ff8a45" : "#dfb18a")
+  }))
+];
+const surpiqures = catalogues.surpiqures.filter(m => m.id && m.nom && !m.a_venir && (m.photo || ["aucune", "autre"].includes(m.id)));
+const zones = {
+  pilote: { nom: "Assise pilote", initial: { teinte: "#665049", texture: "simili" }, antiglisse: false },
+  passager: { nom: "Assise passager", initial: { teinte: "#454246", texture: "cuir" }, antiglisse: false },
+  flancs: { nom: "Flancs", initial: { teinte: "#503c35", texture: "simili" } },
+  passepoil: { nom: "Passepoil", initial: { teinte: "#956c52", texture: "cuir" } }
+};
+let zone = "pilote";
+let courante = sections[0];
+let edition = null;
+let retourRecap = false;
+let dernierRepere = null;
+let dernierDeclencheurLoupe = null;
+let cibleZoom = null;
+let zoome = false;
+let pan = { x: 0, y: 0 };
+let urlsPhotos = [];
+let nbPhotos = 0;
+let revisionPhotos = 0;
+let photosEnCours = false;
+
+// Cloner les motifs par panneau pour orienter le grain selon le volume.
+const defsSvg = document.querySelector("svg[viewBox='0 0 920 450'] defs");
+["grip", "simili", "cuir", "carbone"].forEach(tex => {
+  const base = $(`texture-${tex}`);
+  if (!base) return;
+  [["flancs", -18], ["passager", 8]].forEach(([panneau, angle]) => {
+    const clone = base.cloneNode(true);
+    clone.id = `texture-${tex}-${panneau}`;
+    const t = clone.getAttribute("patternTransform") || "";
+    clone.setAttribute("patternTransform", `${t} rotate(${angle})`.trim());
+    defsSvg.append(clone);
+  });
+});
+
+function valeur(nom) {
+  return devis.elements.namedItem(nom)?.value || "";
+}
+
+function etapesActives() {
+  const type = parcours[valeur("demande")] || "complete";
+  return sections.filter(s => !s.dataset.parcours || s.dataset.parcours.split(" ").includes(type));
+}
+
+function sansAccent(texte) {
+  return texte.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+}
+
+function ouvrirLoupe(item, declencheur) {
+  dernierDeclencheurLoupe = declencheur;
+  $("loupe-titre").textContent = item.nom;
+  $("loupe-img").src = item.photo;
+  $("loupe-img").alt = item.nom;
+  $("loupe-legende").textContent = item.legende || item.categorie || "Vignette de référence du catalogue.";
+  $("modale-loupe").showModal();
+  $("loupe-fermer").focus();
+}
+
+function faireCarte(item, controle = null) {
+  const carte = document.createElement(controle ? "label" : "button");
+  carte.className = "carte";
+  if (controle) carte.append(controle);
+  else carte.type = "button";
+  if (item.photo) {
+    const image = new Image();
+    image.alt = "";
+    image.src = item.mini || item.photo;
+    image.loading = "lazy";
+    carte.append(image);
+  } else if (item.texture) {
+    const echantillon = document.createElement("span");
+    echantillon.className = `echantillon ${item.texture}`;
+    echantillon.style.backgroundColor = item.teinte;
+    echantillon.setAttribute("aria-hidden", "true");
+    carte.append(echantillon);
+  } else carte.classList.add("sans-image");
+  const nom = document.createElement("span");
+  nom.textContent = item.nom;
+  const detail = item.categorie || (item.texture ? "Rendu simulé" : "");
+  if (detail) {
+    const sousTitre = document.createElement("small");
+    sousTitre.textContent = detail;
+    nom.append(sousTitre);
+  }
+  carte.append(nom);
+  if (item.photo) {
+    const boite = document.createElement("div");
+    boite.className = "carte-boite";
+    const loupe = document.createElement("button");
+    loupe.type = "button";
+    loupe.className = "loupe";
+    loupe.textContent = "🔍";
+    loupe.setAttribute("aria-label", `Agrandir : ${item.nom}`);
+    loupe.addEventListener("click", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      ouvrirLoupe(item, loupe);
+    });
+    boite.append(carte, loupe);
+    return { element: boite, carte };
+  }
+  return { element: carte, carte };
+}
+
+function remplirChoix(id, nom, choix) {
+  $(id).replaceChildren(...choix.map((item, index) => {
+    const controle = document.createElement("input");
+    controle.type = "radio";
+    controle.name = nom;
+    controle.value = item.id;
+    controle.required = index === 0;
+    return faireCarte(item, controle).element;
+  }));
+}
+
+function matieresChoisies() {
+  return new Set(Object.values(zones).map(z => z.matiere?.id).filter(Boolean));
+}
+
+const boutonsZones = Object.entries(zones).map(([id, z]) => {
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.className = "zone";
+  bouton.append(z.nom, document.createElement("small"));
+  bouton.addEventListener("click", () => {
+    zone = id;
+    vue(id, true);
+    majMatieres();
+  });
+  return bouton;
+});
+
+const itemsCartesMatieres = matieres.map(item => {
+  const { element, carte } = faireCarte(item);
+  if (item.coup_de_coeur === true) {
+    const patch = document.createElement("span");
+    patch.className = "carte-reco";
+    patch.textContent = "Coup de cœur du sellier";
+    carte.prepend(patch);
+  }
+  if (Array.isArray(item.reco) && item.reco.length > 0) {
+    const conseil = document.createElement("small");
+    conseil.textContent = `Conseillé pour : ${item.reco.join(", ")}`;
+    carte.lastElementChild.append(conseil);
+  }
+  carte.addEventListener("click", () => {
+    const selection = zones[zone];
+    if (selection.matiere === item) delete selection.matiere;
+    else selection.matiere = item;
+    majMatieres();
+    dessinerFinitions();
+  });
+  return { element, carte };
+});
+const cartesMatieres = itemsCartesMatieres.map(x => x.carte);
+const elementsMatieres = itemsCartesMatieres.map(x => x.element);
+
+function filtrerMatieres() {
+  const q = sansAccent($("recherche").value.trim());
+  const type = $("filtre-matiere").value;
+  const style = $("filtre-style").value;
+  const couleur = $("filtre-couleur").value;
+  elementsMatieres.forEach((el, i) => {
+    const m = matieres[i];
+    const correspondCouleur = couleur === "sans-couleur"
+      ? !m.couleurs.some(Boolean)
+      : !couleur || m.couleurs.includes(couleur);
+    el.hidden = Boolean(type && type !== (m.matiere_type ?? "").trim().toLowerCase())
+      || Boolean(style && !(m.styles ?? []).includes(style))
+      || !correspondCouleur
+      || !sansAccent(`${m.nom} ${m.categorie || ""} ${m.id}`).includes(q);
+  });
+  $("matieres-vides").hidden = elementsMatieres.some(el => !el.hidden);
+}
+
+function libelleMatiere(m) {
+  if (!m) return "À choisir";
+  return m.texture && !m.photo ? `${m.nom} (aperçu simulé)` : m.nom;
+}
+
+function majMatieres() {
+  Object.entries(zones).forEach(([id, z], i) => {
+    boutonsZones[i].setAttribute("aria-pressed", id === zone);
+    boutonsZones[i].querySelector("small").textContent = libelleMatiere(z.matiere);
+  });
+  const selection = zones[zone];
+  cartesMatieres.forEach((carte, i) => carte.setAttribute("aria-pressed", selection.matiere === matieres[i]));
+  $("controle-antiglisse").hidden = !("antiglisse" in selection);
+  $("antiglisse").checked = Boolean(selection.antiglisse);
+  $("compte-matieres").textContent = `${matieresChoisies().size} / 4 références choisies · ${selection.nom}`;
+  const resumeHousse = $("resume-zones-housse");
+  if (resumeHousse) {
+    const lignes = Object.values(zones).map(z => {
+      const mat = libelleMatiere(z.matiere);
+      return `${z.nom} : ${mat}${z.antiglisse ? " + Antiglisse" : ""}`;
+    });
+    resumeHousse.textContent = "";
+    const titre = document.createElement("strong");
+    titre.textContent = "Réglages actuels sur l’aperçu : ";
+    resumeHousse.append(titre, lignes.join(" · "));
+  }
+}
+
+function parseCmPositif(texte) {
+  const propre = texte.trim().replace(",", ".");
+  if (!propre) return null;
+  if (!/^\d+(?:\.\d+)?$/.test(propre)) return NaN;
+  const val = Number(propre);
+  return val > 0 && val <= 20 ? val : NaN;
+}
+
+function ajustement(id) {
+  const direction = valeur(`${id}_hauteur`);
+  const cm = parseCmPositif(valeur(`${id}_hauteur_cm`));
+  const amplitude = Number.isFinite(cm) ? Math.min(42, 13 + cm * 4) : 26;
+  if (direction === "Oui, rehausser") return -amplitude;
+  if (direction === "Oui, rabaisser") return amplitude;
+  return 0;
+}
+
+function tracer(id, chemin) {
+  $(id).setAttribute("d", chemin);
+}
+
+function dessinerProfil(p, a) {
+  const vehicule = valeur("vehicule") || "Moto";
+  const titres = {
+    Moto: "Selle de moto vue de trois quarts",
+    Quad: "Selle de quad vue de trois quarts",
+    Cyclomoteur: "Selle de cyclomoteur vue de trois quarts"
+  };
+  $("titre-selle").textContent = titres[vehicule] || titres.Moto;
+
+  let positions;
+  if (vehicule === "Quad") {
+    // Gabarit quad : assise large, ligne supérieure plus continue et flancs amples.
+    const nez = "M 102 246";
+    const avant = `C 108 216 142 198 188 196 C 242 194 316 ${194+p*.7} 436 ${186+p*.55}`;
+    const crête = `C 492 ${180+a*.45} 568 ${168+a*.75} 656 ${164+a*.85}
+      C 732 ${161+a*.8} 796 ${167+a*.6} 822 ${186+a*.4}
+      C 838 202 834 222 814 234`;
+    const arrière = `C 776 ${252+a*.22} 712 ${266+a*.26} 640 ${278+a*.28}
+      C 582 ${288+a*.25} 538 ${298+p*.24+a*.2} 492 ${306+p*.3}`;
+    const retour = `C 418 ${320+p*.38} 316 ${332+p*.36} 226 ${326+p*.3}
+      C 156 ${320+p*.18} 118 292 102 246`;
+    const jonction = `C 478 ${278+p*.3+a*.18} 466 ${242+p*.45+a*.16} 454 ${214+p*.48+a*.12}
+      C 448 ${198+p*.5} 442 ${190+p*.53} 436 ${186+p*.55}`;
+    const inverse = `C 442 ${190+p*.53} 448 ${198+p*.5} 454 ${214+p*.48+a*.12}
+      C 466 ${242+p*.45+a*.16} 478 ${278+p*.3+a*.18} 492 ${306+p*.3}`;
+    const bas = "C 828 248 806 286 752 312 C 676 348 564 374 468 386 C 362 400 248 396 176 374 C 122 356 96 306 102 246";
+    tracer("base", `M 100 248 ${avant} ${crête} C 834 256 812 294 758 320 C 680 356 566 384 468 396 C 358 410 242 406 168 382 C 114 364 94 312 100 248Z`);
+    tracer("forme-flancs", `${nez} ${avant} ${crête} ${bas} Z`);
+    tracer("forme-pilote", `${nez} ${avant} ${inverse} ${retour} Z`);
+    tracer("forme-passager", `M 436 ${186+p*.55} ${crête} ${arrière} ${jonction} Z`);
+    tracer("couture", `M 814 234 ${arrière} ${retour}`);
+    tracer("liseret-haut", `${nez} ${avant} ${crête}`);
+    tracer("séparation", `M 492 ${306+p*.3} ${jonction}`);
+    tracer("pli-flanc", `M 134 318 C 194 ${366+p*.18} 296 ${376+p*.2} 398 ${366+p*.16}
+      C 514 ${354+p*.14} 638 ${328+a*.16} 742 ${286+a*.18} C 782 ${270+a*.2} 804 ${252+a*.22} 816 236`);
+    tracer("bord-pilote", `M 132 260 C 162 ${302+p*.22} 236 ${316+p*.32} 314 ${314+p*.36}
+      C 386 ${312+p*.35} 436 ${304+p*.3} 476 ${294+p*.28}`);
+    tracer("surpiqures-pilote", `M 164 ${246+p*.28} C 184 ${214+p*.38} 274 ${210+p*.65} 358 ${208+p*.65}
+      C 394 ${207+p*.6} 422 ${206+p*.52} 438 ${212+p*.48} C 454 ${236+p*.42} 462 ${266+p*.34} 472 ${288+p*.3}
+      C 394 ${306+p*.35} 288 ${312+p*.32} 214 ${302+p*.24} C 180 ${296+p*.18} 158 ${272+p*.2} 164 ${246+p*.28} Z`);
+    tracer("surpiqures-passager", `M 476 ${206+a*.4} C 524 ${184+a*.65} 618 ${178+a*.72} 702 ${178+a*.7}
+      C 760 ${178+a*.62} 796 ${188+a*.5} 798 ${208+a*.38} C 796 ${226+a*.32} 744 ${244+a*.32} 668 ${260+a*.34}
+      C 604 ${272+a*.34} 546 ${280+a*.3} 508 ${288+p*.2+a*.2} C 492 ${262+p*.28+a*.2} 488 ${232+p*.24+a*.25} 476 ${206+a*.4} Z`);
+    tracer("ligne-broderie", `M 548 ${264+a*.25} Q 664 ${244+a*.28} 776 ${218+a*.26}`);
+    positions = { pilote: [30, 56+p/8], passager: [66, 48+a/6], flancs: [50, 79+p/28], passepoil: [82, 57+a/17], surpiqures: [45, 53+p/10], broderie: [80, 42+a/8] };
+  } else if (vehicule === "Cyclomoteur") {
+    // Gabarit cyclomoteur : selle plus courte, fine et plate.
+    const nez = "M 148 266";
+    const avant = `C 146 244 166 226 206 220 C 254 214 334 ${210+p*.65} 434 ${198+p*.52}`;
+    const crête = `C 492 ${190+a*.45} 568 ${182+a*.75} 652 ${178+a*.82}
+      C 718 ${176+a*.78} 766 ${184+a*.62} 784 ${202+a*.45}
+      C 796 218 790 238 770 252`;
+    const arrière = `C 736 ${272+a*.22} 676 ${284+a*.26} 612 ${294+a*.28}
+      C 554 ${304+a*.26} 510 ${312+p*.24+a*.2} 468 ${318+p*.28}`;
+    const retour = `C 402 ${328+p*.34} 316 ${338+p*.32} 244 ${334+p*.26}
+      C 186 ${330+p*.18} 154 304 148 266`;
+    const jonction = `C 458 ${292+p*.28+a*.18} 448 ${256+p*.42+a*.16} 440 ${226+p*.46+a*.12}
+      C 438 ${210+p*.48} 436 ${202+p*.5} 434 ${198+p*.52}`;
+    const inverse = `C 436 ${202+p*.5} 438 ${210+p*.48} 440 ${226+p*.46+a*.12}
+      C 448 ${256+p*.42+a*.16} 458 ${292+p*.28+a*.18} 468 ${318+p*.28}`;
+    const bas = "C 784 266 762 296 712 318 C 642 346 538 368 452 376 C 358 384 264 378 202 358 C 162 344 144 304 148 266";
+    tracer("base", `M 146 268 ${avant} ${crête} C 790 272 768 304 718 326 C 646 354 540 376 452 384 C 354 392 258 386 196 364 C 154 350 140 308 146 268Z`);
+    tracer("forme-flancs", `${nez} ${avant} ${crête} ${bas} Z`);
+    tracer("forme-pilote", `${nez} ${avant} ${inverse} ${retour} Z`);
+    tracer("forme-passager", `M 434 ${198+p*.52} ${crête} ${arrière} ${jonction} Z`);
+    tracer("couture", `M 770 252 ${arrière} ${retour}`);
+    tracer("liseret-haut", `${nez} ${avant} ${crête}`);
+    tracer("séparation", `M 468 ${318+p*.28} ${jonction}`);
+    tracer("pli-flanc", `M 176 318 C 228 ${354+p*.16} 312 ${362+p*.18} 404 ${356+p*.14}
+      C 504 ${348+p*.12} 612 ${326+a*.14} 702 ${292+a*.16} C 740 ${278+a*.18} 760 ${264+a*.2} 772 252`);
+    tracer("bord-pilote", `M 174 278 C 198 ${310+p*.2} 260 ${322+p*.28} 324 ${320+p*.3}
+      C 382 ${318+p*.3} 422 ${312+p*.26} 456 ${304+p*.24}`);
+    tracer("surpiqures-pilote", `M 198 ${268+p*.26} C 212 ${238+p*.36} 288 ${232+p*.58} 364 ${228+p*.58}
+      C 394 ${226+p*.55} 418 ${224+p*.48} 432 ${228+p*.44} C 444 ${250+p*.38} 450 ${276+p*.3} 456 ${298+p*.26}
+      C 392 ${312+p*.3} 298 ${316+p*.28} 236 ${308+p*.22} C 210 ${302+p*.18} 194 ${286+p*.18} 198 ${268+p*.26} Z`);
+    tracer("surpiqures-passager", `M 464 ${222+a*.38} C 506 ${202+a*.6} 592 ${194+a*.68} 668 ${194+a*.66}
+      C 718 ${194+a*.58} 750 ${204+a*.48} 752 ${222+a*.38} C 750 ${240+a*.3} 704 ${256+a*.3} 636 ${270+a*.32}
+      C 578 ${280+a*.32} 526 ${288+a*.28} 490 ${296+p*.18+a*.18} C 476 ${272+p*.24+a*.18} 472 ${244+p*.22+a*.22} 464 ${222+a*.38} Z`);
+    tracer("ligne-broderie", `M 526 ${276+a*.24} Q 630 ${258+a*.26} 730 ${236+a*.24}`);
+    positions = { pilote: [33, 60+p/8], passager: [63, 51+a/6], flancs: [49, 77+p/28], passepoil: [77, 60+a/17], surpiqures: [46, 56+p/10], broderie: [77, 45+a/8] };
+  } else {
+    // Gabarit moto : les deux assises rejoignent le même bord de housse ; la base garde ses ancrages.
+    const nez = "M 97 269";
+    const avant = `C 93 251 108 229 144 224 C 173 220 205 ${222 + p*.36} 242 ${218+p*.72}
+      C 325 ${211+p} 392 ${207+p} 444 ${188+p*.61}`;
+    const crête = `C 467 ${179+a*.48} 479 ${160+a*.8} 516 ${148+a}
+      C 578 ${125+a} 647 ${109+a} 717 ${106+a}
+      C 773 ${104+a} 819 ${112+a*.86} 834 ${132+a*.63}
+      C 847 ${151+a*.5} 843 ${178+a*.27} 825 ${194+a*.22}`;
+    const arrière = `C 795 ${219+a*.23} 741 ${230+a*.30} 691 ${242+a*.34}
+      C 630 ${257+a*.39} 578 ${274+a*.4} 529 ${298+p*.28+a*.22}`;
+    const retour = `C 462 ${326+p*.40} 366 ${347+p*.43} 276 ${350+p*.41}
+      C 206 ${354+p*.31} 153 ${340+p*.16} 119 311 C 106 301 96 283 97 269`;
+    const jonction = `C 503 ${281+p*.34+a*.22} 490 ${251+p*.54+a*.23} 481 ${225+p*.53+a*.18}
+      C 474 ${207+p*.55+a*.12} 460 ${194+p*.58} 444 ${188+p*.61}`;
+    const inverse = `C 460 ${194+p*.58} 474 ${207+p*.55+a*.12} 481 ${225+p*.53+a*.18}
+      C 490 ${251+p*.54+a*.23} 503 ${281+p*.34+a*.22} 529 ${298+p*.28+a*.22}`;
+    const bas = "C 835 217 819 255 770 282 C 702 320 583 351 489 371 C 396 391 300 401 230 392 C 167 385 124 360 109 327 C 100 310 94 283 97 269";
+    tracer("base", `M 95 270 ${avant} ${crête} C 840 233 821 263 776 289 C 704 330 578 367 487 385 C 386 406 286 414 211 398 C 130 381 95 335 95 270Z`);
+    tracer("forme-flancs", `${nez} ${avant} ${crête} ${bas} Z`);
+    tracer("forme-pilote", `${nez} ${avant} ${inverse} ${retour} Z`);
+    tracer("forme-passager", `M 444 ${188+p*.61} ${crête} ${arrière} ${jonction} Z`);
+    tracer("couture", `M 825 ${194+a*.22} ${arrière} ${retour}`);
+    tracer("liseret-haut", `${nez} ${avant} ${crête}`);
+    tracer("séparation", `M 529 ${298+p*.28+a*.22} ${jonction}`);
+    tracer("pli-flanc", `M 128 335 C 178 ${382+p*.20} 251 ${387+p*.23} 327 ${380+p*.20}
+      C 430 ${372+p*.18} 586 ${330+a*.17} 694 ${292+a*.18} C 749 ${272+a*.19} 793 ${250+a*.26} 817 ${217+a*.25}`);
+    tracer("bord-pilote", `M 126 281 C 143 ${318+p*.18} 209 ${339+p*.29} 273 ${336+p*.42}
+      C 353 ${334+p*.43} 432 ${320+p*.38} 500 ${296+p*.31+a*.19}`);
+    tracer("surpiqures-pilote", `M 158 ${270+p*.35} C 167 ${236+p*.42} 255 ${231+p*.75} 343 ${228+p*.89}
+      C 383 ${227+p*.85} 430 ${219+p*.62} 454 ${215+p*.57} C 477 ${237+p*.51+a*.19} 478 ${266+p*.41+a*.21} 496 ${288+p*.33+a*.20}
+      C 418 ${320+p*.41} 304 ${332+p*.42} 226 ${324+p*.31} C 191 ${319+p*.24} 155 ${303+p*.18} 158 ${270+p*.35} Z`);
+    tracer("surpiqures-passager", `M 488 ${191+p*.21+a*.51} C 529 ${154+a*.83} 624 ${134+a*.87} 709 ${128+a*.83}
+      C 774 ${122+a*.78} 810 ${138+a*.71} 814 ${158+a*.46} C 816 ${179+a*.41} 770 ${200+a*.39} 685 ${223+a*.42}
+      C 630 ${236+a*.45} 567 ${254+a*.46} 533 ${272+p*.24+a*.27} C 508 ${252+p*.34+a*.25} 514 ${217+p*.36+a*.29} 488 ${191+p*.21+a*.51} Z`);
+    tracer("ligne-broderie", `M 565 ${261+p*.14+a*.28} Q 682 ${224+a*.31} 790 ${192+a*.29}`);
+    positions = { pilote: [30, 59+p/8], passager: [68, 36+a/6], flancs: [53, 78+p/28], passepoil: [82, 58+a/17], surpiqures: [45, 50+p/10], broderie: [82, 34+a/8] };
+  }
+
+  reperes.forEach(b => {
+    const [x, y] = positions[b.dataset.zone];
+    b.style.setProperty("--x", `${x}%`);
+    b.style.setProperty("--y", `${y}%`);
+  });
+
+  // Mini profil latéral avant / après (indépendant du 3/4).
+  const ref = $("profil-ref");
+  const act = $("profil-actuel");
+  if (ref && act) {
+    const dp = p * 0.35;
+    const da = a * 0.35;
+    ref.setAttribute("d", "M 14 48 Q 36 38 72 38 T 116 32 Q 134 22 172 22 T 206 28");
+    act.setAttribute("d", `M 14 48 Q 36 ${38+dp*0.5} 72 ${38+dp} T 116 ${32+dp*0.5} Q 134 ${22+da*0.6} 172 ${22+da} T 206 ${28+da*0.4}`);
+  }
+}
+
+let profil = [0, 0];
+let destination = [0, 0];
+let animation = 0;
+function majProfil(confort) {
+  const suivant = confort ? [ajustement("pilote"), ajustement("passager")] : [0, 0];
+  if (suivant.every((v, i) => v === destination[i])) return;
+  destination = suivant;
+  cancelAnimationFrame(animation);
+  if (mouvementReduit.matches) {
+    profil = suivant;
+    dessinerProfil(...profil);
+    return;
+  }
+  const origine = profil;
+  const debut = performance.now();
+  function image(temps) {
+    const t = Math.min(1, (temps - debut) / 320);
+    profil = origine.map((v, i) => v + (suivant[i] - v) * (1 - (1 - t) ** 3));
+    dessinerProfil(...profil);
+    if (t < 1) animation = requestAnimationFrame(image);
+  }
+  animation = requestAnimationFrame(image);
+}
+
+function couleurTexte(texte) {
+  const norm = sansAccent(texte);
+  const trouvee = Object.entries(couleurs).find(([nom]) => norm.includes(sansAccent(nom)));
+  return trouvee ? trouvee[1] : null;
+}
+
+function dessinerFinitions() {
+  const personnalisation = etapesActives().includes($("matieres")) || Boolean(edition);
+  Object.entries(zones).forEach(([id, z]) => {
+    const m = (personnalisation && z.matiere) || z.initial;
+    const texture = personnalisation && z.antiglisse ? "grip" : m.texture;
+    if (id === "passepoil") {
+      $("jonc").setAttribute("stroke", m.teinte);
+      $("jonc-grain").setAttribute("stroke", `url(#texture-${texture})`);
+    } else {
+      const suffixe = id === "pilote" ? "" : `-${id}`;
+      $(`teinte-${id}`).setAttribute("fill", m.teinte);
+      $(`motif-${id}`).setAttribute("fill", `url(#texture-${texture}${suffixe})`);
+    }
+  });
+  const surpVal = valeur("surpiqure");
+  const design = personnalisation && surpiqures.find(item => item.id === surpVal);
+  const fil = personnalisation && fils.find(item => item.id === valeur("fil"));
+  const visible = Boolean(design?.photo);
+  const aucune = personnalisation && surpVal === "aucune";
+  $("surpiqures-pilote").toggleAttribute("hidden", !visible);
+  $("surpiqures-passager").toggleAttribute("hidden", !visible);
+  $("fil-bord").toggleAttribute("hidden", aucune);
+  $("ombre-bord").toggleAttribute("hidden", aucune);
+  $("fil-motif").setAttribute("stroke", fil?.teinte || "#dec0a8");
+  $("fil-bord").setAttribute("stroke", fil?.teinte || "#bc8467");
+  const infoSurp = $("info-surpiqure");
+  if (infoSurp) {
+    infoSurp.textContent = visible
+      ? "Aperçu alvéoles indicatif associé à cette référence."
+      : surpVal === "autre"
+        ? "Design personnalisé : défini avec Jeremy (aperçu uni en attendant)."
+        : aucune
+          ? "Selle unie sans surpiqûre ni point de bord."
+          : "";
+  }
+  const teinteBroderie = (personnalisation && couleurTexte(valeur("broderie_design"))) || fil?.teinte || "#e1af87";
+  $("marquage").setAttribute("fill", teinteBroderie);
+  $("texte-brode").textContent = personnalisation && valeur("broderie") !== "Non" ? valeur("broderie_texte").trim() : "";
+  majProfil(etapesActives().includes($("confort-pilote")));
+}
+
+const groupesRecap = [
+  { id: "etape-vehicule", titre: "Ton véhicule", champs: [["vehicule", "Type de véhicule"], ["marque", "Marque"], ["modele", "Modèle"], ["annee", "Année"]] },
+  { id: "projet", titre: "Ta demande", champs: [["demande", "Demande"]] },
+  { id: "reparation", titre: "Ta réparation", champs: [["reparation", "Réparation"]] },
+  { id: "confort-pilote", titre: "Confort du pilote", champs: [["pilote_taille_poids", "Taille et poids du pilote"], ["pilote_hauteur", "Hauteur du pilote"], ["pilote_hauteur_cm", "Centimètres (pilote)"], ["pilote_glisse", "Glisse du pilote"], ["chauffante", "Selle chauffante"], ["premium", "Confort PREMIUM"]] },
+  { id: "confort-passager", titre: "Confort du passager", champs: [["passager_taille_poids", "Taille et poids du passager"], ["passager_hauteur", "Hauteur du passager"], ["passager_hauteur_cm", "Centimètres (passager)"], ["passager_glisse", "Glisse du passager"]] },
+  { id: "matieres", titre: "Tes matières", champs: [["mat_conseil", "Conseil sur les matières"]] },
+  { id: "housse", titre: "Ta housse", champs: [["matiere", "Matière souhaitée"], ["couleur", "Couleur, matière et fil"]] },
+  { id: "finitions", titre: "Surpiqûres et fil", champs: [["surpiqure", "Surpiqûres"], ["fil", "Fil"]] },
+  { id: "broderie", titre: "Ta broderie", champs: [["broderie", "Broderie"], ["broderie_texte", "Texte à broder (aperçu)"], ["broderie_design", "Design et couleur de la broderie"]] },
+  { id: "details", titre: "Détails et photos", champs: [["remarques", "Autres demandes"], ["remise", "Remise de la selle"], ["photos", "Photos locales"]] },
+  { id: "coordonnees", titre: "Tes coordonnées", champs: [["nom", "Nom et prénom"], ["mail", "E-mail"], ["adresse", "Adresse postale"], ["tel", "Téléphone"], ["siret", "SIRET"]] }
+];
+
+function recapitulatif() {
+  const reponses = Object.fromEntries(new FormData(devis));
+  reponses.fil = fils.find(f => f.id === reponses.fil)?.nom;
+  reponses.surpiqure = surpiqures.find(s => s.id === reponses.surpiqure)?.nom;
+  if (reponses.broderie === "Non") {
+    delete reponses.broderie_texte;
+    delete reponses.broderie_design;
+  }
+  if (photosEnCours) reponses.photos = "Chargement des aperçus en cours…";
+  else if (nbPhotos) reponses.photos = `${nbPhotos} ${nbPhotos > 1 ? "photos" : "photo"}`;
+
+  const actives = etapesActives();
+  const blocs = groupesRecap.filter(g => actives.includes($(g.id))).map(g => {
+    let lignes = g.champs.map(([nom, intitule]) => [intitule, reponses[nom]?.trim()]);
+    if (g.id === "matieres") {
+      const zonesResume = Object.values(zones).map(z => [
+        z.nom,
+        [z.matiere ? libelleMatiere(z.matiere) : "", z.antiglisse ? "Antiglisse" : ""].filter(Boolean).join(" · ")
+      ]);
+      lignes = [...zonesResume, ...lignes];
+    }
+    const remplies = lignes.filter(([, v]) => v);
+    if (!remplies.length && g.id !== "confort-passager") return null;
+
+    const groupe = document.createElement("section");
+    groupe.className = "recap-groupe";
+    const entete = document.createElement("div");
+    entete.className = "recap-entete";
+    const titre = document.createElement("h3");
+    titre.textContent = g.titre;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "recap-modifier";
+    btn.textContent = "Modifier";
+    btn.setAttribute("aria-label", `Modifier : ${g.titre}`);
+    btn.addEventListener("click", () => {
+      retourRecap = true;
+      courante = $(g.id);
+      vue(null, false);
+      afficher();
+    });
+    entete.append(titre, btn);
+
+    const dl = document.createElement("dl");
+    dl.className = "recap";
+    if (remplies.length) {
+      dl.replaceChildren(...remplies.flatMap(([intitule, val]) => {
+        const dt = document.createElement("dt");
+        const dd = document.createElement("dd");
+        dt.textContent = intitule;
+        dd.textContent = val;
+        return [dt, dd];
+      }));
+    } else {
+      const dt = document.createElement("dt");
+      const dd = document.createElement("dd");
+      dt.textContent = "Passager";
+      dd.textContent = "Non renseigné (facultatif)";
+      dl.append(dt, dd);
+    }
+    groupe.append(entete, dl);
+    return groupe;
+  }).filter(Boolean);
+
+  $("recap").replaceChildren(...blocs);
+}
+
+function appliquerTransform() {
+  pan.x = zoome ? Math.max(-28, Math.min(28, pan.x)) : 0;
+  pan.y = zoome ? Math.max(-22, Math.min(22, pan.y)) : 0;
+  $("objet").style.setProperty("--pan-x", `${pan.x}%`);
+  $("objet").style.setProperty("--pan-y", `${pan.y}%`);
+}
+
+function vue(id, agrandir) {
+  cibleZoom = agrandir ? id : null;
+  zoome = agrandir;
+  pan = { x: 0, y: 0 };
+  const point = reperes.find(b => b.dataset.zone === id);
+  $("objet").style.transformOrigin = point ? `${point.style.getPropertyValue("--x")} ${point.style.getPropertyValue("--y")}` : "54% 55%";
+  $("objet").classList.toggle("zoome", agrandir);
+  appliquerTransform();
+  $("pan-controles").hidden = !agrandir;
+  $("zoom").setAttribute("aria-pressed", agrandir);
+  $("zoom").textContent = agrandir ? "Vue entière" : "Agrandir";
+  reperes.forEach(b => b.setAttribute("aria-pressed", b.dataset.zone === cibleZoom));
+  const nomsZones = {
+    pilote: "Assise pilote", passager: "Assise passager", flancs: "Flancs",
+    passepoil: "Passepoil", surpiqures: "Surpiqûres", broderie: "Broderie"
+  };
+  $("zone-active").textContent = id && nomsZones[id] ? `Zone active : ${nomsZones[id]}` : "";
+}
+
+function afficher(focus = true) {
+  const actives = etapesActives();
+  const section = edition || courante;
+  const numero = actives.indexOf(courante) + 1;
+  const demandeChoisie = Boolean(valeur("demande"));
+  sections.forEach(s => {
+    s.hidden = s !== section;
+    s.disabled = !actives.includes(s) && s !== edition;
+  });
+
+  const titreSection = section.querySelector("h2")?.textContent || "";
+  const taux = demandeChoisie ? Math.round(numero / actives.length * 100) : Math.round(numero / 2 * 25);
+  $("progression").setAttribute("aria-valuenow", taux);
+  $("progression").style.setProperty("--avancement", `${taux}%`);
+
+  if (edition) {
+    $("compteur").textContent = actives.includes(edition) ? "Réglage de la selle" : "Réglage de l’aperçu";
+    $("progression").setAttribute("aria-valuetext", `${$("compteur").textContent} : ${titreSection}`);
+  } else if (!demandeChoisie && numero <= 2) {
+    $("compteur").textContent = `Étape ${numero} · ${titreSection}`;
+    $("progression").setAttribute("aria-valuetext", `Étape ${numero} : ${titreSection}`);
+  } else {
+    $("compteur").textContent = `Étape ${numero} sur ${actives.length}`;
+    $("progression").setAttribute("aria-valuetext", `Étape ${numero} sur ${actives.length} : ${titreSection}`);
+  }
+
+  const bandeau = $("bandeau-edition");
+  if (edition) {
+    bandeau.hidden = false;
+    bandeau.textContent = actives.includes(edition)
+      ? "Réglage rapide de cette étape. Clique sur « Reprendre le devis » pour revenir."
+      : "Aperçu temporaire : ces réglages ne seront inclus dans le devis que si ta demande concerne une housse ou une selle complète.";
+  } else {
+    bandeau.hidden = true;
+    bandeau.textContent = "";
+  }
+
+  $("retour").disabled = !edition && !retourRecap && numero === 1;
+  $("retour").textContent = edition ? "Reprendre le devis" : retourRecap ? "Annuler" : "Retour";
+  $("suite").hidden = Boolean(edition);
+  $("suite").textContent = retourRecap
+    ? "Valider et revenir au résumé"
+    : section === $("recapitulatif") ? "Simuler l’envoi" : "Continuer";
+  $("confirmation").textContent = "";
+  if (section === $("recapitulatif")) recapitulatif();
+  majMatieres();
+  dessinerFinitions();
+  $("corps").scrollTop = 0;
+  if (focus) {
+    const titre = section.querySelector("h2");
+    titre.focus({ preventScroll: true });
+    if (matchMedia("(max-width: 799px)").matches) {
+      const haut = $("scene").getBoundingClientRect().height;
+      window.scrollTo({ top: window.scrollY + $("corps").getBoundingClientRect().top - haut, behavior: "instant" });
+    }
+  }
+}
+
+function ouvrirReglage(id, declencheur = null) {
+  const cible = id === "surpiqures" ? $("finitions") : id === "broderie" ? $("broderie") : $("matieres");
+  if (Object.hasOwn(zones, id)) zone = id;
+  if (declencheur) dernierRepere = declencheur;
+  edition = cible === courante ? null : cible;
+  vue(id, true);
+  afficher();
+}
+
+function valider(section) {
+  if (section === $("matieres") && !matieresChoisies().size && !devis.elements.mat_conseil.checked) {
+    devis.elements.mat_conseil.setCustomValidity("Choisis une matière ou coche « Je ne sais pas, conseille-moi ».");
+    devis.elements.mat_conseil.reportValidity();
+    devis.elements.mat_conseil.setCustomValidity("");
+    return false;
+  }
+  const erreur = [...section.querySelectorAll("input, select, textarea")].find(c => {
+    if (!c.willValidate) return false;
+    c.setCustomValidity("");
+    if (c.required && c.type !== "radio" && !c.value.trim()) {
+      c.setCustomValidity("Renseigne ce champ pour continuer.");
+    } else if ((c.name === "pilote_hauteur_cm" || c.name === "passager_hauteur_cm") && c.value.trim()) {
+      if (!Number.isFinite(parseCmPositif(c.value))) {
+        c.setCustomValidity("Indique un nombre positif en centimètres (ex. 2,5).");
+      }
+    }
+    return !c.checkValidity();
+  });
+  if (!erreur) return true;
+  erreur.reportValidity();
+  erreur.setCustomValidity("");
+  return false;
+}
+
+function majChamps() {
+  document.querySelectorAll("[data-cm]").forEach(label => {
+    const direction = valeur(`${label.dataset.cm}_hauteur`);
+    label.hidden = !direction || direction === "Non";
+    label.querySelector("input").disabled = label.hidden;
+  });
+  const sansBroderie = valeur("broderie") === "Non";
+  [devis.elements.broderie_texte, devis.elements.broderie_design].forEach(champ => {
+    champ.disabled = sansBroderie;
+    const label = champ.closest("label");
+    label.hidden = sansBroderie;
+    label.classList.toggle("desactive", sansBroderie);
+  });
+}
+
+devis.addEventListener("submit", e => {
+  e.preventDefault();
+  if (edition || !valider(courante)) return;
+  if (courante === $("recapitulatif")) {
+    const confirmation = $("confirmation");
+    confirmation.textContent = "Maquette : rien n'est envoyé";
+    confirmation.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  if (retourRecap) {
+    retourRecap = false;
+    courante = $("recapitulatif");
+    vue(null, false);
+    afficher();
+    return;
+  }
+  const actives = etapesActives();
+  courante = actives[actives.indexOf(courante) + 1];
+  vue(null, false);
+  afficher();
+});
+
+$("retour").addEventListener("click", () => {
+  if (edition) {
+    edition = null;
+    vue(null, false);
+    afficher(false);
+    if (dernierRepere) {
+      dernierRepere.focus();
+      dernierRepere = null;
+    } else {
+      courante.querySelector("h2").focus({ preventScroll: true });
+    }
+    return;
+  }
+  if (retourRecap) {
+    retourRecap = false;
+    courante = $("recapitulatif");
+  } else {
+    const actives = etapesActives();
+    courante = actives[actives.indexOf(courante) - 1];
+  }
+  vue(null, false);
+  afficher();
+});
+
+$("zoom").addEventListener("click", () => vue(cibleZoom, !zoome));
+document.querySelectorAll("[data-pan]").forEach(b => {
+  b.addEventListener("click", () => {
+    const [dx, dy] = b.dataset.pan.split(",").map(Number);
+    pan.x += dx;
+    pan.y += dy;
+    appliquerTransform();
+  });
+});
+$("pan-centrer").addEventListener("click", () => {
+  pan = { x: 0, y: 0 };
+  appliquerTransform();
+});
+
+// Déplacement au pointeur dans le viseur zoomé.
+let glisse = null;
+$("objet").addEventListener("pointerdown", e => {
+  if (!zoome || e.target.closest(".repere")) return;
+  glisse = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y };
+  $("objet").classList.add("deplacement");
+  $("objet").setPointerCapture(e.pointerId);
+});
+$("objet").addEventListener("pointermove", e => {
+  if (!glisse) return;
+  const rect = $("objet").getBoundingClientRect();
+  pan.x = glisse.px + ((e.clientX - glisse.x) / rect.width) * 100;
+  pan.y = glisse.py + ((e.clientY - glisse.y) / rect.height) * 100;
+  appliquerTransform();
+});
+["pointerup", "pointercancel"].forEach(ev => $("objet").addEventListener(ev, () => {
+  glisse = null;
+  $("objet").classList.remove("deplacement");
+}));
+
+$("loupe-fermer").addEventListener("click", () => $("modale-loupe").close());
+$("modale-loupe").addEventListener("click", e => {
+  if (e.target === $("modale-loupe")) $("modale-loupe").close();
+});
+$("modale-loupe").addEventListener("close", () => {
+  dernierDeclencheurLoupe?.focus();
+  dernierDeclencheurLoupe = null;
+});
+
+mouvementReduit.addEventListener("change", () => {
+  if (mouvementReduit.matches) {
+    cancelAnimationFrame(animation);
+    profil = destination;
+    dessinerProfil(...profil);
+  }
+});
+
+reperes.forEach(b => {
+  b.title = b.getAttribute("aria-label");
+  b.addEventListener("click", () => ouvrirReglage(b.dataset.zone, b));
+});
+document.querySelectorAll("[data-surface]").forEach(s => s.addEventListener("click", () => ouvrirReglage(s.dataset.surface)));
+devis.addEventListener("input", e => {
+  if (e.target.name === "demande") afficher(false);
+  if (e.target.name === "vehicule") dessinerProfil(...profil);
+  majChamps();
+  dessinerFinitions();
+});
+$("antiglisse").addEventListener("change", e => {
+  zones[zone].antiglisse = e.target.checked;
+  majMatieres();
+  dessinerFinitions();
+});
+$("recherche").addEventListener("input", filtrerMatieres);
+$("recherche").addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
+$("filtre-matiere").addEventListener("change", filtrerMatieres);
+$("filtre-style").addEventListener("change", filtrerMatieres);
+$("filtre-couleur").addEventListener("change", filtrerMatieres);
+
+function photoLocale(fichier) {
+  if (fichier.type && !fichier.type.startsWith("image/")) return Promise.resolve(null);
+  return new Promise(resoudre => {
+    const image = new Image();
+    const url = URL.createObjectURL(fichier);
+    image.alt = fichier.name;
+    image.onload = () => resoudre({ image, url });
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      resoudre(null);
+    };
+    image.src = url;
+  });
+}
+
+$("photos").addEventListener("change", async e => {
+  const revision = ++revisionPhotos;
+  const fichiers = [...e.target.files];
+  urlsPhotos.forEach(url => URL.revokeObjectURL(url));
+  urlsPhotos = [];
+  nbPhotos = 0;
+  $("apercus-photos").replaceChildren();
+  $("erreur-photos").textContent = "";
+  if (fichiers.length > 6) {
+    e.target.value = "";
+    $("erreur-photos").textContent = "Choisis 6 photos au maximum.";
+    return;
+  }
+  photosEnCours = fichiers.length > 0;
+  const images = (await Promise.all(fichiers.map(photoLocale))).filter(Boolean);
+  if (revision !== revisionPhotos) {
+    images.forEach(({ url }) => URL.revokeObjectURL(url));
+    return;
+  }
+  photosEnCours = false;
+  urlsPhotos = images.map(({ url }) => url);
+  nbPhotos = images.length;
+  $("apercus-photos").replaceChildren(...images.map(({ image }) => image));
+  if (images.length < fichiers.length) $("erreur-photos").textContent = "Certaines photos sont illisibles. Essaie un fichier JPG ou PNG.";
+  if (courante === $("recapitulatif") && !edition) recapitulatif();
+});
+
+$("zones").replaceChildren(...boutonsZones);
+$("catalogue-matieres").replaceChildren(...elementsMatieres);
+const stylesPresents = [...new Set(matieres.flatMap(m => m.styles ?? []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+stylesPresents.forEach(style => $("filtre-style").add(new Option(style, style)));
+const couleursPresentes = [...new Set(matieres.flatMap(m => m.couleurs).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+couleursPresentes.forEach(couleur => $("filtre-couleur").add(new Option(couleur, couleur)));
+$("filtre-couleur").add(new Option("Non renseignée", "sans-couleur"));
+remplirChoix("catalogue-surpiqures", "surpiqure", surpiqures);
+if (fils.length > 1) remplirChoix("catalogue-fils", "fil", fils);
+else $("choix-fil").hidden = true;
+dessinerProfil(0, 0);
+filtrerMatieres();
+majChamps();
+afficher(false);
+}
+
+async function chargerCatalogue(url) {
+  try {
+    const reponse = await fetch(url, { cache: "no-cache" });
+    if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+    const liste = await reponse.json();
+    if (!Array.isArray(liste)) throw new TypeError("Catalogue invalide");
+    return liste.map(item => {
+      const entree = { ...item };
+      for (const propriete of ["photo", "mini"]) {
+        const chemin = entree[propriete];
+        if (typeof chemin === "string" && /^img\//.test(chemin)) {
+          entree[propriete] = `../${chemin}`;
+        }
+      }
+      return entree;
+    });
+  } catch {
+    const alerte = document.getElementById("erreur-catalogues");
+    if (alerte.hidden) {
+      alerte.hidden = false;
+      alerte.textContent = "Impossible de charger les matières pour l'instant. Écris-moi directement par message.";
+    }
+    return [];
+  }
+}
+
+Promise.all([
+  chargerCatalogue("../matieres.json"),
+  chargerCatalogue("../fils.json"),
+  chargerCatalogue("../surpiqures.json")
+]).then(([matieres, fils, surpiqures]) => demarrer({ matieres, fils, surpiqures }));
+</script>
+</body>
+</html>
