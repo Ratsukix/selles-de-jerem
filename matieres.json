@@ -54,5 +54,12 @@
   "photo": "img/matieres/mx-1.jpg",
   "mini": "img/matieres/mini/mx-1.jpg.jpg",
   "categorie": "Simili cuir"
+ },
+ {
+  "id": "simili-carbon-bleu-mx11-20261206-130327",
+  "nom": "Simili Carbon bleu MX11",
+  "photo": "img/matieres/mx-11.jpg",
+  "mini": "img/matieres/mini/mx-11.jpg.jpg",
+  "categorie": "Simili cuir"
  }
 ]
