@@ -272,5 +272,17 @@
   "reco": [
    "assise pilote"
   ]
+ },
+ {
+  "id": "simili-noir-hx7-20261206-210823",
+  "nom": "Simili noir HX7",
+  "photo": "img/matieres/hx7.jpg",
+  "mini": "img/matieres/mini/hx7.jpg.jpg",
+  "categorie": "Simili cuir uni antidérapant",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "reco": [
+   "assise pilote"
+  ]
  }
 ]
