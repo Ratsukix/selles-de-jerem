@@ -220,6 +220,16 @@
   "reco": []
  },
  {
+  "id": "similicuir-lisse-noir-hx2-20261206-160844",
+  "nom": "Simili lisse noir HX2",
+  "photo": "img/matieres/hx2.jpg",
+  "mini": "img/matieres/mini/hx2.jpg.jpg",
+  "categorie": "Simili cuir",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "reco": []
+ },
+ {
   "id": "simili-noir-mx15-20261206-131015",
   "nom": "Simili noir MX15",
   "photo": "img/matieres/mx-15.jpg",
@@ -244,16 +254,6 @@
   "nom": "Simili peau de pêche noir HX3",
   "photo": "img/matieres/hx3.jpg",
   "mini": "img/matieres/mini/hx3.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "similicuir-lisse-noir-hx2-20261206-160844",
-  "nom": "Similicuir lisse noir HX2",
-  "photo": "img/matieres/hx2.jpg",
-  "mini": "img/matieres/mini/hx2.jpg.jpg",
   "categorie": "Simili cuir",
   "matiere_type": null,
   "styles": [],
