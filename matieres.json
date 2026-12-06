@@ -260,5 +260,17 @@
   "styles": [],
   "reco": [],
   "coup_de_coeur": true
+ },
+ {
+  "id": "simili-gris-hx5-20261206-210649",
+  "nom": "Simili gris HX5",
+  "photo": "img/matieres/hx5.jpg",
+  "mini": "img/matieres/mini/hx5.jpg.jpg",
+  "categorie": "Simili cuir uni antidérapant",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "reco": [
+   "assise pilote"
+  ]
  }
 ]
