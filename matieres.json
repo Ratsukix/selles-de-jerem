@@ -82,5 +82,12 @@
   "photo": "img/matieres/mx-14.jpg",
   "mini": "img/matieres/mini/mx-14.jpg.jpg",
   "categorie": "Simili cuir"
+ },
+ {
+  "id": "simili-noir-mx15-20261206-131015",
+  "nom": "Simili noir MX15",
+  "photo": "img/matieres/mx-15.jpg",
+  "mini": "img/matieres/mini/mx-15.jpg.jpg",
+  "categorie": "Simili cuir"
  }
 ]
