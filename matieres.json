@@ -261,6 +261,16 @@
   "reco": []
  },
  {
+  "id": "simili-mat-noir-hx24-20261206-221525",
+  "nom": "Simili mat noir HX24",
+  "photo": "img/matieres/hx24.jpg",
+  "mini": "img/matieres/mini/hx24.jpg.jpg",
+  "categorie": "Simili cuir",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "reco": []
+ },
+ {
   "id": "simili-noir-mx15-20261206-131015",
   "nom": "Simili noir MX15",
   "photo": "img/matieres/mx-15.jpg",
