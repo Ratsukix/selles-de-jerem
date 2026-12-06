@@ -61,5 +61,12 @@
   "photo": "img/matieres/mx-11.jpg",
   "mini": "img/matieres/mini/mx-11.jpg.jpg",
   "categorie": "Simili cuir"
+ },
+ {
+  "id": "simili-carbon-gris-mx12-20261206-130726",
+  "nom": "Simili carbon gris MX12",
+  "photo": "img/matieres/mx-12.jpg",
+  "mini": "img/matieres/mini/mx-12.jpg.jpg",
+  "categorie": "Simili cuir"
  }
 ]
