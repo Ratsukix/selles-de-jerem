@@ -10,6 +10,18 @@
   "reco": []
  },
  {
+  "id": "grip-blanc-hx27-20261206-221733",
+  "nom": "Grip blanc HX27",
+  "photo": "img/matieres/hx27.jpg",
+  "mini": "img/matieres/mini/hx27.jpg.jpg",
+  "categorie": "Simili cuir",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Tout-Terrain"
+  ],
+  "reco": []
+ },
+ {
   "id": "grip-cross-bleu-mx9-20261206-125736",
   "nom": "Grip cross bleu MX9",
   "photo": "img/matieres/mx-9.jpg",
