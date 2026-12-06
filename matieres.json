@@ -68,5 +68,12 @@
   "photo": "img/matieres/mx-12.jpg",
   "mini": "img/matieres/mini/mx-12.jpg.jpg",
   "categorie": "Simili cuir"
+ },
+ {
+  "id": "simili-carbon-orange-mx13-20261206-130814",
+  "nom": "Simili carbon orange MX13",
+  "photo": "img/matieres/mx-13.jpg",
+  "mini": "img/matieres/mini/mx-13.jpg.jpg",
+  "categorie": "Simili cuir"
  }
 ]
