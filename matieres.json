@@ -306,6 +306,16 @@
   ]
  },
  {
+  "id": "simili-noir-hx20-20261206-220727",
+  "nom": "Simili noir HX20",
+  "photo": "img/matieres/hx20.jpg",
+  "mini": "img/matieres/mini/hx20.jpg.jpg",
+  "categorie": "Simili cuir uni antidérapant",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "reco": []
+ },
+ {
   "id": "simili-noir-hx7-20261206-210823",
   "nom": "Simili noir HX7",
   "photo": "img/matieres/hx7.jpg",
