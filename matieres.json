@@ -1,5 +1,15 @@
 [
  {
+  "id": "faux-perfore-hx9-20261206-213347",
+  "nom": "Faux perforé HX9",
+  "photo": "img/matieres/hx9.jpg",
+  "mini": "img/matieres/mini/hx9.jpg.jpg",
+  "categorie": "Simili cuir",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "reco": []
+ },
+ {
   "id": "grip-cross-bleu-mx9-20261206-125736",
   "nom": "Grip cross bleu MX9",
   "photo": "img/matieres/mx-9.jpg",
