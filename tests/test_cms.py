@@ -250,10 +250,11 @@ class TestCMS(unittest.TestCase):
         trop_de_styles = ", ".join(["' Vintage '", "vintage", "''", *styles[1:3], "X" * 41, *styles[4:], "en trop"])
         cas = {
             "absents": "",
-            "vides": "matiere_type:\nstyles: []\nreco: null\ncoup_de_coeur:\n",
+            "vides": "matiere_type:\nstyles: []\nspecificite: []\nreco: null\ncoup_de_coeur:\n",
             "inconnus": "matiere_type: plastique\nreco: [toit, flancs, flancs, assise pilote]\n",
-            "vrai": f"matiere_type: cuir\nstyles: [{trop_de_styles}]\ncoup_de_coeur: true\n",
+            "vrai": f"matiere_type: cuir\nstyles: [{trop_de_styles}]\nspecificite: [grainé, Grainé, perforé]\ncoup_de_coeur: true\n",
             "faux": "matiere_type: simili cuir\ncoup_de_coeur: false\nreco:\n  - passepoil\n",
+            "antiderapant": "matiere_type: anti-dérapant\n",
             "texte-false": 'coup_de_coeur: "false"\nstyles:\n  - custom\n  - Custom\n',
             "texte-true": 'coup_de_coeur: "true"\n',
         }
@@ -263,15 +264,16 @@ class TestCMS(unittest.TestCase):
             )
 
         def meta(**champs):
-            return {"matiere_type": None, "styles": [], "reco": [], **champs}
+            return {"matiere_type": None, "styles": [], "specificite": [], "reco": [], **champs}
 
-        cles = ("matiere_type", "styles", "reco", "coup_de_coeur")
+        cles = ("matiere_type", "styles", "specificite", "reco", "coup_de_coeur")
         attendu = {
             "absents": meta(),
             "vides": meta(),
             "inconnus": meta(reco=["flancs", "assise pilote"]),
-            "vrai": meta(matiere_type="cuir", styles=styles, coup_de_coeur=True),
+            "vrai": meta(matiere_type="cuir", styles=styles, specificite=["grainé", "perforé"], coup_de_coeur=True),
             "faux": meta(matiere_type="simili cuir", reco=["passepoil"]),
+            "antiderapant": meta(matiere_type="anti-dérapant"),
             "texte-false": meta(styles=["custom"]),
             "texte-true": meta(),
         }
@@ -324,6 +326,75 @@ class TestCMS(unittest.TestCase):
             check=False,
         )
         self.assertEqual(res.returncode, 0)
+
+    def test_partenaires_vide_et_absent(self) -> None:
+        """Section cachée et JSON vide quand contenu/partenaires est vide ou absent."""
+        dossier = self.cms / "contenu" / "partenaires"
+        dossier.mkdir(exist_ok=True)
+        for f in dossier.glob("*.yml"):
+            f.unlink()
+        sortie = generer.generer_html(self.cms, img_dir=self.img_dir)
+        self.assertEqual(json.loads((sortie.parent / "partenaires.json").read_text(encoding="utf-8")), [])
+        self.assertNotIn("Ils me font confiance", sortie.read_text(encoding="utf-8"))
+
+        shutil.rmtree(dossier)
+        sortie = generer.generer_html(self.cms, img_dir=self.img_dir)
+        self.assertEqual(json.loads((sortie.parent / "partenaires.json").read_text(encoding="utf-8")), [])
+        self.assertNotIn("Ils me font confiance", sortie.read_text(encoding="utf-8"))
+
+    def test_partenaires_validation_liens_doublons_et_ordre(self) -> None:
+        """Liens http/javascript refusés, doublons filtrés, valeurs inconnues non bloquantes, tri par ordre."""
+        logos = self.img_dir / "partenaires"
+        logos.mkdir(exist_ok=True)
+        Image.new("RGB", (240, 120), (200, 60, 40)).save(logos / "a.png")
+        Image.new("RGB", (240, 120), (40, 120, 200)).save(logos / "b.png")
+        fiches = self.cms / "contenu" / "partenaires"
+        fiches.mkdir(exist_ok=True)
+        for f in fiches.glob("*.yml"):
+            f.unlink()
+
+        (fiches / "01-http.yml").write_text(
+            "nom: Lien HTTP\nlogo: img/partenaires/a.png\nlien: http://example.org\n", encoding="utf-8"
+        )
+        (fiches / "02-js.yml").write_text(
+            "nom: Lien JS\nlogo: img/partenaires/a.png\nlien: javascript:alert(1)\n", encoding="utf-8"
+        )
+        (fiches / "03-b.yml").write_text(
+            "nom: Garage B\nlogo: img/partenaires/b.png\nlien: https://garage-b.example.org\nordre: 2\nchamp_inconnu: x\n",
+            encoding="utf-8",
+        )
+        (fiches / "04-a.yml").write_text(
+            "nom: Atelier A\nlogo: img/partenaires/a.png\nlien: https://atelier-a.example.org\nordre: 1\n",
+            encoding="utf-8",
+        )
+        (fiches / "05-doublon-nom.yml").write_text(
+            "nom: atelier a\nlogo: img/partenaires/b.png\nlien: https://autre.example.org\n", encoding="utf-8"
+        )
+        (fiches / "06-doublon-lien.yml").write_text(
+            "nom: Autre Nom\nlogo: img/partenaires/b.png\nlien: https://garage-b.example.org/\n", encoding="utf-8"
+        )
+        (fiches / "07-ordre-invalide.yml").write_text(
+            "nom: Sans Ordre Valide\nlogo: img/partenaires/a.png\nlien: https://sans-ordre.example.org\nordre: abc\n",
+            encoding="utf-8",
+        )
+
+        messages = io.StringIO()
+        with redirect_stderr(messages):
+            sortie = generer.generer_html(self.cms, img_dir=self.img_dir)
+
+        liste = json.loads((sortie.parent / "partenaires.json").read_text(encoding="utf-8"))
+        self.assertEqual([p["nom"] for p in liste], ["Atelier A", "Garage B", "Sans Ordre Valide"])
+        err = messages.getvalue()
+        self.assertIn("http://example.org", err)
+        self.assertIn("javascript:alert(1)", err)
+        self.assertIn("Doublon ignoré", err)
+        self.assertIn("champ_inconnu", err)
+        self.assertIn("ordre ('abc')", err)
+
+        html_out = sortie.read_text(encoding="utf-8")
+        self.assertIn("Ils me font confiance", html_out)
+        self.assertIn('href="https://atelier-a.example.org" target="_blank" rel="noopener noreferrer"', html_out)
+        self.assertIn('alt="Atelier A"', html_out)
 
 
 if __name__ == "__main__":

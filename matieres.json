@@ -1,404 +1,12 @@
 [
  {
-  "id": "faux-perfore-hx9-20261206-213347",
-  "nom": "Faux perforé HX9",
-  "photo": "img/matieres/hx9.jpg",
-  "mini": "img/matieres/mini/hx9.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "grip-blanc-hx27-20261206-221733",
-  "nom": "Grip blanc HX27",
-  "photo": "img/matieres/hx27.jpg",
-  "mini": "img/matieres/mini/hx27.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Tout-Terrain"
-  ],
-  "reco": []
- },
- {
-  "id": "grip-bleu-husqvarna-hx31-20261206-221837",
-  "nom": "Grip bleu Husqvarna HX31",
-  "photo": "img/matieres/hx31.jpg",
-  "mini": "img/matieres/mini/hx31.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Tout-Terrain"
-  ],
-  "reco": []
- },
- {
-  "id": "grip-cross-bleu-mx9-20261206-125736",
-  "nom": "Grip cross bleu MX9",
-  "photo": "img/matieres/mx-9.jpg",
-  "mini": "img/matieres/mini/mx-9.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-gris-mx5-20261206-125319",
-  "nom": "Grip cross gris MX5",
-  "photo": "img/matieres/mx-5.jpg",
-  "mini": "img/matieres/mini/mx-5.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-jaune-mx6-20261206-125345",
-  "nom": "Grip cross jaune MX6",
-  "photo": "img/matieres/mx-6.jpg",
-  "mini": "img/matieres/mini/mx-6.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-noir-mx4-20261206-125222",
-  "nom": "Grip cross noir MX4",
-  "photo": "img/matieres/mx-4.jpg",
-  "mini": "img/matieres/mini/mx-4.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-orange-mx7-20261206-125456",
-  "nom": "Grip cross orange MX7",
-  "photo": "img/matieres/mx-7.jpg",
-  "mini": "img/matieres/mini/mx-7.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-rouge-mx10-20261206-130030",
-  "nom": "Grip cross rouge MX10",
-  "photo": "img/matieres/mx-10.jpg",
-  "mini": "img/matieres/mini/mx-10.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "grip-gris-hx40-20261206-225405",
-  "nom": "Grip gris HX40",
-  "photo": "img/matieres/hx40.jpg",
-  "mini": "img/matieres/mini/hx40.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [
-   "Tout-Terrain"
-  ],
-  "reco": []
- },
- {
-  "id": "grip-jaune-hx36-20261206-222044",
-  "nom": "Grip jaune HX36",
-  "photo": "img/matieres/hx36.jpg",
-  "mini": "img/matieres/mini/hx36.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Tout-Terrain"
-  ],
-  "reco": []
- },
- {
-  "id": "grip-noir-hx41-20261206-225604",
-  "nom": "Grip noir HX41",
-  "photo": "img/matieres/hx41.jpg",
-  "mini": "img/matieres/mini/hx41.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "grip-orange-hx35-20261206-222002",
-  "nom": "Grip orange HX35",
-  "photo": "img/matieres/hx35.jpg",
-  "mini": "img/matieres/mini/hx35.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "grip-rouge-hx33-20261206-221904",
-  "nom": "Grip rouge HX33",
-  "photo": "img/matieres/hx33.jpg",
-  "mini": "img/matieres/mini/hx33.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "nom-ou-ref-20261205-142855",
-  "nom": "Simili  noir MX1",
-  "photo": "img/matieres/mx-1.jpg",
-  "mini": "img/matieres/mini/mx-1.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-carbon-bleu-mx11-20261206-130327",
-  "nom": "Simili carbon bleu MX11",
-  "photo": "img/matieres/mx-11.jpg",
-  "mini": "img/matieres/mini/mx-11.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-carbon-gris-mx12-20261206-130726",
-  "nom": "Simili carbon gris MX12",
-  "photo": "img/matieres/mx-12.jpg",
-  "mini": "img/matieres/mini/mx-12.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-carbon-noir-cm1-20261206-145036",
-  "nom": "Simili carbon noir CM1",
-  "photo": "img/matieres/cm1.jpg",
-  "mini": "img/matieres/mini/cm1.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": [],
-  "coup_de_coeur": true
- },
- {
-  "id": "simili-carbon-noir-hx1-20261206-155159",
-  "nom": "Simili carbon noir HX1",
-  "photo": "img/matieres/hx1.jpg",
-  "mini": "img/matieres/mini/hx1.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-carbon-orange-mx13-20261206-130814",
-  "nom": "Simili carbon orange MX13",
-  "photo": "img/matieres/mx-13.jpg",
-  "mini": "img/matieres/mini/mx-13.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-carbon-rouge-mx15-20261206-130849",
-  "nom": "Simili carbon rouge MX14",
-  "photo": "img/matieres/mx-14.jpg",
-  "mini": "img/matieres/mini/mx-14.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-cuir-beige-mx22-20261206-134159",
-  "nom": "Simili cuir beige MX22",
-  "photo": "img/matieres/mx-22.jpg",
-  "mini": "img/matieres/mini/mx-22.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-cuir-beige-mx26-20261206-135625",
-  "nom": "Simili cuir Beige MX26",
-  "photo": "img/matieres/mx-26.jpg",
-  "mini": "img/matieres/mini/mx-26.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-cuir-marron-mx27-20261206-135703",
-  "nom": "Simili cuir marron MX27",
-  "photo": "img/matieres/mx-27.jpg",
-  "mini": "img/matieres/mini/mx-27.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-cuir-marron-mx28-20261206-135755",
-  "nom": "Simili cuir marron MX28",
-  "photo": "img/matieres/mx-28.jpg",
-  "mini": "img/matieres/mini/mx-28.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-cuir-marron-mx29-20261206-135837",
-  "nom": "Simili cuir marron MX29",
-  "photo": "img/matieres/mx-29.jpg",
-  "mini": "img/matieres/mini/mx-29.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-faux-perfore-cm2-20261206-145111",
-  "nom": "Simili faux perforé CM2",
-  "photo": "img/matieres/cm2.jpg",
-  "mini": "img/matieres/mini/cm2.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-faux-perfore-mx25-20261206-135019",
-  "nom": "Simili faux perforé MX25",
-  "photo": "img/matieres/mx-25.jpg",
-  "mini": "img/matieres/mini/mx-25.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-grip-noir-hx8-20261206-213221",
-  "nom": "Simili grip noir HX8",
-  "photo": "img/matieres/hx8.jpg",
-  "mini": "img/matieres/mini/hx8.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-jaune-fluo-mx21-20261206-134030",
-  "nom": "Simili jaune fluo MX21",
-  "photo": "img/matieres/mx-21.jpg",
-  "mini": "img/matieres/mini/mx-21.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "similicuir-lisse-noir-hx2-20261206-160844",
-  "nom": "Simili lisse noir HX2",
-  "photo": "img/matieres/hx2.jpg",
-  "mini": "img/matieres/mini/hx2.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-mat-gris-hx23-20261206-221239",
-  "nom": "Simili mat gris HX23",
-  "photo": "img/matieres/hx23.jpg",
-  "mini": "img/matieres/mini/hx23.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-mat-noir-hx24-20261206-221525",
-  "nom": "Simili mat noir HX24",
-  "photo": "img/matieres/hx24.jpg",
-  "mini": "img/matieres/mini/hx24.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-mat-noir-hx26-20261206-221626",
-  "nom": "Simili mat noir HX26",
-  "photo": "img/matieres/hx26.jpg",
-  "mini": "img/matieres/mini/hx26.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-noir-mx15-20261206-131015",
-  "nom": "Simili noir MX15",
-  "photo": "img/matieres/mx-15.jpg",
-  "mini": "img/matieres/mini/mx-15.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-noir-mx20-20261206-131037",
-  "nom": "Simili noir MX20",
-  "photo": "img/matieres/mx-20.jpg",
-  "mini": "img/matieres/mini/mx-20.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": []
- },
- {
-  "id": "simili-peau-de-peche-noir-hx3-20261206-161344",
-  "nom": "Simili peau de pêche noir HX3",
-  "photo": "img/matieres/hx3.jpg",
-  "mini": "img/matieres/mini/hx3.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [],
-  "reco": [],
-  "coup_de_coeur": true
- },
- {
-  "id": "vintage-chocolat-au-lait-hx16-20261206-220310",
-  "nom": "Vintage chocolat au lait HX16",
-  "photo": "img/matieres/hx16-2.jpg",
-  "mini": "img/matieres/mini/hx16-2.jpg.jpg",
-  "categorie": "Simili cuir",
-  "matiere_type": null,
-  "styles": [
-   "Vintage"
-  ],
-  "reco": []
- },
- {
   "id": "simili-gris-hx5-20261206-210649",
   "nom": "Simili gris HX5",
   "photo": "img/matieres/hx5.jpg",
   "mini": "img/matieres/mini/hx5.jpg.jpg",
-  "categorie": "Simili cuir uni antidérapant",
-  "matiere_type": "simili cuir",
+  "matiere_type": "anti-dérapant",
   "styles": [],
+  "specificite": [],
   "reco": [
    "assise pilote"
   ]
@@ -408,9 +16,9 @@
   "nom": "Simili noir HX20",
   "photo": "img/matieres/hx20.jpg",
   "mini": "img/matieres/mini/hx20.jpg.jpg",
-  "categorie": "Simili cuir uni antidérapant",
-  "matiere_type": "simili cuir",
+  "matiere_type": "anti-dérapant",
   "styles": [],
+  "specificite": [],
   "reco": []
  },
  {
@@ -418,9 +26,9 @@
   "nom": "Simili noir HX21",
   "photo": "img/matieres/hx21.jpg",
   "mini": "img/matieres/mini/hx21.jpg.jpg",
-  "categorie": "Simili cuir uni antidérapant",
-  "matiere_type": "simili cuir",
+  "matiere_type": "anti-dérapant",
   "styles": [],
+  "specificite": [],
   "reco": []
  },
  {
@@ -428,11 +36,403 @@
   "nom": "Simili noir HX7",
   "photo": "img/matieres/hx7.jpg",
   "mini": "img/matieres/mini/hx7.jpg.jpg",
-  "categorie": "Simili cuir uni antidérapant",
-  "matiere_type": "simili cuir",
+  "matiere_type": "anti-dérapant",
   "styles": [],
+  "specificite": [],
   "reco": [
    "assise pilote"
   ]
+ },
+ {
+  "id": "faux-perfore-hx9-20261206-213347",
+  "nom": "Faux perforé HX9",
+  "photo": "img/matieres/hx9.jpg",
+  "mini": "img/matieres/mini/hx9.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-blanc-hx27-20261206-221733",
+  "nom": "Grip blanc HX27",
+  "photo": "img/matieres/hx27.jpg",
+  "mini": "img/matieres/mini/hx27.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Tout-Terrain"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-bleu-husqvarna-hx31-20261206-221837",
+  "nom": "Grip bleu Husqvarna HX31",
+  "photo": "img/matieres/hx31.jpg",
+  "mini": "img/matieres/mini/hx31.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Tout-Terrain"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-bleu-mx9-20261206-125736",
+  "nom": "Grip cross bleu MX9",
+  "photo": "img/matieres/mx-9.jpg",
+  "mini": "img/matieres/mini/mx-9.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-gris-mx5-20261206-125319",
+  "nom": "Grip cross gris MX5",
+  "photo": "img/matieres/mx-5.jpg",
+  "mini": "img/matieres/mini/mx-5.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-jaune-mx6-20261206-125345",
+  "nom": "Grip cross jaune MX6",
+  "photo": "img/matieres/mx-6.jpg",
+  "mini": "img/matieres/mini/mx-6.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-noir-mx4-20261206-125222",
+  "nom": "Grip cross noir MX4",
+  "photo": "img/matieres/mx-4.jpg",
+  "mini": "img/matieres/mini/mx-4.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-orange-mx7-20261206-125456",
+  "nom": "Grip cross orange MX7",
+  "photo": "img/matieres/mx-7.jpg",
+  "mini": "img/matieres/mini/mx-7.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-rouge-mx10-20261206-130030",
+  "nom": "Grip cross rouge MX10",
+  "photo": "img/matieres/mx-10.jpg",
+  "mini": "img/matieres/mini/mx-10.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-gris-hx40-20261206-225405",
+  "nom": "Grip gris HX40",
+  "photo": "img/matieres/hx40.jpg",
+  "mini": "img/matieres/mini/hx40.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Tout-Terrain"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-jaune-hx36-20261206-222044",
+  "nom": "Grip jaune HX36",
+  "photo": "img/matieres/hx36.jpg",
+  "mini": "img/matieres/mini/hx36.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Tout-Terrain"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-noir-hx41-20261206-225604",
+  "nom": "Grip noir HX41",
+  "photo": "img/matieres/hx41.jpg",
+  "mini": "img/matieres/mini/hx41.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-orange-hx35-20261206-222002",
+  "nom": "Grip orange HX35",
+  "photo": "img/matieres/hx35.jpg",
+  "mini": "img/matieres/mini/hx35.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-rouge-hx33-20261206-221904",
+  "nom": "Grip rouge HX33",
+  "photo": "img/matieres/hx33.jpg",
+  "mini": "img/matieres/mini/hx33.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "nom-ou-ref-20261205-142855",
+  "nom": "Simili  noir MX1",
+  "photo": "img/matieres/mx-1.jpg",
+  "mini": "img/matieres/mini/mx-1.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-bleu-mx11-20261206-130327",
+  "nom": "Simili carbon bleu MX11",
+  "photo": "img/matieres/mx-11.jpg",
+  "mini": "img/matieres/mini/mx-11.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-gris-mx12-20261206-130726",
+  "nom": "Simili carbon gris MX12",
+  "photo": "img/matieres/mx-12.jpg",
+  "mini": "img/matieres/mini/mx-12.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-noir-cm1-20261206-145036",
+  "nom": "Simili carbon noir CM1",
+  "photo": "img/matieres/cm1.jpg",
+  "mini": "img/matieres/mini/cm1.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": [],
+  "coup_de_coeur": true
+ },
+ {
+  "id": "simili-carbon-noir-hx1-20261206-155159",
+  "nom": "Simili carbon noir HX1",
+  "photo": "img/matieres/hx1.jpg",
+  "mini": "img/matieres/mini/hx1.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-orange-mx13-20261206-130814",
+  "nom": "Simili carbon orange MX13",
+  "photo": "img/matieres/mx-13.jpg",
+  "mini": "img/matieres/mini/mx-13.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-rouge-mx15-20261206-130849",
+  "nom": "Simili carbon rouge MX14",
+  "photo": "img/matieres/mx-14.jpg",
+  "mini": "img/matieres/mini/mx-14.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-cuir-beige-mx22-20261206-134159",
+  "nom": "Simili cuir beige MX22",
+  "photo": "img/matieres/mx-22.jpg",
+  "mini": "img/matieres/mini/mx-22.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-cuir-beige-mx26-20261206-135625",
+  "nom": "Simili cuir Beige MX26",
+  "photo": "img/matieres/mx-26.jpg",
+  "mini": "img/matieres/mini/mx-26.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-cuir-marron-mx27-20261206-135703",
+  "nom": "Simili cuir marron MX27",
+  "photo": "img/matieres/mx-27.jpg",
+  "mini": "img/matieres/mini/mx-27.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-cuir-marron-mx28-20261206-135755",
+  "nom": "Simili cuir marron MX28",
+  "photo": "img/matieres/mx-28.jpg",
+  "mini": "img/matieres/mini/mx-28.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-cuir-marron-mx29-20261206-135837",
+  "nom": "Simili cuir marron MX29",
+  "photo": "img/matieres/mx-29.jpg",
+  "mini": "img/matieres/mini/mx-29.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-faux-perfore-cm2-20261206-145111",
+  "nom": "Simili faux perforé CM2",
+  "photo": "img/matieres/cm2.jpg",
+  "mini": "img/matieres/mini/cm2.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-faux-perfore-mx25-20261206-135019",
+  "nom": "Simili faux perforé MX25",
+  "photo": "img/matieres/mx-25.jpg",
+  "mini": "img/matieres/mini/mx-25.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-grip-noir-hx8-20261206-213221",
+  "nom": "Simili grip noir HX8",
+  "photo": "img/matieres/hx8.jpg",
+  "mini": "img/matieres/mini/hx8.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-jaune-fluo-mx21-20261206-134030",
+  "nom": "Simili jaune fluo MX21",
+  "photo": "img/matieres/mx-21.jpg",
+  "mini": "img/matieres/mini/mx-21.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "similicuir-lisse-noir-hx2-20261206-160844",
+  "nom": "Simili lisse noir HX2",
+  "photo": "img/matieres/hx2.jpg",
+  "mini": "img/matieres/mini/hx2.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-mat-gris-hx23-20261206-221239",
+  "nom": "Simili mat gris HX23",
+  "photo": "img/matieres/hx23.jpg",
+  "mini": "img/matieres/mini/hx23.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-mat-noir-hx24-20261206-221525",
+  "nom": "Simili mat noir HX24",
+  "photo": "img/matieres/hx24.jpg",
+  "mini": "img/matieres/mini/hx24.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-mat-noir-hx26-20261206-221626",
+  "nom": "Simili mat noir HX26",
+  "photo": "img/matieres/hx26.jpg",
+  "mini": "img/matieres/mini/hx26.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-noir-mx15-20261206-131015",
+  "nom": "Simili noir MX15",
+  "photo": "img/matieres/mx-15.jpg",
+  "mini": "img/matieres/mini/mx-15.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-noir-mx20-20261206-131037",
+  "nom": "Simili noir MX20",
+  "photo": "img/matieres/mx-20.jpg",
+  "mini": "img/matieres/mini/mx-20.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-peau-de-peche-noir-hx3-20261206-161344",
+  "nom": "Simili peau de pêche noir HX3",
+  "photo": "img/matieres/hx3.jpg",
+  "mini": "img/matieres/mini/hx3.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": [],
+  "coup_de_coeur": true
+ },
+ {
+  "id": "vintage-chocolat-au-lait-hx16-20261206-220310",
+  "nom": "Vintage chocolat au lait HX16",
+  "photo": "img/matieres/hx16-2.jpg",
+  "mini": "img/matieres/mini/hx16-2.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Vintage"
+  ],
+  "specificite": [],
+  "reco": []
  }
 ]

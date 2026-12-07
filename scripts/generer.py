@@ -6,12 +6,14 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import math
 import os
 import re
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 try:
     import yaml as _pyyaml
@@ -22,7 +24,16 @@ except ImportError:
 MAX_TITRE = 120
 MAX_DESCRIPTIF = 500
 FORMATS_VALIDES = {"normal", "haute", "large"}
-TYPES_MATIERE_VALIDES = ("simili cuir", "cuir")
+TYPES_MATIERE_VALIDES = ("simili cuir", "cuir", "anti-dérapant")
+ALIASES_MATIERE_TYPE = {
+    "similicuir": "simili cuir",
+    "simili cuir": "simili cuir",
+    "cuir": "cuir",
+    "anti-dérapant": "anti-dérapant",
+    "anti dérapant": "anti-dérapant",
+    "antidérapant": "anti-dérapant",
+    "simili cuir uni antidérapant": "anti-dérapant",
+}
 RECOS_VALIDES = ("assise pilote", "assise passager", "flancs", "passepoil")
 MAX_STYLES = 10
 MAX_LONGUEUR_STYLE = 40
@@ -67,6 +78,17 @@ def _parser_yaml_simple(texte: str) -> Any:
     if not lignes:
         return {}
 
+    def lire_bloc_scalaire(idx: int, min_indent: int, style: str) -> tuple[str, int]:
+        morceaux: list[str] = []
+        while idx < len(lignes) and lignes[idx][0] > min_indent:
+            morceaux.append(lignes[idx][1])
+            idx += 1
+        sep = " " if style.startswith(">") else "\n"
+        texte_bloc = sep.join(morceaux)
+        if not style.endswith("-") and texte_bloc:
+            texte_bloc += "\n"
+        return texte_bloc, idx
+
     def parse_bloc(idx: int, min_indent: int) -> tuple[Any, int]:
         if idx >= len(lignes):
             return {}, idx
@@ -95,7 +117,9 @@ def _parser_yaml_simple(texte: str) -> Any:
                 cle, _, val_str = reste.partition(":")
                 item: dict[str, Any] = {}
                 val_str = val_str.strip()
-                if val_str:
+                if val_str in (">-", ">", "|-", "|"):
+                    item[_dequoter(cle)], idx = lire_bloc_scalaire(idx, indent_liste, val_str)
+                elif val_str:
                     item[_dequoter(cle)] = _dequoter(val_str)
                 elif idx < len(lignes) and (
                     lignes[idx][0] > indent_liste
@@ -129,7 +153,7 @@ def _parser_yaml_simple(texte: str) -> Any:
             cle = _dequoter(cle)
             val_str = val_str.strip()
             idx += 1
-            if cle in ("couleur", "styles", "reco") and val_str.startswith("[") and val_str.endswith("]"):
+            if cle in ("couleur", "styles", "specificite", "reco") and val_str.startswith("[") and val_str.endswith("]"):
                 # Accepte aussi les listes YAML écrites sur une seule ligne.
                 scalaire = r'''"(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^\s,\[\]{}'"][^,\[\]{}]*'''
                 elements = val_str[1:-1].strip()
@@ -139,8 +163,10 @@ def _parser_yaml_simple(texte: str) -> Any:
                     resultat[cle] = []
             elif cle == "coup_de_coeur" and val_str.lower() in ("true", "false"):
                 resultat[cle] = val_str.lower() == "true"
-            elif cle in ("coup_de_coeur", "matiere_type", "styles", "reco") and val_str.lower() in ("null", "~"):
+            elif cle in ("coup_de_coeur", "matiere_type", "styles", "specificite", "reco") and val_str.lower() in ("null", "~"):
                 resultat[cle] = None
+            elif val_str in (">-", ">", "|-", "|"):
+                resultat[cle], idx = lire_bloc_scalaire(idx, indent_dict, val_str)
             elif val_str:
                 resultat[cle] = _dequoter(val_str)
             elif idx < len(lignes) and (
@@ -243,23 +269,37 @@ def champs_matiere(donnees: dict[str, Any], fiche: Path) -> dict[str, Any]:
             signaler(champ, valeur)
         return []
 
+    def lire_liste_textes(champ: str) -> list[str]:
+        brut = donnees.get(champ)
+        valeurs = brut if isinstance(brut, list) else ([brut] if isinstance(brut, str) else [])
+        if not isinstance(brut, (list, str)) and not vide(brut):
+            signaler(champ, brut)
+            return []
+        vus: dict[str, str] = {}
+        for valeur in valeurs:
+            if vide(valeur):
+                continue
+            if not isinstance(valeur, str):
+                signaler(champ, valeur)
+                continue
+            propre = valeur.strip()[:MAX_LONGUEUR_STYLE].rstrip()
+            vus.setdefault(propre.casefold(), propre)
+            if len(vus) == MAX_STYLES:
+                break
+        return list(vus.values())
+
     matiere_type = donnees.get("matiere_type")
+    if isinstance(matiere_type, str):
+        matiere_type = ALIASES_MATIERE_TYPE.get(matiere_type.strip().casefold(), matiere_type)
     if matiere_type not in TYPES_MATIERE_VALIDES:
         if not vide(matiere_type):
             signaler("matiere_type", matiere_type)
         matiere_type = None
+    if matiere_type is None and isinstance(donnees.get("categorie"), str):
+        matiere_type = ALIASES_MATIERE_TYPE.get(donnees["categorie"].strip().casefold())
 
-    styles: dict[str, str] = {}
-    for valeur in lire_liste("styles"):
-        if vide(valeur):
-            continue
-        if not isinstance(valeur, str):
-            signaler("styles", valeur)
-            continue
-        style = valeur.strip()[:MAX_LONGUEUR_STYLE].rstrip()
-        styles.setdefault(style.casefold(), style)
-        if len(styles) == MAX_STYLES:
-            break
+    styles = lire_liste_textes("styles")
+    specificite = lire_liste_textes("specificite")
 
     reco: list[str] = []
     for valeur in lire_liste("reco"):
@@ -269,7 +309,7 @@ def champs_matiere(donnees: dict[str, Any], fiche: Path) -> dict[str, Any]:
         elif not vide(valeur):
             signaler("reco", valeur)
 
-    champs = {"matiere_type": matiere_type, "styles": list(styles.values()), "reco": reco}
+    champs = {"matiere_type": matiere_type, "styles": styles, "specificite": specificite, "reco": reco}
     coup_de_coeur = donnees.get("coup_de_coeur")
     if coup_de_coeur is True:
         champs["coup_de_coeur"] = True
@@ -323,7 +363,102 @@ def liste_panneau(base_cms: Path, img_dir: Path, panneau: str) -> list[dict[str,
                 entree["couleurs"] = couleurs
             entree.update(champs_matiere(donnees, fiche))
         resultat.append(entree)
-    return sorted(resultat, key=lambda m: (m.get("categorie", "").casefold(), m["nom"].casefold()))
+    return sorted(resultat, key=lambda m: ((m.get("matiere_type") or m.get("categorie") or "").casefold(), m["nom"].casefold()))
+
+
+def _valider_url_https(url: str) -> str:
+    """Valide qu'une URL utilise uniquement le schéma https:// avec un hôte non vide."""
+    propre = str(url or "").strip()
+    if not propre or any(c.isspace() for c in propre):
+        raise ErreurGeneration("lien vide ou contenant des espaces")
+    if not propre.lower().startswith("https://"):
+        raise ErreurGeneration(f"lien refusé (https:// requis) : {propre!r}")
+    parsed = urlsplit(propre)
+    if parsed.scheme.lower() != "https" or not parsed.netloc:
+        raise ErreurGeneration(f"lien https invalide : {propre!r}")
+    return propre
+
+
+CHAMPS_PARTENAIRE_CONNUS = {"logo", "nom", "lien", "ordre"}
+
+
+def liste_partenaires(base_cms: Path, img_dir: Path) -> list[dict[str, Any]]:
+    """Fiches partenaires (contenu/partenaires/*.yml), validées et dédoublonnées sans jamais bloquer."""
+    dossier = base_cms / "contenu" / "partenaires"
+    if not dossier.is_dir():
+        return []
+
+    entrees: list[dict[str, Any]] = []
+    for fiche in sorted(dossier.glob("*.yml")):
+        try:
+            donnees = charger_yaml(fiche)
+            for cle in donnees:
+                if cle not in CHAMPS_PARTENAIRE_CONNUS:
+                    print(f"Partenaire {fiche.name} : champ inconnu ignoré ({cle!r})", file=sys.stderr)
+            nom = verifier_longueur(str(donnees.get("nom") or "").strip(), MAX_TITRE, "Nom de l'entreprise")
+            if not nom:
+                raise ErreurGeneration("nom vide")
+            lien = _valider_url_https(str(donnees.get("lien") or ""))
+            brut_logo = normaliser_chemin_photo(str(donnees.get("logo") or ""))
+            logo = verifier_photo(brut_logo, img_dir, nom)
+        except ErreurGeneration as exc:
+            print(f"Fiche ignorée (partenaires/{fiche.name}) : {exc}", file=sys.stderr)
+            continue
+
+        entree: dict[str, Any] = {"id": fiche.stem, "nom": nom, "logo": logo, "lien": lien}
+        brut_ordre = donnees.get("ordre")
+        if brut_ordre is not None and not (isinstance(brut_ordre, str) and not brut_ordre.strip()):
+            if isinstance(brut_ordre, bool):
+                print(f"Partenaire {fiche.name} : valeur ignorée pour ordre ({brut_ordre!r})", file=sys.stderr)
+            else:
+                try:
+                    val = float(str(brut_ordre).strip())
+                    if math.isnan(val) or math.isinf(val):
+                        raise ValueError("non fini")
+                    entree["ordre"] = int(val) if val.is_integer() else val
+                except (ValueError, TypeError):
+                    print(f"Partenaire {fiche.name} : valeur ignorée pour ordre ({brut_ordre!r})", file=sys.stderr)
+        entrees.append(entree)
+
+    entrees.sort(key=lambda p: (0 if "ordre" in p else 1, p.get("ordre", 0), p["nom"].casefold()))
+
+    resultat: list[dict[str, Any]] = []
+    vus_noms: set[str] = set()
+    vus_liens: set[str] = set()
+    for entree in entrees:
+        cle_nom = entree["nom"].casefold()
+        cle_lien = entree["lien"].rstrip("/").casefold()
+        if cle_nom in vus_noms or cle_lien in vus_liens:
+            print(f"Doublon ignoré (partenaires/{entree['id']}.yml) : {entree['nom']}", file=sys.stderr)
+            continue
+        vus_noms.add(cle_nom)
+        vus_liens.add(cle_lien)
+        resultat.append(entree)
+    return resultat
+
+
+def rendre_section_partenaires(partenaires: list[dict[str, Any]]) -> str:
+    """Construit le HTML de la section « Ils me font confiance », ou '' si aucun partenaire."""
+    if not partenaires:
+        return ""
+    liens = [
+        '      <a class="partenaire-lien" href="' + esc_attr(p["lien"])
+        + '" target="_blank" rel="noopener noreferrer"><img src="' + esc_attr(p["logo"])
+        + '" alt="' + esc_attr(p["nom"]) + '" loading="lazy"></a>'
+        for p in partenaires
+    ]
+    return "\r\n".join([
+        "",
+        '<section class="partenaires" id="partenaires">',
+        '  <div class="conteneur">',
+        '    <p class="surtitre">Partenaires</p>',
+        '    <h2>Ils me font confiance</h2>',
+        '    <div class="partenaires-grille">',
+        *liens,
+        '    </div>',
+        '  </div>',
+        '</section>',
+    ])
 
 
 # Les surpiqûres du devis gardent toujours « Aucune » et « Autre » autour des modèles de Jeremy.
@@ -504,6 +639,8 @@ def generer_html(
     appel_titre = verifier_longueur(str(appel.get("titre", "")).strip(), MAX_TITRE, "appel.titre")
     appel_texte = verifier_longueur(str(appel.get("texte", "")).strip(), MAX_DESCRIPTIF, "appel.texte")
 
+    partenaires = liste_partenaires(base_cms, img_dir)
+
     # Remplacement des repères
     remplacements = {
         "{{HEROS_SURTITRE}}": esc_texte(heros_surtitre),
@@ -533,6 +670,7 @@ def generer_html(
         "{{ARTISAN_SURTITRE}}": esc_texte(art_surtitre),
         "{{ARTISAN_TITRE}}": esc_texte(art_titre),
         "{{ARTISAN_TEXTE}}": esc_texte(art_texte),
+        "{{PARTENAIRES}}": rendre_section_partenaires(partenaires),
     }
 
     resultat = modele
@@ -545,6 +683,7 @@ def generer_html(
         resultat = resultat.replace("\r\n", "\n")
 
     panneaux = fichiers_panneaux(base_cms, img_dir)
+    panneaux["partenaires"] = partenaires
 
     if verifier_seulement:
         return sortie

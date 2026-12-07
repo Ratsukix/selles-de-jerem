@@ -13,10 +13,10 @@ content:
     format: yaml
     filename: '{primary}-{year}{month}{day}-{hour}{minute}{second}.yml'
     view:
-      fields: [photo, nom, categorie, disponible]
+      fields: [photo, nom, matiere_type, disponible]
       primary: nom
-      sort: [nom, categorie]
-      search: [nom, categorie]
+      sort: [nom, matiere_type]
+      search: [nom, matiere_type]
       default:
         sort: nom
         order: asc
@@ -37,39 +37,46 @@ content:
         type: string
         description: Ce que ton client verra et ce que tu recevras dans le devis (120 caractères au plus)
         required: true
-      - name: categorie
-        label: Catégorie
+      - name: matiere_type
+        label: Type de matière
         type: select
         required: true
-        default: Simili cuir
-        options:
-          values:
-            - Simili cuir uni antidérapant
-            - Simili cuir
-            - Cuir
-            - Autre
-      - name: disponible
-        label: Proposée aux clients
-        type: boolean
-        description: Décoche pour la masquer (plus en stock, par exemple) sans la supprimer
-        default: true
-      - name: coup_de_coeur
-        label: Coup de cœur du sellier
-        type: boolean
-        default: false
-        description: Affiche un badge « Coup de cœur du sellier » sur cette matière
-      - name: matiere_type
-        label: Matière (type)
-        type: select
+        default: simili cuir
         options:
           values:
             - simili cuir
             - cuir
+            - anti-dérapant
       - name: styles
         label: Univers / style
         type: string
         list: true
-        description: Suggestions — vintage, cross, routière.
+        description: Suggestions — vintage, cross, routière, tout-terrain.
+      - name: specificite
+        label: Spécificité (facultatif)
+        type: string
+        list: true
+        description: Ce que tu veux préciser sur la matière (ex. grainé, perforé, mat...).
+      - name: couleur
+        label: Couleur (facultatif)
+        type: select
+        options:
+          multiple: true
+          values:
+            - Noir
+            - Blanc
+            - Gris
+            - Beige
+            - Marron
+            - Rouge
+            - Orange
+            - Jaune
+            - Vert
+            - Bleu
+            - Violet
+            - Rose
+            - Doré
+            - Argenté
       - name: reco
         label: Conseillé pour
         type: select
@@ -80,6 +87,16 @@ content:
             - assise passager
             - flancs
             - passepoil
+      - name: coup_de_coeur
+        label: Coup de cœur du sellier
+        type: boolean
+        default: false
+        description: Affiche un badge « Coup de cœur du sellier » sur cette matière
+      - name: disponible
+        label: Proposée aux clients
+        type: boolean
+        description: Décoche pour la masquer (plus en stock, par exemple) sans la supprimer
+        default: true
 
   - name: fils
     label: Fils
@@ -158,6 +175,48 @@ content:
         type: boolean
         description: Décoche pour la masquer sans la supprimer
         default: true
+
+  - name: partenaires
+    label: Partenaires
+    type: collection
+    path: contenu/partenaires
+    format: yaml
+    filename: '{primary}-{year}{month}{day}-{hour}{minute}{second}.yml'
+    view:
+      fields: [logo, nom, ordre]
+      primary: nom
+      sort: [ordre, nom]
+      search: [nom]
+      default:
+        sort: ordre
+        order: asc
+    fields:
+      - name: logo
+        label: Logo de l'entreprise
+        type: image
+        required: true
+        options:
+          path: img/partenaires
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+            - svg
+      - name: nom
+        label: Nom de l'entreprise
+        type: string
+        description: Affiché en texte alternatif du logo (120 caractères au plus)
+        required: true
+      - name: lien
+        label: Lien vers la page de l'entreprise
+        type: string
+        description: Adresse complète commençant par https://
+        required: true
+      - name: ordre
+        label: Ordre d'affichage (facultatif)
+        type: number
+        description: Plus petit en premier (ex. 1, 2, 3...)
 
   - name: accueil
     label: Page d'accueil

@@ -213,6 +213,15 @@ html:has(dialog[open]){overflow:hidden}
 #zoom-design .dm-fermer{position:fixed;top:10px;right:10px}
 #zoom-design p{margin:6px 0 0}
 .zd-aide{color:var(--doux)!important;font-size:.85rem}
+/* Partenaires */
+.partenaires{background:var(--anthracite);padding:68px 0;text-align:center}
+.partenaires .surtitre{justify-content:center}
+.partenaires-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,200px));justify-content:center;align-items:center;gap:18px;margin-top:32px}
+.partenaire-lien{display:flex;align-items:center;justify-content:center;padding:16px 18px;min-height:96px;border-radius:8px;background:var(--cuir);border:1.5px solid rgba(184,154,94,.22);transition:border-color .25s ease,transform .25s ease}
+.partenaire-lien img{max-height:64px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(100%) opacity(.85);transition:filter .25s ease,transform .25s ease}
+.partenaire-lien:hover,.partenaire-lien:focus-visible{border-color:var(--or);transform:translateY(-2px)}
+.partenaire-lien:hover img,.partenaire-lien:focus-visible img{filter:grayscale(0) opacity(1)}
+@media (prefers-reduced-motion:reduce){.partenaire-lien,.partenaire-lien img{transition:none}}
 </style>
 </head>
 <body>
@@ -355,6 +364,7 @@ Contacte moi, je suis là pour te guider !</p>
   </div>
 </section>
 
+
 <section id="contact" class="contact">
   <div class="conteneur">
     <p class="surtitre">Devis</p>
@@ -485,7 +495,10 @@ Contacte moi, je suis là pour te guider !</p>
           <p class="dm-aide">Touche une photo pour la choisir, la loupe l'ouvre en grand. Pas d'idée ? Coche la case ci-dessous.</p>
           <label class="dm-choix"><input type="checkbox" id="mat-conseil"> Je ne sais pas, conseille-moi</label>
           <label>Chercher une matière<input type="search" id="mat-cherche" placeholder="nom ou référence" autocomplete="off"></label>
-          <div class="dm-cats" id="mat-cats" role="group" aria-label="Catégories"></div>
+          <div class="dm-cats" id="mat-cats" role="group" aria-label="Type de matière"></div>
+          <div class="dm-cats" id="mat-couleurs" role="group" aria-label="Couleur" hidden></div>
+          <div class="dm-cats" id="mat-styles" role="group" aria-label="Univers / style" hidden></div>
+          <div class="dm-cats" id="mat-specificites" role="group" aria-label="Spécificité" hidden></div>
           <p class="dm-choisies" id="mat-choisies" aria-live="polite"></p>
           <div class="dm-galerie" id="galerie-matieres"></div>
           <p class="dm-aide" id="mat-vide" role="status" hidden>Aucune matière ne correspond à ta recherche.</p>
@@ -504,6 +517,7 @@ Contacte moi, je suis là pour te guider !</p>
           <label class="dm-choix"><input type="radio" name="matiere" value="Autre"> Autre</label>
         </div>
         <label>Couleur souhaitée, matière et fil *<textarea name="couleur" rows="3" required></textarea></label>
+        <p class="dm-aide">En raison des différences de colorimétrie entre l'écran et la réalité, la couleur du produit reçu peut légèrement différer de celle visible en ligne.</p>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-fil" id="bloc-fil" hidden>
           <p id="g-fil">Fil *</p>
           <p class="dm-aide">Touche une photo pour choisir ton fil, la loupe l'ouvre en grand. Pas d'idée ? Choisis « Je ne sais pas ».</p>
@@ -725,14 +739,17 @@ async function chargerFils() {
 
 // ---- Matières (matieres.json, fabriqué depuis le panneau « Matières ») : jusqu'à 4 choix, recherche et catégories ----
 const MAX_MATIERES = 4;
-let matieres = [], catChoisie = "";
+let matieres = [], catChoisie = "", couleurChoisie = "", styleChoisi = "", specChoisie = "";
 const galMat = document.getElementById("galerie-matieres"), matConseil = document.getElementById("mat-conseil"), matCherche = document.getElementById("mat-cherche");
 const sansAccent = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const cochees = () => [...galMat.querySelectorAll("input:checked")].map(c => matieres[c.value]);
 
 function nomsMatieres() {
   if (galMat.closest("fieldset").disabled) return "";   // parcours sans matière : rien dans le message
-  const noms = cochees().map(m => m.categorie ? `${m.nom} (${m.categorie})` : m.nom);
+  const noms = cochees().map(m => {
+    const type = m.matiere_type || m.categorie;
+    return type ? `${m.nom} (${type})` : m.nom;
+  });
   if (matConseil.checked) noms.push("à conseiller");
   return noms.join(", ");
 }
@@ -748,10 +765,33 @@ function filtrerMatieres() {
   const q = sansAccent(matCherche.value.trim());
   let n = 0;
   [...galMat.children].forEach((carte, i) => {
-    const m = matieres[i], vu = (!catChoisie || m.categorie === catChoisie) && (!q || sansAccent(`${m.nom} ${m.categorie}`).includes(q));
+    const m = matieres[i];
+    const type = m.matiere_type || m.categorie || "";
+    const texte = `${m.nom} ${type} ${(m.styles || []).join(" ")} ${(m.specificite || []).join(" ")}`;
+    const vu = (!catChoisie || type === catChoisie)
+      && (!couleurChoisie || (m.couleurs || []).includes(couleurChoisie))
+      && (!styleChoisi || (m.styles || []).includes(styleChoisi))
+      && (!specChoisie || (m.specificite || []).includes(specChoisie))
+      && (!q || sansAccent(texte).includes(q));
     carte.hidden = !vu; n += vu;
   });
   document.getElementById("mat-vide").hidden = n > 0;
+}
+
+function remplirBulles(id, valeurs, actuelle, toutLibelle, onChoix) {
+  const zone = document.getElementById(id);
+  zone.hidden = valeurs.length === 0;
+  if (!valeurs.length) { zone.replaceChildren(); return; }
+  zone.replaceChildren(...["", ...valeurs].map(val => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = val || toutLibelle; b.setAttribute("aria-pressed", val === actuelle);
+    b.addEventListener("click", () => {
+      onChoix(val);
+      zone.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      filtrerMatieres();
+    });
+    return b;
+  }));
 }
 
 function construireMatieres() {
@@ -767,17 +807,18 @@ function construireMatieres() {
     const loupe = document.createElement("button");
     loupe.type = "button"; loupe.className = "dm-loupe"; loupe.textContent = "🔍";
     loupe.setAttribute("aria-label", "Agrandir : " + m.nom);
-    loupe.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); agrandir({ nom: m.nom, photo: m.photo, legende: m.categorie }); });
+    loupe.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); agrandir({ nom: m.nom, photo: m.photo, legende: m.matiere_type || m.categorie }); });
     lab.append(c, img, nom, loupe);
     return lab;
   }));
-  const cats = [...new Set(matieres.map(m => m.categorie).filter(Boolean))], zone = document.getElementById("mat-cats");
-  zone.replaceChildren(...(cats.length > 1 ? ["", ...cats] : []).map(cat => {
-    const b = document.createElement("button");
-    b.type = "button"; b.textContent = cat || "Toutes"; b.setAttribute("aria-pressed", cat === catChoisie);
-    b.addEventListener("click", () => { catChoisie = cat; zone.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); filtrerMatieres(); });
-    return b;
-  }));
+  const types = [...new Set(matieres.map(m => m.matiere_type || m.categorie).filter(Boolean))];
+  remplirBulles("mat-cats", types, catChoisie, "Toutes", val => { catChoisie = val; });
+  const cols = [...new Set(matieres.flatMap(m => m.couleurs || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  remplirBulles("mat-couleurs", cols, couleurChoisie, "Toutes", val => { couleurChoisie = val; });
+  const styles = [...new Set(matieres.flatMap(m => m.styles || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  remplirBulles("mat-styles", styles, styleChoisi, "Tous", val => { styleChoisi = val; });
+  const specs = [...new Set(matieres.flatMap(m => m.specificite || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  remplirBulles("mat-specificites", specs, specChoisie, "Toutes", val => { specChoisie = val; });
   majMatieres(); filtrerMatieres();
 }
 
@@ -793,7 +834,7 @@ galMat.addEventListener("change", majMatieres);
 matConseil.addEventListener("change", majMatieres);
 matCherche.addEventListener("input", filtrerMatieres);
 matCherche.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); } });
-formDevis.addEventListener("reset", () => setTimeout(() => { catChoisie = ""; construireMatieres(); }));   // après un envoi réussi : sélection vidée
+formDevis.addEventListener("reset", () => setTimeout(() => { catChoisie = ""; couleurChoisie = ""; styleChoisi = ""; specChoisie = ""; construireMatieres(); }));   // après un envoi réussi : sélection vidée
 
 const zoomDesign = document.getElementById("zoom-design"), zdCadre = document.getElementById("zd-cadre");
 function agrandir(x) {

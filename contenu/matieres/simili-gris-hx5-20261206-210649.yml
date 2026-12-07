@@ -1,8 +1,7 @@
 photo: img/matieres/hx5.png
 nom: Simili gris HX5
-categorie: Simili cuir uni antidérapant
 disponible: true
 coup_de_coeur: false
-matiere_type: simili cuir
+matiere_type: anti-dérapant
 reco:
-  - assise pilote
+- assise pilote
