@@ -78,7 +78,7 @@ h1 { font: 600 clamp(1.34rem, 3.3vw, 3.42rem)/1.08 var(--titre); margin-top: 3px
 .outil { background: #211813; border: 1px solid #8a6952; border-radius: 7px; padding: .38rem .65rem; min-height: 44px; min-width: 44px; white-space: nowrap; font-size: .82rem }
 .outil:hover { border-color: var(--cuivre) }
 .pan-groupe { display: flex; gap: 4px; align-items: center }
-.surface { cursor: pointer }
+.surface { cursor: default }
 .configuration { min-width: 0; background: var(--panneau); padding: 18px 15px 0 }
 .avancement { display: flex; flex-direction: column; gap: .6rem; padding-bottom: 15px }
 .progression { height: 3px; border-radius: 2px; background: #41352d }
@@ -1613,7 +1613,7 @@ reperes.forEach(b => {
   b.title = b.getAttribute("aria-label");
   b.addEventListener("click", () => ouvrirReglage(b.dataset.zone, b));
 });
-document.querySelectorAll("[data-surface]").forEach(s => s.addEventListener("click", () => ouvrirReglage(s.dataset.surface)));
+// Les réglages ne s’ouvrent que par les pastilles « + » (demande de Renzo 09/12), jamais en touchant la selle elle-même.
 let timerTransitionVehicule = 0;
 function changerVehicule() {
   if (!modeleVehicule().zones.includes(zone)) zone = "pilote";
