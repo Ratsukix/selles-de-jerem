@@ -57,13 +57,14 @@ h1 { font: 600 clamp(1.34rem, 3.3vw, 3.42rem)/1.08 var(--titre); margin-top: 3px
 }
 .objet.zoome { --echelle: 1.55; cursor: grab; touch-action: none }
 .objet.zoome.deplacement { cursor: grabbing; transition: none }
-.objet svg { display: block; width: 100%; height: 100% }
+.objet svg { display: block; width: 100%; height: 100%; transition: opacity 240ms ease }
 .repere {
   position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
   width: 44px; height: 44px; display: grid; place-items: center; border: 0; padding: 0;
   border-radius: 50%; background: radial-gradient(circle, #251913eb 0 13px, #f4c4a499 13.5px 14.5px, transparent 15px);
-  color: #ffe6d2; transition: background .2s, color .2s;
+  color: #ffe6d2; transition: background .2s, color .2s, opacity 240ms ease;
 }
+.objet.transition-vehicule svg, .objet.transition-vehicule .repere { opacity: 0 }
 .repere::before, .repere::after { content: ""; grid-area: 1/1; background: currentColor; width: 11px; height: 1.5px }
 .repere::after { transform: rotate(90deg) }
 .repere:hover, .repere[aria-pressed=true] {
@@ -258,87 +259,113 @@ figure.viseur { overflow: hidden !important; clip-path: none !important; contain
             <linearGradient id="chant" x1="0" x2=".22" y1="0" y2="1" gradientUnits="objectBoundingBox">
               <stop stop-color="#32251c"/><stop offset=".55" stop-color="#120d0b"/><stop offset="1" stop-color="#080605"/>
             </linearGradient>
-            <linearGradient id="lumiere-pilote" x1=".26" y1="0" x2=".62" y2="1">
-              <stop stop-color="#ffdfbd" stop-opacity=".59"/><stop offset=".23" stop-color="#ffdbb8" stop-opacity=".28"/><stop offset=".48" stop-color="#eeb084" stop-opacity=".06"/><stop offset=".73" stop-color="#190e0b" stop-opacity=".27"/><stop offset="1" stop-color="#070505" stop-opacity=".66"/>
+            <linearGradient id="lumiere-pilote" x1=".24" y1="0" x2=".58" y2="1">
+              <stop stop-color="#ffffff" stop-opacity=".06"/><stop offset=".26" stop-color="#ffffff" stop-opacity=".02"/><stop offset=".54" stop-color="#000000" stop-opacity="0"/><stop offset=".80" stop-color="#000000" stop-opacity=".28"/><stop offset="1" stop-color="#000000" stop-opacity=".58"/>
             </linearGradient>
-            <linearGradient id="lumiere-passager" x1=".22" y1="0" x2=".67" y2="1">
-              <stop stop-color="#ffe2c3" stop-opacity=".62"/><stop offset=".25" stop-color="#eac4a9" stop-opacity=".31"/><stop offset=".47" stop-color="#f6ccb4" stop-opacity=".10"/><stop offset=".76" stop-color="#170b08" stop-opacity=".30"/><stop offset="1" stop-color="#080504" stop-opacity=".70"/>
+            <linearGradient id="lumiere-passager" x1=".22" y1="0" x2=".64" y2="1">
+              <stop stop-color="#ffffff" stop-opacity=".07"/><stop offset=".26" stop-color="#ffffff" stop-opacity=".02"/><stop offset=".52" stop-color="#000000" stop-opacity="0"/><stop offset=".78" stop-color="#000000" stop-opacity=".32"/><stop offset="1" stop-color="#000000" stop-opacity=".62"/>
             </linearGradient>
-            <linearGradient id="lumiere-flancs" x1=".14" y1="0" x2=".57" y2=".97">
-              <stop stop-color="#f8c9a8" stop-opacity=".37"/><stop offset=".26" stop-color="#dea588" stop-opacity=".12"/><stop offset=".67" stop-color="#140d0b" stop-opacity=".42"/><stop offset="1" stop-color="#070605" stop-opacity=".86"/>
+            <linearGradient id="lumiere-flancs" x1=".14" y1="0" x2=".54" y2=".96">
+              <stop stop-color="#ffffff" stop-opacity=".02"/><stop offset=".22" stop-color="#000000" stop-opacity=".18"/><stop offset=".62" stop-color="#000000" stop-opacity=".50"/><stop offset="1" stop-color="#000000" stop-opacity=".82"/>
             </linearGradient>
-            <radialGradient id="reflet" cx=".35" cy=".2" r=".67">
-              <stop stop-color="#ffd9bc" stop-opacity=".32"/><stop offset=".52" stop-color="#ffcca5" stop-opacity=".10"/><stop offset="1" stop-color="#ffbe92" stop-opacity="0"/>
+            <radialGradient id="reflet" cx=".34" cy=".22" r=".62">
+              <stop stop-color="#ffffff" stop-opacity=".10"/><stop offset=".48" stop-color="#ffffff" stop-opacity=".03"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
             </radialGradient>
+            <linearGradient id="bande-simili" x1=".06" y1="0" x2=".84" y2=".94">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".34" stop-color="#ffffff" stop-opacity="0"/><stop offset=".42" stop-color="#ffffff" stop-opacity=".08"/><stop offset=".47" stop-color="#ffffff" stop-opacity=".11"/><stop offset=".53" stop-color="#ffffff" stop-opacity=".04"/><stop offset=".62" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="reflet-carbone" x1=".12" y1=".08" x2=".88" y2=".86">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".13"/><stop offset=".32" stop-color="#ffffff" stop-opacity=".02"/><stop offset=".56" stop-color="#000000" stop-opacity=".10"/><stop offset=".80" stop-color="#ffffff" stop-opacity=".11"/><stop offset="1" stop-color="#000000" stop-opacity=".18"/>
+            </linearGradient>
             <linearGradient id="arete" x1=".04" y1="0" x2=".9" y2=".88">
-              <stop stop-color="#f7c4a0" stop-opacity=".76"/><stop offset=".18" stop-color="#efc1a8" stop-opacity=".37"/><stop offset=".58" stop-color="#d3966e" stop-opacity=".09"/><stop offset=".86" stop-color="#ffd2b1" stop-opacity=".61"/><stop offset="1" stop-color="#402316" stop-opacity=".14"/>
+              <stop stop-color="#f2ede8" stop-opacity=".52"/><stop offset=".18" stop-color="#e8e2dc" stop-opacity=".26"/><stop offset=".58" stop-color="#c8bfb6" stop-opacity=".08"/><stop offset=".86" stop-color="#f2ede8" stop-opacity=".42"/><stop offset="1" stop-color="#2a2420" stop-opacity=".12"/>
+            </linearGradient>
+            <linearGradient id="satin-doux" x1=".18" y1="0" x2=".76" y2="1">
+              <stop stop-color="#ffffff" stop-opacity=".07"/><stop offset=".42" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#000000" stop-opacity=".26"/>
             </linearGradient>
             <filter id="grain" x="0%" y="0%" width="100%" height="100%">
               <feTurbulence type="fractalNoise" baseFrequency=".72 .91" numOctaves="2" seed="12"/>
               <feColorMatrix type="saturate" values="0"/>
-              <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+              <feComponentTransfer><feFuncA type="linear" slope=".10"/></feComponentTransfer>
               <feComposite in2="SourceAlpha" operator="in"/>
             </filter>
             <filter id="flou"><feGaussianBlur stdDeviation="2.5"/></filter>
-            <pattern id="texture-grip" patternUnits="userSpaceOnUse" width="7" height="5" patternTransform="rotate(-16)">
-              <ellipse cx="1.8" cy="2.4" rx="1.34" ry=".98" fill="#060302" opacity=".66"/>
-              <path d="M.6 2.8 Q1.6 3.8 2.8 2.9 M4 0 Q5 1 6 0" fill="none" stroke="#ffe0bf" stroke-width=".58" opacity=".47"/>
-              <ellipse cx="5.3" cy=".4" rx="1.24" ry=".85" fill="#100805" opacity=".6"/>
+            <pattern id="texture-grip" patternUnits="userSpaceOnUse" width="18" height="12" patternTransform="rotate(-16)">
+              <path d="M9 0 L18 6 L9 12 L0 6 Z" fill="#000000" opacity=".48"/>
+              <path d="M9 1.6 L15.6 6 L9 10.4 L2.4 6 Z" fill="#18181a" opacity=".42"/>
+              <path d="M2.4 6 L9 1.6 L15.6 6" fill="none" stroke="#ffffff" stroke-width=".95" opacity=".16"/>
+              <path d="M0 6 L9 12 L18 6 M9 0 L18 6 M0 6 L9 0" fill="none" stroke="#000000" stroke-width="1.3" opacity=".72"/>
             </pattern>
-            <pattern id="texture-simili" patternUnits="userSpaceOnUse" width="19" height="13" patternTransform="rotate(-14)">
-              <path d="M-1 6 Q2 3 6 4 Q10 5 10 2 L12 0 M10 2 Q12 6 15 6 T20 7 M6 4 Q7 7 3 9 L1 13 M3 9 Q9 7 12 10 T18 11 M15 6 Q13 8 12 10 M8 13 L9 10 M16 12 L17 13" fill="none" stroke="#110a08" stroke-width=".85" opacity=".72"/>
-              <path d="M0 5 Q3 2 6 3 M11 2 Q13 5 16 5 M4 10 Q9 8 11 11 M13 11 Q16 13 19 10" fill="none" stroke="#ffdbbe" stroke-width=".61" opacity=".57"/>
+            <pattern id="texture-simili" patternUnits="userSpaceOnUse" width="14" height="10" patternTransform="rotate(-14)">
+              <circle cx="3.5" cy="2.5" r="1.7" fill="#000000" opacity=".34"/>
+              <circle cx="10.5" cy="7.5" r="1.7" fill="#000000" opacity=".34"/>
+              <circle cx="10.5" cy="2.5" r="1.5" fill="#000000" opacity=".26"/>
+              <circle cx="3.5" cy="7.5" r="1.5" fill="#000000" opacity=".26"/>
+              <circle cx="3.2" cy="2.1" r=".7" fill="#ffffff" opacity=".12"/>
+              <circle cx="10.2" cy="7.1" r=".7" fill="#ffffff" opacity=".12"/>
+              <circle cx="10.2" cy="2.1" r=".6" fill="#ffffff" opacity=".10"/>
+              <circle cx="3.2" cy="7.1" r=".6" fill="#ffffff" opacity=".10"/>
             </pattern>
-            <pattern id="texture-cuir" patternUnits="userSpaceOnUse" width="24" height="14" patternTransform="rotate(-11)">
-              <path d="M0 4 Q9 2 13 4 T24 3 M0 12 Q6 7 14 9 Q19 11 24 7 M9 5 L12 8 M20 2 L17 5" fill="none" stroke="#160b06" stroke-width=".55" opacity=".55"/>
-              <path d="M0 4 Q8 3 13 5 T24 4 M2 12 Q9 8 15 10 M17 11 Q21 12 24 8" fill="none" stroke="#ffd4aa" stroke-width=".65" opacity=".60"/>
+            <pattern id="texture-cuir" patternUnits="userSpaceOnUse" width="44" height="28" patternTransform="rotate(-11)">
+              <path d="M0 6 Q11 2 21 7 T44 5 M0 19 Q12 13 24 17 Q34 20 44 14 M13 8 Q18 13 15 17 M31 4 Q27 9 30 14" fill="none" stroke="#000000" stroke-width="1.25" opacity=".44"/>
+              <path d="M0 7.2 Q11 3.2 21 8.2 T44 6.2 M1 20.2 Q12 14.2 24 18.2" fill="none" stroke="#ffffff" stroke-width=".8" opacity=".11"/>
+              <path d="M5 11 Q8 9 11 12 Q8 14 5 11 Z M25 22 Q29 19 33 23 Q28 26 25 22 Z M36 8 Q40 6 42 10 Q38 11 36 8 Z" fill="#000000" opacity=".24"/>
             </pattern>
-            <pattern id="texture-carbone" patternUnits="userSpaceOnUse" width="12" height="8" patternTransform="skewX(-19) rotate(-11)">
-              <path d="M0 0H6V4H0ZM6 4H12V8H6Z" fill="#070605" opacity=".74"/>
-              <path d="M6 0H12V4H6ZM0 4H6V8H0Z" fill="#c6b8ae" opacity=".45"/>
-              <path d="M0 1H12 M0 3H12 M0 5H12 M0 7H12" fill="none" stroke="#080605" stroke-width=".67" opacity=".62"/>
+            <pattern id="texture-carbone" patternUnits="userSpaceOnUse" width="20" height="20" patternTransform="skewX(-18) rotate(-12)">
+              <rect width="20" height="20" fill="#050507" opacity=".76"/>
+              <path d="M0 0H10V5H0ZM5 5H15V10H5ZM10 10H20V15H10ZM0 15H5V20H0ZM15 15H20V20H15Z" fill="#7d8490" opacity=".46"/>
+              <path d="M0 0H10V2H0ZM5 5H15V7H5ZM10 10H20V12H10ZM15 15H20V17H15Z" fill="#d8dee8" opacity=".20"/>
+              <path d="M0 4.5H20 M0 9.5H20 M0 14.5H20 M0 19.5H20 M4.5 0V20 M9.5 0V20 M14.5 0V20 M19.5 0V20" fill="none" stroke="#000000" stroke-width=".9" opacity=".62"/>
             </pattern>
             <pattern id="alvéoles" patternUnits="userSpaceOnUse" width="42" height="36" patternTransform="translate(0 240) skewX(-16) scale(1 .68) rotate(-13)">
               <path d="M0 9 10.5 3 21 9 21 21 10.5 27 0 21Z M21 9 31.5 3 42 9 42 21 31.5 27 21 21 M10.5 27V36 M31.5 27V36 M10.5 3V0 M31.5 3V0" fill="#0b0604" fill-opacity=".08" stroke="#090504" stroke-width="3.5" stroke-linejoin="round"/>
               <path d="M0 9 10.5 3 21 9 21 21 10.5 27 0 21Z M21 9 31.5 3 42 9 42 21 31.5 27 21 21 M10.5 27V36 M31.5 27V36 M10.5 3V0 M31.5 3V0" fill="none" stroke="#b48164" stroke-width="1.55" stroke-dasharray="2.1 1.65" stroke-linecap="round" stroke-linejoin="round" id="fil-motif"/>
             </pattern>
           </defs>
-          <ellipse cx="477" cy="375" rx="431" ry="73" fill="url(#ombre)"/>
-          <ellipse cx="467" cy="370" rx="350" ry="43" fill="url(#ombre)" opacity=".85" transform="rotate(-7 467 370)"/>
+          <ellipse id="ombre-sol-1" cx="477" cy="375" rx="431" ry="73" fill="url(#ombre)"/>
+          <ellipse id="ombre-sol-2" cx="467" cy="370" rx="350" ry="43" fill="url(#ombre)" opacity=".85" transform="rotate(-7 467 370)"/>
           <path id="base" fill="url(#chant)" stroke="#0f0a08" stroke-width="2"/>
           <g id="volume-flancs" class="surface" data-surface="flancs">
-            <use href="#forme-flancs" fill="#503c35" id="teinte-flancs"/>
-            <use href="#forme-flancs" fill="url(#texture-simili)" opacity=".88" id="motif-flancs"/>
+            <use href="#forme-flancs" fill="#18181a" id="teinte-flancs"/>
+            <use href="#forme-flancs" fill="url(#texture-simili-flancs)" opacity=".88" id="motif-flancs"/>
             <use href="#forme-flancs" fill="url(#lumiere-flancs)" pointer-events="none"/>
-            <use href="#forme-flancs" fill="#888" filter="url(#grain)" opacity=".32" style="mix-blend-mode:soft-light" pointer-events="none"/>
+            <use href="#forme-flancs" fill="url(#reflet)" opacity=".12" id="reflet-flancs" pointer-events="none"/>
+            <use href="#forme-flancs" fill="#888" filter="url(#grain)" opacity=".18" id="grain-flancs" style="mix-blend-mode:soft-light" pointer-events="none"/>
           </g>
           <g id="volume-pilote" class="surface" data-surface="pilote">
-            <use href="#forme-pilote" fill="#665049" id="teinte-pilote"/>
-            <use href="#forme-pilote" fill="url(#texture-simili)" opacity=".9" id="motif-pilote"/>
+            <use href="#forme-pilote" fill="#1a1a1c" id="teinte-pilote"/>
+            <use href="#forme-pilote" fill="url(#texture-simili-pilote)" opacity=".9" id="motif-pilote"/>
             <use href="#forme-pilote" fill="url(#lumiere-pilote)" pointer-events="none"/>
-            <use href="#forme-pilote" fill="url(#reflet)" opacity=".43" pointer-events="none"/>
-            <use href="#forme-pilote" fill="#888" filter="url(#grain)" opacity=".36" style="mix-blend-mode:soft-light" pointer-events="none"/>
+            <use href="#forme-pilote" fill="url(#satin-doux)" opacity=".45" id="satin-pilote" pointer-events="none"/>
+            <use href="#forme-pilote" fill="url(#bande-simili)" opacity="0" id="bande-pilote" pointer-events="none"/>
+            <use href="#forme-pilote" fill="url(#reflet-carbone)" opacity="0" id="carbone-pilote" pointer-events="none"/>
+            <use href="#forme-pilote" fill="url(#reflet)" opacity=".43" id="reflet-pilote" pointer-events="none"/>
+            <use href="#forme-pilote" fill="#888" filter="url(#grain)" opacity=".20" id="grain-pilote" style="mix-blend-mode:soft-light" pointer-events="none"/>
           </g>
           <g id="volume-passager" class="surface" data-surface="passager">
-            <use href="#forme-passager" fill="#454246" id="teinte-passager"/>
-            <use href="#forme-passager" fill="url(#texture-cuir)" opacity=".9" id="motif-passager"/>
+            <use href="#forme-passager" fill="#161618" id="teinte-passager"/>
+            <use href="#forme-passager" fill="url(#texture-cuir-passager)" opacity=".9" id="motif-passager"/>
             <use href="#forme-passager" fill="url(#lumiere-passager)" pointer-events="none"/>
-            <use href="#forme-passager" fill="url(#reflet)" opacity=".52" pointer-events="none"/>
-            <use href="#forme-passager" fill="#888" filter="url(#grain)" opacity=".36" style="mix-blend-mode:soft-light" pointer-events="none"/>
+            <use href="#forme-passager" fill="url(#satin-doux)" opacity=".45" id="satin-passager" pointer-events="none"/>
+            <use href="#forme-passager" fill="url(#bande-simili)" opacity="0" id="bande-passager" pointer-events="none"/>
+            <use href="#forme-passager" fill="url(#reflet-carbone)" opacity="0" id="carbone-passager" pointer-events="none"/>
+            <use href="#forme-passager" fill="url(#reflet)" opacity=".52" id="reflet-passager" pointer-events="none"/>
+            <use href="#forme-passager" fill="#888" filter="url(#grain)" opacity=".20" id="grain-passager" style="mix-blend-mode:soft-light" pointer-events="none"/>
           </g>
           <g fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">
-            <path id="liseret-haut" stroke="url(#arete)" stroke-width="2" opacity=".82" aria-hidden="true"/>
-            <use href="#pli-flanc" stroke="#100a08" stroke-width="3.2" opacity=".64"/>
-            <use href="#pli-flanc" stroke="#e0a17d" stroke-width="1.1" opacity=".33" transform="translate(0 -1.7)"/>
+            <use id="ombre-dosseret" href="#séparation" stroke="#000000" stroke-width="14" opacity=".48" filter="url(#flou)" transform="translate(-7 1)"/>
+            <path id="liseret-haut" stroke="url(#arete)" stroke-width="2.4" opacity=".82" aria-hidden="true"/>
+            <use href="#pli-flanc" stroke="#100a08" stroke-width="3.6" opacity=".68"/>
+            <use href="#pli-flanc" stroke="#e0a17d" stroke-width="1.15" opacity=".36" transform="translate(0 -1.7)"/>
             <use href="#couture" stroke="#060302" stroke-width="9.2" opacity=".48" transform="translate(0 1.5)" aria-hidden="true"/>
             <use href="#couture" stroke="#120b08" stroke-width="6.8" opacity=".9" aria-hidden="true"/>
             <use href="#couture" id="jonc" stroke="#956c52" stroke-width="3.6"/>
             <use href="#couture" id="jonc-grain" stroke="url(#texture-cuir)" stroke-width="3.2"/>
             <use href="#couture" stroke="url(#arete)" stroke-width="1.65" transform="translate(0 -1.2)"/>
-            <use href="#bord-pilote" stroke="#080403" stroke-width="4" opacity=".57" id="ombre-bord"/>
-            <use href="#bord-pilote" stroke="#bc8467" stroke-width="1.3" stroke-dasharray="2.9 3.1" opacity=".71" id="fil-bord"/>
-            <use href="#séparation" stroke="#150d0a" stroke-width="4.3" opacity=".85"/>
-            <use href="#séparation" stroke="url(#arete)" stroke-width="1.65" transform="translate(-1.5 -.2)"/>
+            <use href="#bord-pilote" stroke="#080403" stroke-width="4.2" opacity=".6" id="ombre-bord"/>
+            <use href="#bord-pilote" stroke="#bc8467" stroke-width="1.4" stroke-dasharray="3.1 2.9" opacity=".78" id="fil-bord"/>
+            <use id="trait-separation" href="#séparation" stroke="#150d0a" stroke-width="4.5" opacity=".86"/>
+            <use id="reflet-separation" href="#séparation" stroke="url(#arete)" stroke-width="1.65" transform="translate(-1.5 -.2)"/>
           </g>
           <path id="surpiqures-pilote" fill="url(#alvéoles)" opacity=".92" pointer-events="none" hidden/>
           <path id="surpiqures-passager" fill="url(#alvéoles)" opacity=".92" pointer-events="none" hidden/>
@@ -624,21 +651,38 @@ const reperes = [...document.querySelectorAll(".repere")];
 const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
 const parcours = { "Selle confort complète": "complete", Confort: "confort", Housse: "housse", "Réparation": "reparation" };
 const couleurs = {
-  Noir: "#434044", Blanc: "#cfbeaa", Gris: "#625d5c", Beige: "#b59070", Marron: "#775342",
+  Noir: "#131315", Blanc: "#cfbeaa", Gris: "#625d5c", Beige: "#b59070", Marron: "#775342",
   Rouge: "#843933", Orange: "#b75b30", Jaune: "#b58b30", Vert: "#495f4b", Bleu: "#445570",
   Violet: "#654b67", Rose: "#9b5b6d", Doré: "#b28b52", Argenté: "#8f8e90"
 };
 const rendus = [
-  { id: "apercu-grip", nom: "Antidérapant", couleurs: ["Noir"], teinte: "#454246", texture: "grip" },
-  { id: "apercu-simili", nom: "Simili grainé", couleurs: ["Noir"], teinte: "#4b4240", texture: "simili" },
+  { id: "apercu-grip", nom: "Antidérapant", couleurs: ["Noir"], teinte: "#121214", texture: "grip" },
+  { id: "apercu-simili", nom: "Simili grainé", couleurs: ["Noir"], teinte: "#141416", texture: "simili" },
   { id: "apercu-cuir", nom: "Cuir brun", couleurs: ["Marron"], teinte: "#875f4a", texture: "cuir" },
-  { id: "apercu-carbone", nom: "Aspect carbone", couleurs: ["Gris"], teinte: "#515157", texture: "carbone" },
-  { id: "apercu-cuir-noir", nom: "Cuir noir", couleurs: ["Noir"], teinte: "#4b4546", texture: "cuir" },
+  { id: "apercu-carbone", nom: "Aspect carbone", couleurs: ["Gris"], teinte: "#383b42", texture: "carbone" },
+  { id: "apercu-cuir-noir", nom: "Cuir noir", couleurs: ["Noir"], teinte: "#151517", texture: "cuir" },
   { id: "apercu-simili-rouge", nom: "Simili grainé rouge", couleurs: ["Rouge"], teinte: "#853f37", texture: "simili" }
 ];
+const NORMALISER = t => t.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+function decoderTextureMatiere(m) {
+  const nom = NORMALISER(m.nom || "");
+  const type = NORMALISER(m.matiere_type || "");
+  if (nom.includes("carbon")) return "carbone";
+  if (type.includes("anti") || nom.includes("grip")) return "grip";
+  if ((nom.includes("cuir") || nom.includes("vintage")) && !nom.includes("simili")) return "cuir";
+  return "simili";
+}
+function decoderTeinteMatiere(m) {
+  if (m.couleurs?.[0] && couleurs[m.couleurs[0]]) return couleurs[m.couleurs[0]];
+  const norm = NORMALISER(m.nom || "");
+  const trouvee = Object.entries(couleurs).find(([nom]) => norm.includes(NORMALISER(nom)));
+  if (trouvee) return trouvee[1];
+  if (norm.includes("chocolat")) return couleurs.Marron;
+  return "#4a4543";
+}
 const matieres = [...rendus, ...catalogues.matieres.filter(m => m.id && m.nom && m.photo).map(m => ({
   ...m, couleurs: m.couleurs || [],
-  teinte: couleurs[m.couleurs?.[0]] || "#665953", texture: "simili"
+  teinte: decoderTeinteMatiere(m), texture: decoderTextureMatiere(m)
 }))];
 const fils = [
   { id: "conseil", nom: "Je ne sais pas, conseille-moi", teinte: "#e5ba9b" },
@@ -667,19 +711,193 @@ let nbPhotos = 0;
 let revisionPhotos = 0;
 let photosEnCours = false;
 
-// Cloner les motifs par panneau pour orienter le grain selon le volume.
+// Cloner les motifs par panneau pour orienter et mettre en perspective le grain selon le volume.
 const defsSvg = document.querySelector("svg[viewBox='0 0 920 450'] defs");
+const PERSPECTIVES_PANNEAUX = {
+  pilote: "skewX(-24) scale(1 .58) rotate(-8)",
+  flancs: "skewX(12) scale(.86 .92) rotate(-16)",
+  passager: "skewX(-18) scale(1 .64) rotate(-14)"
+};
 ["grip", "simili", "cuir", "carbone"].forEach(tex => {
   const base = $(`texture-${tex}`);
   if (!base) return;
-  [["flancs", -18], ["passager", 8]].forEach(([panneau, angle]) => {
+  Object.entries(PERSPECTIVES_PANNEAUX).forEach(([panneau, persp]) => {
     const clone = base.cloneNode(true);
     clone.id = `texture-${tex}-${panneau}`;
     const t = clone.getAttribute("patternTransform") || "";
-    clone.setAttribute("patternTransform", `${t} rotate(${angle})`.trim());
+    clone.setAttribute("patternTransform", `${t} ${persp}`.trim());
     defsSvg.append(clone);
   });
 });
+
+const REFLETS_MATIERES = {
+  cuir: { motif: .85, reflet: .35, satin: .85, bande: 0, carbone: 0, grain: .22, liseret: .68, bord: .85 },
+  simili: { motif: .92, reflet: .42, satin: .22, bande: 1, carbone: 0, grain: .16, liseret: .88, bord: .60 },
+  grip: { motif: 1, reflet: 0, satin: 0, bande: 0, carbone: 0, grain: .30, liseret: .22, bord: .52 },
+  carbone: { motif: .98, reflet: .25, satin: .20, bande: 0, carbone: 1, grain: .10, liseret: .84, bord: .62 }
+};
+
+const MODELES_VEHICULES = {
+  Moto: {
+    titre: "Selle de moto vue de trois quarts",
+    desc: "Selle biplace étagée : l’assise pilote est à gauche, l’assise passager surélevée à droite. Les boutons ouvrent les réglages des zones.",
+    zones: ["pilote", "passager", "flancs", "passepoil"],
+    cadrage: { origin: "54% 55%", ombre1: [477, 375, 431, 73], ombre2: [467, 370, 350, 43] },
+    construire(p, a) {
+      const nez = "M 97 269";
+      const avant = `C 93 251 108 229 144 224 C 173 220 205 ${222 + p*.36} 242 ${218+p*.72}
+        C 325 ${211+p} 392 ${207+p} 444 ${188+p*.61}`;
+      const crête = `C 467 ${179+a*.48} 479 ${160+a*.8} 516 ${148+a}
+        C 578 ${125+a} 647 ${109+a} 717 ${106+a}
+        C 773 ${104+a} 819 ${112+a*.86} 834 ${132+a*.63}
+        C 847 ${151+a*.5} 843 ${178+a*.27} 825 ${194+a*.22}`;
+      const arrière = `C 795 ${219+a*.23} 741 ${230+a*.30} 691 ${242+a*.34}
+        C 630 ${257+a*.39} 578 ${274+a*.4} 529 ${298+p*.28+a*.22}`;
+      const retour = `C 462 ${326+p*.40} 366 ${347+p*.43} 276 ${350+p*.41}
+        C 206 ${354+p*.31} 153 ${340+p*.16} 119 311 C 106 301 96 283 97 269`;
+      const jonction = `C 503 ${281+p*.34+a*.22} 490 ${251+p*.54+a*.23} 481 ${225+p*.53+a*.18}
+        C 474 ${207+p*.55+a*.12} 460 ${194+p*.58} 444 ${188+p*.61}`;
+      const inverse = `C 460 ${194+p*.58} 474 ${207+p*.55+a*.12} 481 ${225+p*.53+a*.18}
+        C 490 ${251+p*.54+a*.23} 503 ${281+p*.34+a*.22} 529 ${298+p*.28+a*.22}`;
+      const bas = "C 835 217 819 255 770 282 C 702 320 583 351 489 371 C 396 391 300 401 230 392 C 167 385 124 360 109 327 C 100 310 94 283 97 269";
+      return {
+        chemins: {
+          base: `M 95 270 ${avant} ${crête} C 840 233 821 263 776 289 C 704 330 578 367 487 385 C 386 406 286 414 211 398 C 130 381 95 335 95 270Z`,
+          "forme-flancs": `${nez} ${avant} ${crête} ${bas} Z`,
+          "forme-pilote": `${nez} ${avant} ${inverse} ${retour} Z`,
+          "forme-passager": `M 444 ${188+p*.61} ${crête} ${arrière} ${jonction} Z`,
+          couture: `M 825 ${194+a*.22} ${arrière} ${retour}`,
+          "liseret-haut": `${nez} ${avant} ${crête}`,
+          "séparation": `M 529 ${298+p*.28+a*.22} ${jonction}`,
+          "pli-flanc": `M 128 335 C 178 ${382+p*.20} 251 ${387+p*.23} 327 ${380+p*.20}
+            C 430 ${372+p*.18} 586 ${330+a*.17} 694 ${292+a*.18} C 749 ${272+a*.19} 793 ${250+a*.26} 817 ${217+a*.25}`,
+          "bord-pilote": `M 126 281 C 143 ${318+p*.18} 209 ${339+p*.29} 273 ${336+p*.42}
+            C 353 ${334+p*.43} 432 ${320+p*.38} 500 ${296+p*.31+a*.19}`,
+          "surpiqures-pilote": `M 158 ${270+p*.35} C 167 ${236+p*.42} 255 ${231+p*.75} 343 ${228+p*.89}
+            C 383 ${227+p*.85} 430 ${219+p*.62} 454 ${215+p*.57} C 477 ${237+p*.51+a*.19} 478 ${266+p*.41+a*.21} 496 ${288+p*.33+a*.20}
+            C 418 ${320+p*.41} 304 ${332+p*.42} 226 ${324+p*.31} C 191 ${319+p*.24} 155 ${303+p*.18} 158 ${270+p*.35} Z`,
+          "surpiqures-passager": `M 488 ${191+p*.21+a*.51} C 529 ${154+a*.83} 624 ${134+a*.87} 709 ${128+a*.83}
+            C 774 ${122+a*.78} 810 ${138+a*.71} 814 ${158+a*.46} C 816 ${179+a*.41} 770 ${200+a*.39} 685 ${223+a*.42}
+            C 630 ${236+a*.45} 567 ${254+a*.46} 533 ${272+p*.24+a*.27} C 508 ${252+p*.34+a*.25} 514 ${217+p*.36+a*.29} 488 ${191+p*.21+a*.51} Z`,
+          "ligne-broderie": `M 565 ${261+p*.14+a*.28} Q 682 ${224+a*.31} 790 ${192+a*.29}`
+        },
+        reperes: { pilote: [30, 59+p/8], passager: [68, 36+a/6], flancs: [53, 78+p/28], passepoil: [82, 58+a/17], surpiqures: [45, 50+p/10], broderie: [82, 34+a/8] },
+        profilMini: {
+          ref: "M 14 48 Q 36 38 72 38 T 116 32 Q 134 22 172 22 T 206 28",
+          act: `M 14 48 Q 36 ${38+p*.175} 72 ${38+p*.35} T 116 ${32+p*.175} Q 134 ${22+a*.21} 172 ${22+a*.35} T 206 ${28+a*.14}`
+        }
+      };
+    }
+  },
+  Quad: {
+    titre: "Selle de quad vue de trois quarts",
+    desc: "Assise unique large, longue et plate à bords arrondis, sans séparation passager. Les boutons ouvrent les réglages des zones.",
+    zones: ["pilote", "flancs", "passepoil"],
+    cadrage: { origin: "50% 56%", ombre1: [465, 376, 408, 66], ombre2: [465, 372, 330, 38] },
+    construire(p) {
+      const nez = "M 114 232";
+      const dessus = `C 112 194 148 172 212 168 C 320 164 470 ${164+p*.55} 620 ${162+p*.45}
+        C 716 ${160+p*.38} 778 ${168+p*.28} 804 ${190+p*.2}
+        C 820 206 818 228 796 244`;
+      const retour = `C 752 ${266+p*.18} 668 ${284+p*.24} 562 ${298+p*.28}
+        C 432 ${314+p*.32} 290 ${320+p*.28} 198 ${308+p*.22}
+        C 142 ${298+p*.14} 116 268 114 232`;
+      const bas = "C 816 258 794 298 738 324 C 656 360 530 384 416 390 C 304 396 204 384 152 356 C 118 334 106 282 114 232";
+      return {
+        chemins: {
+          base: `M 110 234 ${dessus} C 824 264 800 306 744 332 C 660 368 532 394 416 400 C 298 406 196 394 144 364 C 110 340 102 288 110 234Z`,
+          "forme-flancs": `${nez} ${dessus} ${bas} Z`,
+          "forme-pilote": `${nez} ${dessus} ${retour} Z`,
+          "forme-passager": "",
+          couture: `M 796 244 ${retour}`,
+          "liseret-haut": `${nez} ${dessus}`,
+          "séparation": "",
+          "pli-flanc": `M 136 308 C 194 ${356+p*.16} 302 ${364+p*.18} 422 ${356+p*.15}
+            C 548 ${346+p*.14} 672 ${318+p*.14} 758 ${278+p*.16} C 782 ${266+p*.18} 794 ${254+p*.18} 802 242`,
+          "bord-pilote": `M 142 252 C 176 ${292+p*.2} 266 ${304+p*.26} 376 ${300+p*.28}
+            C 496 ${294+p*.26} 628 ${276+p*.22} 760 ${244+p*.16}`,
+          "surpiqures-pilote": `M 176 ${236+p*.24} C 196 ${196+p*.35} 306 ${188+p*.52} 454 ${184+p*.5}
+            C 588 ${180+p*.44} 712 ${184+p*.34} 766 ${206+p*.24} C 780 ${222+p*.2} 746 ${244+p*.22} 662 ${262+p*.24}
+            C 548 ${284+p*.26} 394 ${298+p*.26} 262 ${290+p*.22} C 202 ${284+p*.18} 170 ${262+p*.18} 176 ${236+p*.24} Z`,
+          "surpiqures-passager": "",
+          "ligne-broderie": `M 538 ${264+p*.22} Q 656 ${244+p*.2} 764 ${216+p*.18}`
+        },
+        reperes: { pilote: [28, 48+p/8], flancs: [44, 78+p/28], passepoil: [78, 66+p/17], surpiqures: [52, 46+p/10], broderie: [74, 37+p/10] },
+        profilMini: {
+          ref: "M 14 44 Q 44 34 108 34 T 204 36",
+          act: `M 14 44 Q 44 ${34+p*.22} 108 ${34+p*.32} T 204 ${36+p*.18}`
+        }
+      };
+    }
+  },
+  Cyclomoteur: {
+    titre: "Selle de cyclomoteur vue de trois quarts",
+    desc: "Selle compacte, courte et haute à l’arrière avec bords arrondis. Les boutons ouvrent les réglages des zones.",
+    zones: ["pilote", "passager", "flancs", "passepoil"],
+    cadrage: { origin: "50% 56%", ombre1: [466, 372, 326, 62], ombre2: [466, 368, 260, 36] },
+    construire(p, a) {
+      const nez = "M 192 262";
+      const avant = `C 188 232 214 212 258 208 C 314 202 380 ${202+p*.65} 446 ${186+p*.52}`;
+      const crête = `C 486 ${174+a*.45} 546 ${156+a*.75} 620 ${152+a*.84}
+        C 678 ${150+a*.8} 718 ${162+a*.62} 730 ${186+a*.45}
+        C 740 208 732 232 710 248`;
+      const arrière = `C 678 ${270+a*.24} 622 ${284+a*.28} 562 ${296+a*.28}
+        C 516 ${306+a*.24} 488 ${314+p*.24+a*.2} 464 ${320+p*.28}`;
+      const retour = `C 402 ${332+p*.34} 314 ${340+p*.32} 252 ${332+p*.26}
+        C 208 ${326+p*.18} 194 298 192 262`;
+      const jonction = `C 458 ${292+p*.28+a*.18} 452 ${252+p*.42+a*.16} 448 ${218+p*.46+a*.12}
+        C 447 ${202+p*.48} 446 ${192+p*.5} 446 ${186+p*.52}`;
+      const inverse = `C 446 ${192+p*.5} 447 ${202+p*.48} 448 ${218+p*.46+a*.12}
+        C 452 ${252+p*.42+a*.16} 458 ${292+p*.28+a*.18} 464 ${320+p*.28}`;
+      const bas = "C 732 264 714 300 668 324 C 604 356 516 374 440 380 C 350 386 266 378 220 356 C 194 340 186 298 192 262";
+      return {
+        chemins: {
+          base: `M 188 264 ${avant} ${crête} C 738 270 720 308 674 332 C 608 364 518 384 440 390 C 346 396 260 388 214 364 C 186 346 180 304 188 264Z`,
+          "forme-flancs": `${nez} ${avant} ${crête} ${bas} Z`,
+          "forme-pilote": `${nez} ${avant} ${inverse} ${retour} Z`,
+          "forme-passager": `M 446 ${186+p*.52} ${crête} ${arrière} ${jonction} Z`,
+          couture: `M 710 248 ${arrière} ${retour}`,
+          "liseret-haut": `${nez} ${avant} ${crête}`,
+          "séparation": `M 464 ${320+p*.28} ${jonction}`,
+          "pli-flanc": `M 212 316 C 254 ${354+p*.16} 332 ${362+p*.18} 418 ${354+p*.14}
+            C 506 ${342+p*.12} 600 ${316+a*.14} 668 ${282+a*.16} C 694 ${268+a*.18} 708 ${256+a*.2} 714 244`,
+          "bord-pilote": `M 210 274 C 230 ${308+p*.2} 284 ${322+p*.28} 342 ${320+p*.3}
+            C 394 ${318+p*.3} 428 ${312+p*.26} 454 ${304+p*.24}`,
+          "surpiqures-pilote": `M 228 ${264+p*.26} C 242 ${230+p*.36} 312 ${224+p*.56} 382 ${220+p*.56}
+            C 408 ${218+p*.53} 428 ${216+p*.48} 438 ${220+p*.44} C 448 ${244+p*.38} 452 ${272+p*.3} 456 ${296+p*.26}
+            C 398 ${312+p*.3} 316 ${316+p*.28} 260 ${306+p*.22} C 238 ${300+p*.18} 224 ${284+p*.18} 228 ${264+p*.26} Z`,
+          "surpiqures-passager": `M 466 ${210+a*.38} C 504 ${180+a*.62} 576 ${170+a*.7} 642 ${170+a*.68}
+            C 684 ${170+a*.6} 708 ${184+a*.48} 710 ${206+a*.38} C 708 ${228+a*.3} 668 ${248+a*.3} 608 ${264+a*.32}
+            C 558 ${276+a*.32} 512 ${286+a*.28} 484 ${294+p*.18+a*.18} C 472 ${268+p*.24+a*.18} 470 ${236+p*.22+a*.22} 466 ${210+a*.38} Z`,
+          "ligne-broderie": `M 516 ${268+a*.24} Q 604 ${246+a*.26} 686 ${222+a*.24}`
+        },
+        reperes: { pilote: [29, 58+p/8], passager: [59, 43+a/6], flancs: [49, 78+p/28], passepoil: [77, 61+a/17], surpiqures: [43, 51+p/10], broderie: [74, 35+a/8] },
+        profilMini: {
+          ref: "M 28 48 Q 52 38 92 38 T 130 28 Q 152 20 180 22 T 198 30",
+          act: `M 28 48 Q 52 ${38+p*.175} 92 ${38+p*.35} T 130 ${28+p*.175} Q 152 ${20+a*.21} 180 ${22+a*.35} T 198 ${30+a*.14}`
+        }
+      };
+    }
+  }
+};
+
+function modeleVehicule(nom = valeur("vehicule")) {
+  return MODELES_VEHICULES[nom] || MODELES_VEHICULES.Moto;
+}
+function zonesActives() {
+  const autorisees = new Set(modeleVehicule().zones);
+  return Object.entries(zones).filter(([id]) => autorisees.has(id));
+}
+// Synchroniser le sélecteur véhicule avec les seuls modèles dessinés.
+const selectVehicule = devis.elements.namedItem("vehicule");
+if (selectVehicule) {
+  const courant = selectVehicule.value;
+  selectVehicule.replaceChildren(
+    new Option("Choisis un véhicule", ""),
+    ...Object.keys(MODELES_VEHICULES).map(v => new Option(v, v))
+  );
+  selectVehicule.value = courant;
+}
 
 function valeur(nom) {
   return devis.elements.namedItem(nom)?.value || "";
@@ -687,7 +905,11 @@ function valeur(nom) {
 
 function etapesActives() {
   const type = parcours[valeur("demande")] || "complete";
-  return sections.filter(s => !s.dataset.parcours || s.dataset.parcours.split(" ").includes(type));
+  const avecPassager = modeleVehicule().zones.includes("passager");
+  return sections.filter(s => {
+    if (s.id === "confort-passager" && !avecPassager) return false;
+    return !s.dataset.parcours || s.dataset.parcours.split(" ").includes(type);
+  });
 }
 
 function sansAccent(texte) {
@@ -762,7 +984,7 @@ function remplirChoix(id, nom, choix) {
 }
 
 function matieresChoisies() {
-  return new Set(Object.values(zones).map(z => z.matiere?.id).filter(Boolean));
+  return new Set(zonesActives().map(([, z]) => z.matiere?.id).filter(Boolean));
 }
 
 const boutonsZones = Object.entries(zones).map(([id, z]) => {
@@ -895,7 +1117,11 @@ function libelleMatiere(m) {
 }
 
 function majMatieres() {
+  const actives = zonesActives();
+  const autorisees = new Set(actives.map(([id]) => id));
+  if (!autorisees.has(zone)) zone = "pilote";
   Object.entries(zones).forEach(([id, z], i) => {
+    boutonsZones[i].hidden = !autorisees.has(id);
     boutonsZones[i].setAttribute("aria-pressed", id === zone);
     boutonsZones[i].querySelector("small").textContent = libelleMatiere(z.matiere);
   });
@@ -903,10 +1129,10 @@ function majMatieres() {
   cartesMatieres.forEach((carte, i) => carte.setAttribute("aria-pressed", selection.matiere === matieres[i]));
   $("controle-antiglisse").hidden = !("antiglisse" in selection);
   $("antiglisse").checked = Boolean(selection.antiglisse);
-  $("compte-matieres").textContent = `${matieresChoisies().size} / 4 références choisies · ${selection.nom}`;
+  $("compte-matieres").textContent = `${matieresChoisies().size} / ${actives.length} références choisies · ${selection.nom}`;
   const resumeHousse = $("resume-zones-housse");
   if (resumeHousse) {
-    const lignes = Object.values(zones).map(z => {
+    const lignes = actives.map(([, z]) => {
       const mat = libelleMatiere(z.matiere);
       return `${z.nom} : ${mat}${z.antiglisse ? " + Antiglisse" : ""}`;
     });
@@ -939,138 +1165,45 @@ function tracer(id, chemin) {
 }
 
 function dessinerProfil(p, a) {
-  const vehicule = valeur("vehicule") || "Moto";
-  const titres = {
-    Moto: "Selle de moto vue de trois quarts",
-    Quad: "Selle de quad vue de trois quarts",
-    Cyclomoteur: "Selle de cyclomoteur vue de trois quarts"
-  };
-  $("titre-selle").textContent = titres[vehicule] || titres.Moto;
+  const modele = modeleVehicule();
+  const hasPassager = modele.zones.includes("passager");
+  $("titre-selle").textContent = modele.titre;
+  $("desc-selle").textContent = modele.desc;
 
-  let positions;
-  if (vehicule === "Quad") {
-    // Gabarit quad : assise large, ligne supérieure plus continue et flancs amples.
-    const nez = "M 102 246";
-    const avant = `C 108 216 142 198 188 196 C 242 194 316 ${194+p*.7} 436 ${186+p*.55}`;
-    const crête = `C 492 ${180+a*.45} 568 ${168+a*.75} 656 ${164+a*.85}
-      C 732 ${161+a*.8} 796 ${167+a*.6} 822 ${186+a*.4}
-      C 838 202 834 222 814 234`;
-    const arrière = `C 776 ${252+a*.22} 712 ${266+a*.26} 640 ${278+a*.28}
-      C 582 ${288+a*.25} 538 ${298+p*.24+a*.2} 492 ${306+p*.3}`;
-    const retour = `C 418 ${320+p*.38} 316 ${332+p*.36} 226 ${326+p*.3}
-      C 156 ${320+p*.18} 118 292 102 246`;
-    const jonction = `C 478 ${278+p*.3+a*.18} 466 ${242+p*.45+a*.16} 454 ${214+p*.48+a*.12}
-      C 448 ${198+p*.5} 442 ${190+p*.53} 436 ${186+p*.55}`;
-    const inverse = `C 442 ${190+p*.53} 448 ${198+p*.5} 454 ${214+p*.48+a*.12}
-      C 466 ${242+p*.45+a*.16} 478 ${278+p*.3+a*.18} 492 ${306+p*.3}`;
-    const bas = "C 828 248 806 286 752 312 C 676 348 564 374 468 386 C 362 400 248 396 176 374 C 122 356 96 306 102 246";
-    tracer("base", `M 100 248 ${avant} ${crête} C 834 256 812 294 758 320 C 680 356 566 384 468 396 C 358 410 242 406 168 382 C 114 364 94 312 100 248Z`);
-    tracer("forme-flancs", `${nez} ${avant} ${crête} ${bas} Z`);
-    tracer("forme-pilote", `${nez} ${avant} ${inverse} ${retour} Z`);
-    tracer("forme-passager", `M 436 ${186+p*.55} ${crête} ${arrière} ${jonction} Z`);
-    tracer("couture", `M 814 234 ${arrière} ${retour}`);
-    tracer("liseret-haut", `${nez} ${avant} ${crête}`);
-    tracer("séparation", `M 492 ${306+p*.3} ${jonction}`);
-    tracer("pli-flanc", `M 134 318 C 194 ${366+p*.18} 296 ${376+p*.2} 398 ${366+p*.16}
-      C 514 ${354+p*.14} 638 ${328+a*.16} 742 ${286+a*.18} C 782 ${270+a*.2} 804 ${252+a*.22} 816 236`);
-    tracer("bord-pilote", `M 132 260 C 162 ${302+p*.22} 236 ${316+p*.32} 314 ${314+p*.36}
-      C 386 ${312+p*.35} 436 ${304+p*.3} 476 ${294+p*.28}`);
-    tracer("surpiqures-pilote", `M 164 ${246+p*.28} C 184 ${214+p*.38} 274 ${210+p*.65} 358 ${208+p*.65}
-      C 394 ${207+p*.6} 422 ${206+p*.52} 438 ${212+p*.48} C 454 ${236+p*.42} 462 ${266+p*.34} 472 ${288+p*.3}
-      C 394 ${306+p*.35} 288 ${312+p*.32} 214 ${302+p*.24} C 180 ${296+p*.18} 158 ${272+p*.2} 164 ${246+p*.28} Z`);
-    tracer("surpiqures-passager", `M 476 ${206+a*.4} C 524 ${184+a*.65} 618 ${178+a*.72} 702 ${178+a*.7}
-      C 760 ${178+a*.62} 796 ${188+a*.5} 798 ${208+a*.38} C 796 ${226+a*.32} 744 ${244+a*.32} 668 ${260+a*.34}
-      C 604 ${272+a*.34} 546 ${280+a*.3} 508 ${288+p*.2+a*.2} C 492 ${262+p*.28+a*.2} 488 ${232+p*.24+a*.25} 476 ${206+a*.4} Z`);
-    tracer("ligne-broderie", `M 548 ${264+a*.25} Q 664 ${244+a*.28} 776 ${218+a*.26}`);
-    positions = { pilote: [30, 56+p/8], passager: [66, 48+a/6], flancs: [50, 79+p/28], passepoil: [82, 57+a/17], surpiqures: [45, 53+p/10], broderie: [80, 42+a/8] };
-  } else if (vehicule === "Cyclomoteur") {
-    // Gabarit cyclomoteur : selle plus courte, fine et plate.
-    const nez = "M 148 266";
-    const avant = `C 146 244 166 226 206 220 C 254 214 334 ${210+p*.65} 434 ${198+p*.52}`;
-    const crête = `C 492 ${190+a*.45} 568 ${182+a*.75} 652 ${178+a*.82}
-      C 718 ${176+a*.78} 766 ${184+a*.62} 784 ${202+a*.45}
-      C 796 218 790 238 770 252`;
-    const arrière = `C 736 ${272+a*.22} 676 ${284+a*.26} 612 ${294+a*.28}
-      C 554 ${304+a*.26} 510 ${312+p*.24+a*.2} 468 ${318+p*.28}`;
-    const retour = `C 402 ${328+p*.34} 316 ${338+p*.32} 244 ${334+p*.26}
-      C 186 ${330+p*.18} 154 304 148 266`;
-    const jonction = `C 458 ${292+p*.28+a*.18} 448 ${256+p*.42+a*.16} 440 ${226+p*.46+a*.12}
-      C 438 ${210+p*.48} 436 ${202+p*.5} 434 ${198+p*.52}`;
-    const inverse = `C 436 ${202+p*.5} 438 ${210+p*.48} 440 ${226+p*.46+a*.12}
-      C 448 ${256+p*.42+a*.16} 458 ${292+p*.28+a*.18} 468 ${318+p*.28}`;
-    const bas = "C 784 266 762 296 712 318 C 642 346 538 368 452 376 C 358 384 264 378 202 358 C 162 344 144 304 148 266";
-    tracer("base", `M 146 268 ${avant} ${crête} C 790 272 768 304 718 326 C 646 354 540 376 452 384 C 354 392 258 386 196 364 C 154 350 140 308 146 268Z`);
-    tracer("forme-flancs", `${nez} ${avant} ${crête} ${bas} Z`);
-    tracer("forme-pilote", `${nez} ${avant} ${inverse} ${retour} Z`);
-    tracer("forme-passager", `M 434 ${198+p*.52} ${crête} ${arrière} ${jonction} Z`);
-    tracer("couture", `M 770 252 ${arrière} ${retour}`);
-    tracer("liseret-haut", `${nez} ${avant} ${crête}`);
-    tracer("séparation", `M 468 ${318+p*.28} ${jonction}`);
-    tracer("pli-flanc", `M 176 318 C 228 ${354+p*.16} 312 ${362+p*.18} 404 ${356+p*.14}
-      C 504 ${348+p*.12} 612 ${326+a*.14} 702 ${292+a*.16} C 740 ${278+a*.18} 760 ${264+a*.2} 772 252`);
-    tracer("bord-pilote", `M 174 278 C 198 ${310+p*.2} 260 ${322+p*.28} 324 ${320+p*.3}
-      C 382 ${318+p*.3} 422 ${312+p*.26} 456 ${304+p*.24}`);
-    tracer("surpiqures-pilote", `M 198 ${268+p*.26} C 212 ${238+p*.36} 288 ${232+p*.58} 364 ${228+p*.58}
-      C 394 ${226+p*.55} 418 ${224+p*.48} 432 ${228+p*.44} C 444 ${250+p*.38} 450 ${276+p*.3} 456 ${298+p*.26}
-      C 392 ${312+p*.3} 298 ${316+p*.28} 236 ${308+p*.22} C 210 ${302+p*.18} 194 ${286+p*.18} 198 ${268+p*.26} Z`);
-    tracer("surpiqures-passager", `M 464 ${222+a*.38} C 506 ${202+a*.6} 592 ${194+a*.68} 668 ${194+a*.66}
-      C 718 ${194+a*.58} 750 ${204+a*.48} 752 ${222+a*.38} C 750 ${240+a*.3} 704 ${256+a*.3} 636 ${270+a*.32}
-      C 578 ${280+a*.32} 526 ${288+a*.28} 490 ${296+p*.18+a*.18} C 476 ${272+p*.24+a*.18} 472 ${244+p*.22+a*.22} 464 ${222+a*.38} Z`);
-    tracer("ligne-broderie", `M 526 ${276+a*.24} Q 630 ${258+a*.26} 730 ${236+a*.24}`);
-    positions = { pilote: [33, 60+p/8], passager: [63, 51+a/6], flancs: [49, 77+p/28], passepoil: [77, 60+a/17], surpiqures: [46, 56+p/10], broderie: [77, 45+a/8] };
-  } else {
-    // Gabarit moto : les deux assises rejoignent le même bord de housse ; la base garde ses ancrages.
-    const nez = "M 97 269";
-    const avant = `C 93 251 108 229 144 224 C 173 220 205 ${222 + p*.36} 242 ${218+p*.72}
-      C 325 ${211+p} 392 ${207+p} 444 ${188+p*.61}`;
-    const crête = `C 467 ${179+a*.48} 479 ${160+a*.8} 516 ${148+a}
-      C 578 ${125+a} 647 ${109+a} 717 ${106+a}
-      C 773 ${104+a} 819 ${112+a*.86} 834 ${132+a*.63}
-      C 847 ${151+a*.5} 843 ${178+a*.27} 825 ${194+a*.22}`;
-    const arrière = `C 795 ${219+a*.23} 741 ${230+a*.30} 691 ${242+a*.34}
-      C 630 ${257+a*.39} 578 ${274+a*.4} 529 ${298+p*.28+a*.22}`;
-    const retour = `C 462 ${326+p*.40} 366 ${347+p*.43} 276 ${350+p*.41}
-      C 206 ${354+p*.31} 153 ${340+p*.16} 119 311 C 106 301 96 283 97 269`;
-    const jonction = `C 503 ${281+p*.34+a*.22} 490 ${251+p*.54+a*.23} 481 ${225+p*.53+a*.18}
-      C 474 ${207+p*.55+a*.12} 460 ${194+p*.58} 444 ${188+p*.61}`;
-    const inverse = `C 460 ${194+p*.58} 474 ${207+p*.55+a*.12} 481 ${225+p*.53+a*.18}
-      C 490 ${251+p*.54+a*.23} 503 ${281+p*.34+a*.22} 529 ${298+p*.28+a*.22}`;
-    const bas = "C 835 217 819 255 770 282 C 702 320 583 351 489 371 C 396 391 300 401 230 392 C 167 385 124 360 109 327 C 100 310 94 283 97 269";
-    tracer("base", `M 95 270 ${avant} ${crête} C 840 233 821 263 776 289 C 704 330 578 367 487 385 C 386 406 286 414 211 398 C 130 381 95 335 95 270Z`);
-    tracer("forme-flancs", `${nez} ${avant} ${crête} ${bas} Z`);
-    tracer("forme-pilote", `${nez} ${avant} ${inverse} ${retour} Z`);
-    tracer("forme-passager", `M 444 ${188+p*.61} ${crête} ${arrière} ${jonction} Z`);
-    tracer("couture", `M 825 ${194+a*.22} ${arrière} ${retour}`);
-    tracer("liseret-haut", `${nez} ${avant} ${crête}`);
-    tracer("séparation", `M 529 ${298+p*.28+a*.22} ${jonction}`);
-    tracer("pli-flanc", `M 128 335 C 178 ${382+p*.20} 251 ${387+p*.23} 327 ${380+p*.20}
-      C 430 ${372+p*.18} 586 ${330+a*.17} 694 ${292+a*.18} C 749 ${272+a*.19} 793 ${250+a*.26} 817 ${217+a*.25}`);
-    tracer("bord-pilote", `M 126 281 C 143 ${318+p*.18} 209 ${339+p*.29} 273 ${336+p*.42}
-      C 353 ${334+p*.43} 432 ${320+p*.38} 500 ${296+p*.31+a*.19}`);
-    tracer("surpiqures-pilote", `M 158 ${270+p*.35} C 167 ${236+p*.42} 255 ${231+p*.75} 343 ${228+p*.89}
-      C 383 ${227+p*.85} 430 ${219+p*.62} 454 ${215+p*.57} C 477 ${237+p*.51+a*.19} 478 ${266+p*.41+a*.21} 496 ${288+p*.33+a*.20}
-      C 418 ${320+p*.41} 304 ${332+p*.42} 226 ${324+p*.31} C 191 ${319+p*.24} 155 ${303+p*.18} 158 ${270+p*.35} Z`);
-    tracer("surpiqures-passager", `M 488 ${191+p*.21+a*.51} C 529 ${154+a*.83} 624 ${134+a*.87} 709 ${128+a*.83}
-      C 774 ${122+a*.78} 810 ${138+a*.71} 814 ${158+a*.46} C 816 ${179+a*.41} 770 ${200+a*.39} 685 ${223+a*.42}
-      C 630 ${236+a*.45} 567 ${254+a*.46} 533 ${272+p*.24+a*.27} C 508 ${252+p*.34+a*.25} 514 ${217+p*.36+a*.29} 488 ${191+p*.21+a*.51} Z`);
-    tracer("ligne-broderie", `M 565 ${261+p*.14+a*.28} Q 682 ${224+a*.31} 790 ${192+a*.29}`);
-    positions = { pilote: [30, 59+p/8], passager: [68, 36+a/6], flancs: [53, 78+p/28], passepoil: [82, 58+a/17], surpiqures: [45, 50+p/10], broderie: [82, 34+a/8] };
-  }
+  const [cx1, cy1, rx1, ry1] = modele.cadrage.ombre1;
+  const [cx2, cy2, rx2, ry2] = modele.cadrage.ombre2;
+  $("ombre-sol-1").setAttribute("cx", cx1);
+  $("ombre-sol-1").setAttribute("cy", cy1);
+  $("ombre-sol-1").setAttribute("rx", rx1);
+  $("ombre-sol-1").setAttribute("ry", ry1);
+  $("ombre-sol-2").setAttribute("cx", cx2);
+  $("ombre-sol-2").setAttribute("cy", cy2);
+  $("ombre-sol-2").setAttribute("rx", rx2);
+  $("ombre-sol-2").setAttribute("ry", ry2);
+  $("ombre-sol-2").setAttribute("transform", `rotate(-7 ${cx2} ${cy2})`);
+
+  const rendu = modele.construire(p, a);
+  Object.entries(rendu.chemins).forEach(([id, chemin]) => tracer(id, chemin));
+  $("volume-passager").toggleAttribute("hidden", !hasPassager);
+  $("trait-separation").toggleAttribute("hidden", !hasPassager);
+  $("reflet-separation").toggleAttribute("hidden", !hasPassager);
+  $("ombre-dosseret").toggleAttribute("hidden", !hasPassager);
 
   reperes.forEach(b => {
-    const [x, y] = positions[b.dataset.zone];
-    b.style.setProperty("--x", `${x}%`);
-    b.style.setProperty("--y", `${y}%`);
+    const pos = rendu.reperes[b.dataset.zone];
+    b.hidden = !pos;
+    if (pos) {
+      b.style.setProperty("--x", `${pos[0]}%`);
+      b.style.setProperty("--y", `${pos[1]}%`);
+    }
   });
 
   // Mini profil latéral avant / après (indépendant du 3/4).
   const ref = $("profil-ref");
   const act = $("profil-actuel");
   if (ref && act) {
-    const dp = p * 0.35;
-    const da = a * 0.35;
-    ref.setAttribute("d", "M 14 48 Q 36 38 72 38 T 116 32 Q 134 22 172 22 T 206 28");
-    act.setAttribute("d", `M 14 48 Q 36 ${38+dp*0.5} 72 ${38+dp} T 116 ${32+dp*0.5} Q 134 ${22+da*0.6} 172 ${22+da} T 206 ${28+da*0.4}`);
+    ref.setAttribute("d", rendu.profilMini.ref);
+    act.setAttribute("d", rendu.profilMini.act);
   }
 }
 
@@ -1106,25 +1239,45 @@ function couleurTexte(texte) {
 
 function dessinerFinitions() {
   const personnalisation = etapesActives().includes($("matieres")) || Boolean(edition);
+  const modele = modeleVehicule();
+  const hasPassager = modele.zones.includes("passager");
+  let liseretOpacite = .82;
+  let bordOpacite = .60;
   Object.entries(zones).forEach(([id, z]) => {
     const m = (personnalisation && z.matiere) || z.initial;
-    const texture = personnalisation && z.antiglisse ? "grip" : m.texture;
+    const antiglisse = Boolean(personnalisation && z.antiglisse);
+    const texture = antiglisse ? "grip" : m.texture;
+    const optique = REFLETS_MATIERES[texture] || REFLETS_MATIERES.simili;
     if (id === "passepoil") {
       $("jonc").setAttribute("stroke", m.teinte);
       $("jonc-grain").setAttribute("stroke", `url(#texture-${texture})`);
     } else {
-      const suffixe = id === "pilote" ? "" : `-${id}`;
       $(`teinte-${id}`).setAttribute("fill", m.teinte);
-      $(`motif-${id}`).setAttribute("fill", `url(#texture-${texture}${suffixe})`);
+      $(`motif-${id}`).setAttribute("fill", `url(#texture-${texture}-${id})`);
+      $(`motif-${id}`).setAttribute("opacity", antiglisse ? 1 : optique.motif);
+      $(`reflet-${id}`).setAttribute("opacity", id === "flancs" ? optique.reflet * .35 : optique.reflet);
+      $(`grain-${id}`).setAttribute("opacity", antiglisse ? .30 : optique.grain);
+      const satin = $(`satin-${id}`);
+      if (satin) satin.setAttribute("opacity", optique.satin);
+      const bande = $(`bande-${id}`);
+      if (bande) bande.setAttribute("opacity", optique.bande);
+      const carb = $(`carbone-${id}`);
+      if (carb) carb.setAttribute("opacity", optique.carbone);
+      if (id === "pilote") {
+        liseretOpacite = optique.liseret;
+        bordOpacite = optique.bord;
+      }
     }
   });
+  $("liseret-haut").setAttribute("opacity", liseretOpacite);
+  $("ombre-bord").setAttribute("opacity", bordOpacite);
   const surpVal = valeur("surpiqure");
   const design = personnalisation && surpiqures.find(item => item.id === surpVal);
   const fil = personnalisation && fils.find(item => item.id === valeur("fil"));
   const visible = Boolean(design?.photo);
   const aucune = personnalisation && surpVal === "aucune";
   $("surpiqures-pilote").toggleAttribute("hidden", !visible);
-  $("surpiqures-passager").toggleAttribute("hidden", !visible);
+  $("surpiqures-passager").toggleAttribute("hidden", !visible || !hasPassager);
   $("fil-bord").toggleAttribute("hidden", aucune);
   $("ombre-bord").toggleAttribute("hidden", aucune);
   $("fil-motif").setAttribute("stroke", fil?.teinte || "#dec0a8");
@@ -1174,7 +1327,7 @@ function recapitulatif() {
   const blocs = groupesRecap.filter(g => actives.includes($(g.id))).map(g => {
     let lignes = g.champs.map(([nom, intitule]) => [intitule, reponses[nom]?.trim()]);
     if (g.id === "matieres") {
-      const zonesResume = Object.values(zones).map(z => [
+      const zonesResume = zonesActives().map(([, z]) => [
         z.nom,
         [z.matiere ? libelleMatiere(z.matiere) : "", z.antiglisse ? "Antiglisse" : ""].filter(Boolean).join(" · ")
       ]);
@@ -1237,8 +1390,8 @@ function vue(id, agrandir) {
   cibleZoom = agrandir ? id : null;
   zoome = agrandir;
   pan = { x: 0, y: 0 };
-  const point = reperes.find(b => b.dataset.zone === id);
-  $("objet").style.transformOrigin = point ? `${point.style.getPropertyValue("--x")} ${point.style.getPropertyValue("--y")}` : "54% 55%";
+  const point = reperes.find(b => b.dataset.zone === id && !b.hidden);
+  $("objet").style.transformOrigin = point ? `${point.style.getPropertyValue("--x")} ${point.style.getPropertyValue("--y")}` : modeleVehicule().cadrage.origin;
   $("objet").classList.toggle("zoome", agrandir);
   appliquerTransform();
   $("pan-controles").hidden = !agrandir;
@@ -1461,9 +1614,31 @@ reperes.forEach(b => {
   b.addEventListener("click", () => ouvrirReglage(b.dataset.zone, b));
 });
 document.querySelectorAll("[data-surface]").forEach(s => s.addEventListener("click", () => ouvrirReglage(s.dataset.surface)));
+let timerTransitionVehicule = 0;
+function changerVehicule() {
+  if (!modeleVehicule().zones.includes(zone)) zone = "pilote";
+  if (cibleZoom && !modeleVehicule().zones.includes(cibleZoom)) vue(null, false);
+  majMatieres();
+  clearTimeout(timerTransitionVehicule);
+  if (mouvementReduit.matches) {
+    dessinerProfil(...profil);
+    dessinerFinitions();
+    return;
+  }
+  $("objet").classList.add("transition-vehicule");
+  timerTransitionVehicule = setTimeout(() => {
+    dessinerProfil(...profil);
+    dessinerFinitions();
+    requestAnimationFrame(() => $("objet").classList.remove("transition-vehicule"));
+  }, 140);
+}
 devis.addEventListener("input", e => {
   if (e.target.name === "demande") afficher(false);
-  if (e.target.name === "vehicule") dessinerProfil(...profil);
+  if (e.target.name === "vehicule") {
+    changerVehicule();
+    majChamps();
+    return;
+  }
   majChamps();
   dessinerFinitions();
 });
