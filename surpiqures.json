@@ -11,12 +11,6 @@
   "mini": "img/surpiqures/mini/920338115-2144855312892814-9141633213319648122-n.jpg.jpg"
  },
  {
-  "id": "hexagones-croissant-20261205-161633",
-  "nom": "Hexagones croissant",
-  "photo": "img/surpiqures/aqcdaqszdazd-1.jpg",
-  "mini": "img/surpiqures/mini/aqcdaqszdazd-1.jpg.jpg"
- },
- {
   "id": "hexagones-imbriques-20261205-161312",
   "nom": "Hexagones imbriqués",
   "photo": "img/surpiqures/a710506c81762ff85f4594c6b11424ba.jpg",
@@ -69,6 +63,12 @@
   "nom": "Ruche",
   "photo": "img/surpiqures/azfazfazf.jpg",
   "mini": "img/surpiqures/mini/azfazfazf.jpg.jpg"
+ },
+ {
+  "id": "hexagones-croissant-20261205-161633",
+  "nom": "Ruche croissante",
+  "photo": "img/surpiqures/aqcdaqszdazd-1.jpg",
+  "mini": "img/surpiqures/mini/aqcdaqszdazd-1.jpg.jpg"
  },
  {
   "id": "sobre-20261205-162938",
