@@ -143,6 +143,29 @@ label.carte { cursor: pointer }
 .carte.sans-image { justify-content: center; min-height: 50px; padding-left: 1.4rem }
 .carte.sans-image input { top: 50%; transform: translateY(-50%) }
 .filtre { display: grid; gap: 9px }
+.filtre-couleurs { display: grid; gap: 6px }
+.filtre-couleurs p { font-weight: 700 }
+.filtre-couleurs .aide { font-weight: 400 }
+.pastilles-couleurs { display: flex; flex-wrap: wrap; gap: 8px }
+.pastille-couleur {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  width: 52px; min-height: 40px; padding: 2px 0; border: 0; border-radius: 6px;
+  background: transparent; font-size: .82rem; line-height: 1.15; overflow-wrap: anywhere;
+}
+.pastille-couleur .filtre-option-compte { font-size: .75rem }
+.pastille-couleur.vide .filtre-option-compte { opacity: .7 }
+.pastille-teinte {
+  position: relative; width: 40px; height: 40px; border: 2px solid var(--trait);
+  border-radius: 50%; background: var(--teinte, #817e7c);
+}
+.pastille-teinte.autre { background: repeating-linear-gradient(45deg, #8b8b8b 0 4px, #c9c9c9 4px 8px) }
+.pastille-couleur:hover .pastille-teinte,
+.pastille-couleur[aria-pressed=true] .pastille-teinte { border-color: var(--cuivre) }
+.pastille-couleur[aria-pressed=true] .pastille-teinte { box-shadow: 0 0 0 2px #f1ae7c55 }
+.pastille-couleur[aria-pressed=true] .pastille-teinte::after {
+  content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: #fff; font-size: 1.1rem; font-weight: 700; text-shadow: 0 0 3px #000, 0 1px 2px #000;
+}
 .filtre-rangee { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 7px }
 .filtre-groupe { position: static }
 .filtre-bouton {
@@ -499,13 +522,11 @@ figure.viseur { overflow: hidden !important; clip-path: none !important; contain
             <label class="option" id="controle-antiglisse"><input type="checkbox" id="antiglisse"> Antiglisse sur cette assise</label>
             <div class="filtre">
               <label class="champ">Chercher<input type="search" id="recherche" placeholder="Nom ou référence" autocomplete="off"></label>
+              <div class="filtre-couleurs" role="group" aria-labelledby="titre-filtre-couleurs" aria-describedby="aide-filtre-couleurs">
+                <p><span id="titre-filtre-couleurs">Couleurs</span> <span class="aide" id="aide-filtre-couleurs">(touche une ou plusieurs)</span></p>
+                <div class="pastilles-couleurs" id="pastilles-couleurs"></div>
+              </div>
               <div class="filtre-rangee" id="filtre-rangee" role="group" aria-label="Filtres des matières">
-                <div class="filtre-groupe" data-filtre="couleurs">
-                  <button type="button" class="filtre-bouton" id="btn-filtre-couleurs" aria-expanded="false" aria-controls="menu-filtre-couleurs">
-                    <span class="filtre-libelle">Couleurs</span><span class="filtre-chevron" aria-hidden="true">⌄</span>
-                  </button>
-                  <div class="filtre-menu" id="menu-filtre-couleurs" role="group" aria-label="Couleurs" hidden></div>
-                </div>
                 <div class="filtre-groupe" data-filtre="matiere">
                   <button type="button" class="filtre-bouton" id="btn-filtre-matiere" aria-expanded="false" aria-controls="menu-filtre-matiere">
                     <span class="filtre-libelle">Matière</span><span class="filtre-chevron" aria-hidden="true">⌄</span>
@@ -1032,7 +1053,6 @@ const filtresActifs = {
   specificites: new Set()
 };
 const titresFiltres = {
-  couleurs: "Couleurs",
   matiere: "Matière",
   styles: "Univers / style",
   specificites: "Spécificité"
@@ -1096,9 +1116,15 @@ function filtrerMatieres() {
   $("compte-filtre-matieres").textContent = `${visibles} matière${visibles > 1 ? "s" : ""}`;
   for (const [cle, entrees] of Object.entries(optionsFiltres)) {
     const base = matieres.filter(m => correspondFiltres(m, q, cle));
-    entrees.forEach(({ valeur, ligne, compteur }) => {
+    entrees.forEach(({ valeur, libelle, ligne, compteur }) => {
       const nb = base.filter(m => correspondFacette(cle, m, valeur)).length;
-      compteur.textContent = `(${nb})`;
+      if (cle === "couleurs") {
+        compteur.textContent = nb;
+        ligne.setAttribute("aria-label", `${libelle}, ${nb} matière${nb === 1 ? "" : "s"}`);
+        ligne.setAttribute("aria-pressed", filtresActifs.couleurs.has(valeur));
+      } else {
+        compteur.textContent = `(${nb})`;
+      }
       ligne.classList.toggle("vide", nb === 0);
     });
     const bouton = $(`btn-filtre-${cle}`);
@@ -1752,11 +1778,38 @@ function remplirMenuFiltre(cle, items) {
   });
 }
 
-const couleursPresentes = [...new Set(matieres.flatMap(m => m.couleurs ?? []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
-remplirMenuFiltre("couleurs", [
-  ...couleursPresentes.map(c => ({ valeur: c, libelle: c })),
-  { valeur: "sans-couleur", libelle: "Non renseignée" }
-]);
+const teintesPastilles = { ...couleurs, Noir: "#1c1a1b", Gris: "#6b6b70", Marron: "#875f4a", Rouge: "#a8402f" };
+const couleursPresentes = new Set(matieres.flatMap(m => m.couleurs ?? []).filter(Boolean));
+const ordreCouleurs = new Set([...Object.keys(teintesPastilles), ...couleursPresentes]);
+const couleursFiltrables = [...ordreCouleurs].filter(c => couleursPresentes.has(c));
+if (matieres.some(m => correspondFacette("couleurs", m, "sans-couleur"))) {
+  couleursFiltrables.push("sans-couleur");
+}
+optionsFiltres.couleurs = couleursFiltrables.map(valeur => {
+  const autre = valeur === "sans-couleur";
+  const libelle = autre ? "Autre" : valeur;
+  const ligne = document.createElement("button");
+  ligne.type = "button";
+  ligne.className = "pastille-couleur";
+  ligne.addEventListener("click", () => {
+    const selection = filtresActifs.couleurs;
+    if (selection.has(valeur)) selection.delete(valeur);
+    else selection.add(valeur);
+    filtrerMatieres();
+  });
+  const teinte = document.createElement("span");
+  teinte.className = "pastille-teinte";
+  teinte.setAttribute("aria-hidden", "true");
+  if (autre) teinte.classList.add("autre");
+  else if (Object.hasOwn(teintesPastilles, valeur)) teinte.style.setProperty("--teinte", teintesPastilles[valeur]);
+  const nom = document.createElement("span");
+  nom.textContent = libelle;
+  const compteur = document.createElement("span");
+  compteur.className = "filtre-option-compte";
+  ligne.append(teinte, nom, compteur);
+  $("pastilles-couleurs").append(ligne);
+  return { valeur, libelle, ligne, compteur };
+});
 const typesPresents = [...new Set(matieres.map(normaliserTypeMatiere).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
 remplirMenuFiltre("matiere", typesPresents.map(t => ({ valeur: t, libelle: t[0].toUpperCase() + t.slice(1) })));
 const stylesPresents = [...new Set(matieres.flatMap(m => m.styles ?? []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
