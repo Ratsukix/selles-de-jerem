@@ -11,6 +11,12 @@
   "mini": "img/surpiqures/mini/jpeg-1.jpg.jpg"
  },
  {
+  "id": "fausse-cote-20261205-162724",
+  "nom": "Fausse côte",
+  "photo": "img/surpiqures/cote.jpg",
+  "mini": "img/surpiqures/mini/cote.jpg.jpg"
+ },
+ {
   "id": "hexagones-imbriques-20261205-161312",
   "nom": "Hexagones imbriqués",
   "photo": "img/surpiqures/designer-2.jpg",
