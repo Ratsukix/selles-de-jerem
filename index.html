@@ -179,10 +179,6 @@ html:has(dialog[open]){overflow:hidden}
 #devis-modal small{color:var(--doux);font-weight:400}
 #devis-modal input:not([type=radio]):not([type=file]):not([type=checkbox]),#devis-modal textarea{width:100%;min-height:50px;padding:.7em .8em;border:1.5px solid rgba(239,231,214,.35);border-radius:6px;background:var(--noir);color:var(--os);font:inherit}
 #devis-modal input[type=file]{padding:.6em;cursor:pointer}
-#devis-modal .dm-fichier{position:relative}
-#devis-modal .dm-fichier input[type=file]{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;padding:0;pointer-events:none}
-#devis-modal .dm-fichier-bouton{display:block;padding:.8em 1em;border:1.5px dashed rgba(239,231,214,.5);border-radius:6px;background:var(--noir);color:var(--os);text-align:center;cursor:pointer}
-#devis-modal .dm-fichier:focus-within .dm-fichier-bouton{outline:2px solid var(--or);outline-offset:2px}
 #devis-modal textarea{resize:vertical}
 #devis-modal :focus-visible{outline:2px solid var(--or);outline-offset:2px}
 #devis-modal .invalide{border-color:#e0705f!important}
@@ -530,6 +526,14 @@ Contacte moi, je suis là pour te guider !</p>
 
       <fieldset class="dm-etape-bloc" data-titre="Housse de selle" data-p="complete housse" hidden>
         <legend tabindex="-1">Housse de selle</legend>
+        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-mat">
+          <p id="g-mat">Matière *</p>
+          <p class="dm-aide">Pas d'idée ? Choisis « Autre » : Jeremy te recontacte pour te conseiller.</p>
+          <label class="dm-choix"><input type="radio" name="matiere" value="Simili cuir uni antidérapant" required> Simili cuir uni antidérapant</label>
+          <label class="dm-choix"><input type="radio" name="matiere" value="Mix de simili cuir"> Mix de simili cuir</label>
+          <label class="dm-choix"><input type="radio" name="matiere" value="Cuir"> Cuir</label>
+          <label class="dm-choix"><input type="radio" name="matiere" value="Autre"> Autre</label>
+        </div>
         <label>Couleur souhaitée, matière et fil *<textarea name="couleur" rows="3" required></textarea></label>
         <p class="dm-aide">En raison des différences de colorimétrie entre l'écran et la réalité, la couleur du produit reçu peut légèrement différer de celle visible en ligne.</p>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-fil" id="bloc-fil" hidden>
@@ -556,7 +560,7 @@ Contacte moi, je suis là pour te guider !</p>
           <label class="dm-choix"><input type="radio" name="remise" value="Remise en main propre" required> Remise en main propre</label>
           <label class="dm-choix"><input type="radio" name="remise" value="Livraison"> Livraison</label>
         </div>
-        <label class="dm-fichier">Photos d'idée, ou de ta selle si elle est en mauvais état <small>(facultatif, 6 au maximum)</small><span class="dm-fichier-bouton">Choisir des photos</span><input id="devis-photos" type="file" accept="image/*" multiple></label>
+        <label>Photos d'idée, ou de ta selle si elle est en mauvais état <small>(facultatif, 6 au maximum)</small><input id="devis-photos" type="file" accept="image/*" multiple></label>
         <div class="dm-apercus" id="devis-apercus" hidden></div>
         <p class="dm-aide" id="photos-erreur" role="alert" hidden></p>
         <label class="piege" aria-hidden="true">Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label>
