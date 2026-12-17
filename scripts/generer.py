@@ -244,7 +244,7 @@ def verifier_photo(chemin_rel: str, img_dir: Path, contexte: str) -> str:
     return rel
 
 
-# Panneaux que Jeremy remplit seul : contenu/<panneau>/*.yml, photos dans img/<panneau>/, taille de la miniature.
+# Panneaux que Jérémy remplit seul : contenu/<panneau>/*.yml, photos dans img/<panneau>/, taille de la miniature.
 PANNEAUX = {"matieres": (360, 360), "fils": (480, 360), "surpiqures": (480, 360)}
 
 
@@ -461,9 +461,9 @@ def rendre_section_partenaires(partenaires: list[dict[str, Any]]) -> str:
     ])
 
 
-# Les surpiqûres du devis gardent toujours « Aucune » et « Autre » autour des modèles de Jeremy.
+# Les surpiqûres du devis gardent toujours « Aucune » et « Autre » autour des modèles de Jérémy.
 SURPIQURE_AUCUNE = {"id": "aucune", "nom": "Aucune (selle unie)", "legende": "Selle unie, sans surpiqûre."}
-SURPIQURE_AUTRE = {"id": "autre", "nom": "Autre / à définir avec toi", "legende": "Jeremy te recontacte pour définir le design."}
+SURPIQURE_AUTRE = {"id": "autre", "nom": "Autre / à définir avec toi", "legende": "Jérémy te recontacte pour définir le design."}
 
 
 def fichiers_panneaux(base_cms: Path, img_dir: Path) -> dict[str, list[dict[str, Any]]]:

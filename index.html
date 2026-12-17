@@ -114,7 +114,7 @@ dialog p{color:var(--os);text-align:center;margin:10px 0 0;font-weight:500}
 .presta h3{font-size:1.08rem;margin-bottom:8px}
 .presta p{margin:0;color:var(--doux)}
 
-/* Jeremy */
+/* Jérémy */
 .jeremy{position:relative;display:grid;gap:28px;align-items:center;background:linear-gradient(145deg,var(--anthracite),#14110f);border:1px solid rgba(184,154,94,.22);border-radius:12px;padding:28px 22px}
 .jeremy::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(184,154,94,.28);border-radius:8px;pointer-events:none}
 .jeremy-texte,.jeremy-visuel{position:relative;z-index:1}
@@ -373,7 +373,7 @@ Contacte moi, je suis là pour te guider !</p>
             <h2>Qui suis-je?</h2>
           </div>
         </div>
-        <!-- À COMPLÉTER par Jeremy si besoin : parcours, depuis quand, photo de lui ou de l'atelier. Aucun avis client affiché tant qu'il n'y en a pas de vrais. -->
+        <!-- À COMPLÉTER par Jérémy si besoin : parcours, depuis quand, photo de lui ou de l'atelier. Aucun avis client affiché tant qu'il n'y en a pas de vrais. -->
         <p class="chapo" style="margin-bottom:0">Je m'appelle Jérémy, je suis motard depuis 8 ans, j'ai débuté sur une SV 650 puis j'ai ensuite eu une F800R, la moto occupe une place primordiale dans ma vie, au point de quitter mon travail pour trouver un métier en rapport avec celle-ci,  c'est ainsi que je suis devenu Sellier garnisseur depuis 2023, je vous propose les services d'un passionné pour les passionnés.</p>
       </div>
       <div class="jeremy-visuel">
@@ -429,7 +429,7 @@ Contacte moi, je suis là pour te guider !</p>
     <div class="dm-barre" id="dm-barre" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="Avancement de la demande"><i id="dm-barre-i"></i></div>
 
     <div class="dm-corps">
-      <p class="dm-intro">Complète toutes les informations demandées (* = obligatoire). Jeremy te recontacte sous 72 h (jours ouvrés).</p>
+      <p class="dm-intro">Complète toutes les informations demandées (* = obligatoire). Jérémy te recontacte sous 72 h (jours ouvrés).</p>
 
       <fieldset class="dm-etape-bloc" data-titre="Tes coordonnées">
         <legend tabindex="-1">Tes coordonnées</legend>
@@ -528,7 +528,7 @@ Contacte moi, je suis là pour te guider !</p>
         <legend tabindex="-1">Housse de selle</legend>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-mat">
           <p id="g-mat">Matière *</p>
-          <p class="dm-aide">Pas d'idée ? Choisis « Autre » : Jeremy te recontacte pour te conseiller.</p>
+          <p class="dm-aide">Pas d'idée ? Choisis « Autre » : Jérémy te recontacte pour te conseiller.</p>
           <label class="dm-choix"><input type="radio" name="matiere" value="Simili cuir uni antidérapant" required> Simili cuir uni antidérapant</label>
           <label class="dm-choix"><input type="radio" name="matiere" value="Mix de simili cuir"> Mix de simili cuir</label>
           <label class="dm-choix"><input type="radio" name="matiere" value="Cuir"> Cuir</label>
@@ -576,7 +576,7 @@ Contacte moi, je suis là pour te guider !</p>
         <legend tabindex="-1">Vérifie et envoie</legend>
         <p class="dm-aide">Relis tes réponses. Pour corriger, reviens en arrière avec le bouton « Retour ».</p>
         <dl class="dm-recap" id="dm-recap"></dl>
-        <p class="dm-aide">Ta demande est envoyée directement à Jeremy par un service de formulaires (FormSubmit), uniquement pour préparer ton devis. Ce service indique la garder 30 jours, sans tes photos ; le site, lui, ne la garde pas. Si l'envoi ne marche pas, ton application de mail s'ouvre : c'est toi qui l'envoies. <a href="mentions-legales/">Voir les mentions légales</a>.</p>
+        <p class="dm-aide">Ta demande est envoyée directement à Jérémy par un service de formulaires (FormSubmit), uniquement pour préparer ton devis. Ce service indique la garder 30 jours, sans tes photos ; le site, lui, ne la garde pas. Si l'envoi ne marche pas, ton application de mail s'ouvre : c'est toi qui l'envoies. <a href="mentions-legales/">Voir les mentions légales</a>.</p>
         <p id="devis-suite" role="status" hidden></p>
       </fieldset>
     </div>
@@ -610,7 +610,7 @@ document.querySelectorAll(".piece").forEach(p => p.addEventListener("click", () 
 zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
 
 // ---- Devis en fenêtre : étapes, validation, galerie de surpiqûres (designs dans surpiqures.json) ----
-const URL_DEVIS = "https://formsubmit.co/ajax/selledejerem@gmail.com";   // Point d'envoi FormSubmit (https://formsubmit.co/ajax/<mail de Jeremy>). Vide = envoi par l'appli de mail (méthode d'origine, inchangée).
+const URL_DEVIS = "https://formsubmit.co/ajax/selledejerem@gmail.com";   // Point d'envoi FormSubmit (https://formsubmit.co/ajax/<mail de Jérémy>). Vide = envoi par l'appli de mail (méthode d'origine, inchangée).
 const MAX_PHOTOS = 6;
 const modal = document.getElementById("devis-modal");
 const formDevis = document.getElementById("form-devis");
@@ -699,7 +699,7 @@ function recap() {
 let designs = [];
 const DESIGNS_SECOURS = [
   { id: "aucune", nom: "Aucune (selle unie)", legende: "Selle unie, sans surpiqûre." },
-  { id: "autre", nom: "Autre / à définir avec toi", legende: "Jeremy te recontacte pour définir le design." }
+  { id: "autre", nom: "Autre / à définir avec toi", legende: "Jérémy te recontacte pour définir le design." }
 ];
 
 async function chargerDesigns() {
@@ -744,7 +744,7 @@ function construireGalerie(conteneur, nomChamp, liste) {
 
 // ---- Fils (fils.json, panneau « Fils ») : un seul choix ; sans aucun fil enregistré, le bloc n'apparaît pas ----
 let fils = [];
-const FIL_CONSEIL = { id: "conseil", nom: "Je ne sais pas, conseille-moi", legende: "Jeremy te conseille." };
+const FIL_CONSEIL = { id: "conseil", nom: "Je ne sais pas, conseille-moi", legende: "Jérémy te conseille." };
 async function chargerFils() {
   try {
     const r = await fetch("fils.json", { cache: "no-cache" });
@@ -936,7 +936,7 @@ champPhotos.addEventListener("change", async () => {
 function messageDevis(d, direct = false, nbPhotos = 0) {
   const lignes = LIBELLES.filter(([, k]) => (d[k] || "").trim()).map(([l, k]) => `${l} : ${d[k]}`);
   const fin = !direct ? "(Je joins mes photos à ce mail.)" : nbPhotos ? `Photos jointes à ce message : ${nbPhotos}` : "Aucune photo jointe.";
-  const corps = `Bonjour Jeremy,
+  const corps = `Bonjour Jérémy,
 
 Je souhaite un devis pour une selle.
 
@@ -981,7 +981,7 @@ formDevis.addEventListener("submit", async e => {
     apercus.replaceChildren();
     apercus.hidden = true;
     erreurPhotos.hidden = true;
-    dire("C'est envoyé, merci ! Jeremy te répondra dès que possible.");
+    dire("C'est envoyé, merci ! Jérémy te répondra dès que possible.");
   } catch (err) {
     console.error(err);
     dire("L'envoi direct n'a pas marché : ton mail va s'ouvrir, ajoute tes photos puis envoie.");
