@@ -48,9 +48,14 @@
   "nom": "Faux perforé HX9",
   "photo": "img/matieres/hx9.jpg",
   "mini": "img/matieres/mini/hx9.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "simili cuir",
   "styles": [],
-  "specificite": [],
+  "specificite": [
+   "faux perforé"
+  ],
   "reco": []
  },
  {
