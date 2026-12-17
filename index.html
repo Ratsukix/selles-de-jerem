@@ -201,9 +201,25 @@ html:has(dialog[open]){overflow:hidden}
 .dm-loupe{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;border:1px solid var(--os);background:rgba(14,12,11,.85);color:#fff;font-size:1.15rem;cursor:pointer}
 #galerie-matieres [hidden]{display:none!important}
 #galerie-matieres img{aspect-ratio:1/1}
-.dm-cats{display:flex;flex-wrap:wrap;gap:8px}
-.dm-cats button{min-height:44px;padding:0 14px;border:1.5px solid rgba(239,231,214,.35);border-radius:22px;background:var(--noir);color:var(--os);font:inherit;cursor:pointer}
-.dm-cats button[aria-pressed=true]{border-color:var(--or);background:var(--cuir)}
+.dm-filtre{display:grid;gap:10px}
+.dm-filtre-rangee{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dm-filtre-groupe{position:static}
+.dm-filtre-bouton{display:inline-flex;align-items:center;justify-content:space-between;gap:7px;min-height:44px;padding:.48rem .75rem;border:1.5px solid rgba(239,231,214,.35);border-radius:7px;background:var(--noir);color:var(--os);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.dm-filtre-bouton:hover,.dm-filtre-bouton[aria-expanded=true]{border-color:var(--or)}
+.dm-filtre-bouton.actif{border-color:var(--or);background:var(--cuir)}
+.dm-filtre-chevron{font-size:.8em;color:var(--doux);transition:transform .15s}
+.dm-filtre-bouton[aria-expanded=true] .dm-filtre-chevron{transform:rotate(180deg);color:var(--or)}
+.dm-filtre-effacer{min-height:44px;padding:.48rem .75rem;border:1.5px solid rgba(239,231,214,.35);border-radius:7px;background:transparent;color:var(--doux);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.dm-filtre-effacer:hover:not(:disabled){border-color:var(--or);color:var(--os)}
+.dm-filtre-effacer:disabled{opacity:.45;cursor:default}
+.dm-filtre-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:10;display:grid;gap:4px;max-height:min(260px,42dvh);overflow-y:auto;padding:8px;border:1.5px solid var(--or);border-radius:8px;background:var(--noir);box-shadow:0 12px 28px rgba(0,0,0,.75);scrollbar-color:var(--or) var(--noir);scroll-margin-bottom:92px}
+.dm-filtre-menu[hidden]{display:none}
+#devis-modal .dm-filtre-option{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:.35rem .55rem;border-radius:6px;cursor:pointer;font-weight:400}
+#devis-modal .dm-filtre-option:hover{background:var(--cuir)}
+.dm-filtre-option-gauche{display:flex;align-items:center;gap:9px;min-width:0}
+.dm-filtre-option-gauche input{width:20px;height:20px;flex:none;accent-color:var(--rouge)}
+.dm-filtre-option-compte{color:var(--doux);font-size:.86rem;flex:none}
+.dm-filtre-option.vide{opacity:.55}
 .dm-choisies{position:sticky;top:-14px;z-index:2;margin:0;padding:10px 0;background:var(--anthracite);color:var(--or);font-weight:700;text-align:left}
 .dm-apercus{display:flex;flex-wrap:wrap;gap:8px}
 .dm-apercus img{width:72px;height:72px;object-fit:cover;border-radius:6px}
@@ -512,11 +528,37 @@ Contacte moi, je suis là pour te guider !</p>
           <p id="g-ref">Choisis tes matières * <small>(4 au maximum)</small></p>
           <p class="dm-aide">Touche une photo pour la choisir, la loupe l'ouvre en grand. Pas d'idée ? Coche la case ci-dessous.</p>
           <label class="dm-choix"><input type="checkbox" id="mat-conseil"> Je ne sais pas, conseille-moi</label>
-          <label>Chercher une matière<input type="search" id="mat-cherche" placeholder="nom ou référence" autocomplete="off"></label>
-          <div class="dm-cats" id="mat-cats" role="group" aria-label="Type de matière"></div>
-          <div class="dm-cats" id="mat-couleurs" role="group" aria-label="Couleur" hidden></div>
-          <div class="dm-cats" id="mat-styles" role="group" aria-label="Univers / style" hidden></div>
-          <div class="dm-cats" id="mat-specificites" role="group" aria-label="Spécificité" hidden></div>
+          <div class="dm-filtre">
+            <label>Chercher une matière<input type="search" id="mat-cherche" placeholder="nom ou référence" autocomplete="off"></label>
+            <div class="dm-filtre-rangee" id="dm-filtre-rangee" role="group" aria-label="Filtres des matières">
+              <div class="dm-filtre-groupe" data-filtre="couleurs">
+                <button type="button" class="dm-filtre-bouton" id="btn-filtre-couleurs" aria-expanded="false" aria-controls="menu-filtre-couleurs">
+                  <span class="dm-filtre-libelle">Couleurs</span><span class="dm-filtre-chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="dm-filtre-menu" id="menu-filtre-couleurs" role="group" aria-label="Couleurs" hidden></div>
+              </div>
+              <div class="dm-filtre-groupe" data-filtre="matiere">
+                <button type="button" class="dm-filtre-bouton" id="btn-filtre-matiere" aria-expanded="false" aria-controls="menu-filtre-matiere">
+                  <span class="dm-filtre-libelle">Matière</span><span class="dm-filtre-chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="dm-filtre-menu" id="menu-filtre-matiere" role="group" aria-label="Matière" hidden></div>
+              </div>
+              <div class="dm-filtre-groupe" data-filtre="styles">
+                <button type="button" class="dm-filtre-bouton" id="btn-filtre-styles" aria-expanded="false" aria-controls="menu-filtre-styles">
+                  <span class="dm-filtre-libelle">Univers / style</span><span class="dm-filtre-chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="dm-filtre-menu" id="menu-filtre-styles" role="group" aria-label="Univers / style" hidden></div>
+              </div>
+              <div class="dm-filtre-groupe" data-filtre="specificites" hidden>
+                <button type="button" class="dm-filtre-bouton" id="btn-filtre-specificites" aria-expanded="false" aria-controls="menu-filtre-specificites">
+                  <span class="dm-filtre-libelle">Spécificité</span><span class="dm-filtre-chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="dm-filtre-menu" id="menu-filtre-specificites" role="group" aria-label="Spécificité" hidden></div>
+              </div>
+              <button type="button" class="dm-filtre-effacer" id="effacer-filtres" disabled>Effacer les filtres</button>
+            </div>
+          </div>
+          <p class="dm-aide" id="mat-compte" aria-live="polite" style="margin:0"></p>
           <p class="dm-choisies" id="mat-choisies" aria-live="polite"></p>
           <div class="dm-galerie" id="galerie-matieres"></div>
           <p class="dm-aide" id="mat-vide" role="status" hidden>Aucune matière ne correspond à ta recherche.</p>
@@ -755,12 +797,101 @@ async function chargerFils() {
   document.getElementById("bloc-fil").hidden = !fils.length;
 }
 
-// ---- Matières (matieres.json, fabriqué depuis le panneau « Matières ») : jusqu'à 4 choix, recherche et catégories ----
+// ---- Matières (matieres.json, fabriqué depuis le panneau « Matières ») : jusqu'à 4 choix, recherche et filtres à cases à cocher ----
 const MAX_MATIERES = 4;
-let matieres = [], catChoisie = "", couleurChoisie = "", styleChoisi = "", specChoisie = "";
+let matieres = [];
 const galMat = document.getElementById("galerie-matieres"), matConseil = document.getElementById("mat-conseil"), matCherche = document.getElementById("mat-cherche");
 const sansAccent = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const cochees = () => [...galMat.querySelectorAll("input:checked")].map(c => matieres[c.value]);
+
+const filtresActifs = {
+  couleurs: new Set(),
+  matiere: new Set(),
+  styles: new Set(),
+  specificites: new Set()
+};
+const titresFiltres = {
+  couleurs: "Couleurs",
+  matiere: "Matière",
+  styles: "Univers / style",
+  specificites: "Spécificité"
+};
+const optionsFiltres = {
+  couleurs: [],
+  matiere: [],
+  styles: [],
+  specificites: []
+};
+
+const COULEURS_MOTS = [
+  ["Noir", ["noir", "noire", "noirs", "noires"]],
+  ["Blanc", ["blanc", "blanche", "blancs", "blanches"]],
+  ["Gris", ["gris", "grise", "grises"]],
+  ["Beige", ["beige", "beiges"]],
+  ["Marron", ["marron", "marrons", "brun", "brune", "bruns", "brunes", "chocolat"]],
+  ["Rouge", ["rouge", "rouges"]],
+  ["Orange", ["orange", "oranges"]],
+  ["Jaune", ["jaune", "jaunes"]],
+  ["Vert", ["vert", "verte", "verts", "vertes"]],
+  ["Bleu", ["bleu", "bleue", "bleus", "bleues"]],
+  ["Violet", ["violet", "violette", "violets", "violettes"]],
+  ["Rose", ["rose", "roses"]],
+  ["Doré", ["dore", "doree", "dores", "dorees"]],
+  ["Argenté", ["argente", "argentee", "argentes", "argentees", "argent"]]
+];
+
+function deduireCouleursNom(nom) {
+  const norm = sansAccent(nom || "");
+  return COULEURS_MOTS
+    .filter(([, mots]) => mots.some(mot => new RegExp(`(?:^|[^a-z0-9])${mot}(?:$|[^a-z0-9])`).test(norm)))
+    .map(([couleur]) => couleur);
+}
+
+function couleursMatiere(m) {
+  const explicites = Array.isArray(m?.couleurs) ? m.couleurs.filter(Boolean) : [];
+  return explicites.length ? explicites : deduireCouleursNom(m?.nom);
+}
+
+function normaliserTypeMatiere(m) {
+  return (m.matiere_type || m.categorie || "").trim().toLowerCase();
+}
+
+function correspondFacette(cle, m, val) {
+  if (cle === "couleurs") {
+    const liste = m.couleurs || [];
+    return val === "sans-couleur" ? !liste.some(Boolean) : liste.includes(val);
+  }
+  if (cle === "matiere") return normaliserTypeMatiere(m) === val;
+  if (cle === "styles") return (m.styles || []).includes(val);
+  if (cle === "specificites") return (m.specificite || []).includes(val);
+  return false;
+}
+
+function correspondFiltres(m, q, exclureCle = null) {
+  const texte = `${m.nom} ${m.matiere_type || m.categorie || ""} ${m.id || ""} ${(m.styles || []).join(" ")} ${(m.specificite || []).join(" ")}`;
+  if (q && !sansAccent(texte).includes(q)) return false;
+  for (const [cle, selection] of Object.entries(filtresActifs)) {
+    if (cle === exclureCle || selection.size === 0) continue;
+    let ok = false;
+    for (const val of selection) {
+      if (correspondFacette(cle, m, val)) {
+        ok = true;
+        break;
+      }
+    }
+    if (!ok) return false;
+  }
+  return true;
+}
+
+function fermerMenusFiltres(rendreFocus = false) {
+  document.querySelectorAll("#dm-filtre-rangee .dm-filtre-bouton[aria-expanded='true']").forEach(bouton => {
+    bouton.setAttribute("aria-expanded", "false");
+    const menu = document.getElementById(bouton.getAttribute("aria-controls"));
+    if (menu) menu.hidden = true;
+    if (rendreFocus) bouton.focus();
+  });
+}
 
 function nomsMatieres() {
   if (galMat.closest("fieldset").disabled) return "";   // parcours sans matière : rien dans le message
@@ -781,35 +912,58 @@ function majMatieres() {
 
 function filtrerMatieres() {
   const q = sansAccent(matCherche.value.trim());
-  let n = 0;
+  let visibles = 0;
   [...galMat.children].forEach((carte, i) => {
-    const m = matieres[i];
-    const type = m.matiere_type || m.categorie || "";
-    const texte = `${m.nom} ${type} ${(m.styles || []).join(" ")} ${(m.specificite || []).join(" ")}`;
-    const vu = (!catChoisie || type === catChoisie)
-      && (!couleurChoisie || (m.couleurs || []).includes(couleurChoisie))
-      && (!styleChoisi || (m.styles || []).includes(styleChoisi))
-      && (!specChoisie || (m.specificite || []).includes(specChoisie))
-      && (!q || sansAccent(texte).includes(q));
-    carte.hidden = !vu; n += vu;
+    const visible = correspondFiltres(matieres[i], q);
+    carte.hidden = !visible;
+    if (visible) visibles += 1;
   });
-  document.getElementById("mat-vide").hidden = n > 0;
+  document.getElementById("mat-vide").hidden = visibles > 0;
+  document.getElementById("mat-compte").textContent = `${visibles} matière${visibles > 1 ? "s" : ""}`;
+  for (const [cle, entrees] of Object.entries(optionsFiltres)) {
+    const base = matieres.filter(m => correspondFiltres(m, q, cle));
+    entrees.forEach(({ valeur, ligne, compteur }) => {
+      const nb = base.filter(m => correspondFacette(cle, m, valeur)).length;
+      compteur.textContent = `(${nb})`;
+      ligne.classList.toggle("vide", nb === 0);
+    });
+    const bouton = document.getElementById(`btn-filtre-${cle}`);
+    if (bouton) {
+      const nbActifs = filtresActifs[cle].size;
+      bouton.classList.toggle("actif", nbActifs > 0);
+      bouton.querySelector(".dm-filtre-libelle").textContent = nbActifs > 0 ? `${titresFiltres[cle]} (${nbActifs})` : titresFiltres[cle];
+    }
+  }
+  document.getElementById("effacer-filtres").disabled = !q && Object.values(filtresActifs).every(s => s.size === 0);
 }
 
-function remplirBulles(id, valeurs, actuelle, toutLibelle, onChoix) {
-  const zone = document.getElementById(id);
-  zone.hidden = valeurs.length === 0;
-  if (!valeurs.length) { zone.replaceChildren(); return; }
-  zone.replaceChildren(...["", ...valeurs].map(val => {
-    const b = document.createElement("button");
-    b.type = "button"; b.textContent = val || toutLibelle; b.setAttribute("aria-pressed", val === actuelle);
-    b.addEventListener("click", () => {
-      onChoix(val);
-      zone.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+function remplirMenuFiltre(cle, items) {
+  const menu = document.getElementById(`menu-filtre-${cle}`);
+  if (!menu) return;
+  menu.replaceChildren();
+  optionsFiltres[cle] = items.map(({ valeur, libelle }) => {
+    const ligne = document.createElement("label");
+    ligne.className = "dm-filtre-option";
+    const gauche = document.createElement("span");
+    gauche.className = "dm-filtre-option-gauche";
+    const caseACocher = document.createElement("input");
+    caseACocher.type = "checkbox";
+    caseACocher.value = valeur;
+    caseACocher.checked = filtresActifs[cle].has(valeur);
+    caseACocher.addEventListener("change", () => {
+      if (caseACocher.checked) filtresActifs[cle].add(valeur);
+      else filtresActifs[cle].delete(valeur);
       filtrerMatieres();
     });
-    return b;
-  }));
+    const texte = document.createElement("span");
+    texte.textContent = libelle;
+    gauche.append(caseACocher, texte);
+    const compteur = document.createElement("span");
+    compteur.className = "dm-filtre-option-compte";
+    ligne.append(gauche, compteur);
+    menu.append(ligne);
+    return { valeur, ligne, compteur };
+  });
 }
 
 function construireMatieres() {
@@ -829,14 +983,24 @@ function construireMatieres() {
     lab.append(c, img, nom, loupe);
     return lab;
   }));
-  const types = [...new Set(matieres.map(m => m.matiere_type || m.categorie).filter(Boolean))];
-  remplirBulles("mat-cats", types, catChoisie, "Toutes", val => { catChoisie = val; });
-  const cols = [...new Set(matieres.flatMap(m => m.couleurs || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
-  remplirBulles("mat-couleurs", cols, couleurChoisie, "Toutes", val => { couleurChoisie = val; });
-  const styles = [...new Set(matieres.flatMap(m => m.styles || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
-  remplirBulles("mat-styles", styles, styleChoisi, "Tous", val => { styleChoisi = val; });
-  const specs = [...new Set(matieres.flatMap(m => m.specificite || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
-  remplirBulles("mat-specificites", specs, specChoisie, "Toutes", val => { specChoisie = val; });
+  const couleursPresentes = [...new Set(matieres.flatMap(m => m.couleurs || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  remplirMenuFiltre("couleurs", [
+    ...couleursPresentes.map(c => ({ valeur: c, libelle: c })),
+    { valeur: "sans-couleur", libelle: "Non renseignée" }
+  ]);
+  const typesPresents = [...new Set(matieres.map(normaliserTypeMatiere).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  remplirMenuFiltre("matiere", typesPresents.map(t => ({ valeur: t, libelle: t[0].toUpperCase() + t.slice(1) })));
+  const stylesPresents = [...new Set(matieres.flatMap(m => m.styles || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  remplirMenuFiltre("styles", stylesPresents.map(s => ({ valeur: s, libelle: s })));
+  const specificitesPresentes = [...new Set(matieres.flatMap(m => m.specificite || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  const groupeSpec = document.querySelector('#dm-filtre-rangee [data-filtre="specificites"]');
+  if (specificitesPresentes.length > 0) {
+    groupeSpec.hidden = false;
+    remplirMenuFiltre("specificites", specificitesPresentes.map(s => ({ valeur: s, libelle: s })));
+  } else {
+    groupeSpec.hidden = true;
+    optionsFiltres.specificites = [];
+  }
   majMatieres(); filtrerMatieres();
 }
 
@@ -844,7 +1008,7 @@ async function chargerMatieres() {
   try {
     const r = await fetch("matieres.json", { cache: "no-cache" });
     if (!r.ok) throw new Error("http " + r.status);
-    matieres = (await r.json()).filter(m => m && m.nom && m.photo);
+    matieres = (await r.json()).filter(m => m && m.nom && m.photo).map(m => ({ ...m, couleurs: couleursMatiere(m) }));
   } catch (e) { matieres = []; }
   construireMatieres();
 }
@@ -852,7 +1016,45 @@ galMat.addEventListener("change", majMatieres);
 matConseil.addEventListener("change", majMatieres);
 matCherche.addEventListener("input", filtrerMatieres);
 matCherche.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); } });
-formDevis.addEventListener("reset", () => setTimeout(() => { catChoisie = ""; couleurChoisie = ""; styleChoisi = ""; specChoisie = ""; construireMatieres(); }));   // après un envoi réussi : sélection vidée
+document.querySelectorAll("#dm-filtre-rangee .dm-filtre-bouton").forEach(bouton => {
+  bouton.addEventListener("click", () => {
+    const ouvert = bouton.getAttribute("aria-expanded") === "true";
+    fermerMenusFiltres();
+    if (!ouvert) {
+      bouton.setAttribute("aria-expanded", "true");
+      const menu = document.getElementById(bouton.getAttribute("aria-controls"));
+      menu.hidden = false;
+      menu.scrollIntoView({ block: "nearest" });
+    }
+  });
+});
+document.getElementById("effacer-filtres").addEventListener("click", () => {
+  matCherche.value = "";
+  Object.values(filtresActifs).forEach(s => s.clear());
+  document.querySelectorAll("#dm-filtre-rangee input[type=checkbox]").forEach(c => { c.checked = false; });
+  fermerMenusFiltres();
+  filtrerMatieres();
+});
+document.addEventListener("pointerdown", e => {
+  if (!e.target.closest("#dm-filtre-rangee")) fermerMenusFiltres();
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const bouton = document.querySelector("#dm-filtre-rangee .dm-filtre-bouton[aria-expanded='true']");
+  if (!bouton) return;
+  const menu = document.getElementById(bouton.getAttribute("aria-controls"));
+  const focusDedans = bouton.contains(document.activeElement) || (menu && menu.contains(document.activeElement));
+  e.preventDefault();
+  e.stopPropagation();
+  fermerMenusFiltres(focusDedans);
+});
+modal.addEventListener("cancel", e => {
+  if (document.querySelector("#dm-filtre-rangee .dm-filtre-bouton[aria-expanded='true']")) {
+    e.preventDefault();
+    fermerMenusFiltres(true);
+  }
+});
+formDevis.addEventListener("reset", () => setTimeout(() => { Object.values(filtresActifs).forEach(s => s.clear()); fermerMenusFiltres(); construireMatieres(); }));   // après un envoi réussi : sélection vidée
 
 const zoomDesign = document.getElementById("zoom-design"), zdCadre = document.getElementById("zd-cadre");
 function agrandir(x) {
