@@ -5,12 +5,6 @@
   "legende": "Selle unie, sans surpiqûre."
  },
  {
-  "id": "hexagones-imbriques-20261205-161312",
-  "nom": "Hexagones imbriqués",
-  "photo": "img/surpiqures/a710506c81762ff85f4594c6b11424ba.jpg",
-  "mini": "img/surpiqures/mini/a710506c81762ff85f4594c6b11424ba.jpg.jpg"
- },
- {
   "id": "losange-grand-20261205-160038",
   "nom": "Losange grand",
   "photo": "img/surpiqures/0521-4001c.jpg",
@@ -21,24 +15,6 @@
   "nom": "Losange petit",
   "photo": "img/surpiqures/nero-400x400.jpg",
   "mini": "img/surpiqures/mini/nero-400x400.jpg.jpg"
- },
- {
-  "id": "rectangle-distendus-20261205-162113",
-  "nom": "rectangle distendus",
-  "photo": "img/surpiqures/db761e25a1fe75cb5227a2fa0d9437f6.jpg",
-  "mini": "img/surpiqures/mini/db761e25a1fe75cb5227a2fa0d9437f6.jpg.jpg"
- },
- {
-  "id": "hexagones-20261205-161548",
-  "nom": "Ruche",
-  "photo": "img/surpiqures/r.jpg",
-  "mini": "img/surpiqures/mini/r.jpg.jpg"
- },
- {
-  "id": "vrai-cote-20261205-162817",
-  "nom": "Vrai côte",
-  "photo": "img/surpiqures/fenrir-viking-mythology-wolf-head-with-valknut-symbol-free-vector.jpg",
-  "mini": "img/surpiqures/mini/fenrir-viking-mythology-wolf-head-with-valknut-symbol-free-vector.jpg.jpg"
  },
  {
   "id": "autre",
