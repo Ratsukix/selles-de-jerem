@@ -44,6 +44,9 @@ section{padding:88px 0}
 /* Promo */
 .promo{background:var(--brique);color:#fff;text-align:center;padding:9px 16px;font-weight:500}
 .promo b{font-weight:700}
+.chantier{background:var(--or);color:var(--noir);text-align:center;padding:10px 16px;font-weight:500}
+.chantier b{font-weight:700}
+.chantier a{color:var(--noir);font-weight:700}
 
 /* Héros */
 .heros{position:relative;display:grid;padding:0;overflow:hidden;background:var(--noir)}
@@ -244,16 +247,19 @@ html:has(dialog[open]){overflow:hidden}
 /* Partenaires */
 .partenaires{background:var(--anthracite);padding:68px 0;text-align:center}
 .partenaires .surtitre{justify-content:center}
-.partenaires-grille{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:20px;margin-top:32px}
-.partenaire-lien{display:flex;align-items:center;justify-content:center;flex:0 1 240px;width:240px;max-width:100%;box-sizing:border-box;padding:20px;min-height:140px;border-radius:10px;background:var(--cuir);border:1.5px solid rgba(184,154,94,.35);transition:border-color .25s ease,transform .25s ease}
-.partenaire-lien img{display:block;height:auto;max-height:110px;max-width:100%;width:auto;object-fit:contain;border-radius:6px;transition:transform .25s ease,opacity .25s ease;opacity:.92}
-.partenaire-lien:hover,.partenaire-lien:focus-visible{border-color:var(--or);transform:translateY(-2px)}
+.partenaires-grille{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:32px;margin-top:32px}
+.partenaire-lien{display:inline-flex;align-items:center;justify-content:center;max-width:100%;border-radius:10px;transition:transform .25s ease}
+.partenaire-lien img{display:block;height:auto;max-height:220px;max-width:min(360px,100%);width:auto;object-fit:contain;border-radius:10px;transition:transform .25s ease,opacity .25s ease;opacity:.95}
+.partenaire-lien:hover,.partenaire-lien:focus-visible{transform:translateY(-2px)}
 .partenaire-lien:hover img,.partenaire-lien:focus-visible img{opacity:1}
-@media (max-width:520px){.partenaires{padding:48px 0}.partenaires-grille{gap:14px}.partenaire-lien{flex-basis:100%;width:100%;max-width:300px;min-height:120px}.partenaire-lien img{max-height:90px}}
+@media (max-width:520px){.partenaires{padding:48px 0}.partenaires-grille{gap:20px}.partenaire-lien img{max-height:170px;max-width:min(280px,100%)}}
 @media (prefers-reduced-motion:reduce){.partenaire-lien,.partenaire-lien img{transition:none}}
 </style>
 </head>
 <body>
+
+<!-- Bandeau « site en construction » (demande de Jérémy, 15/12/2026) : à retirer quand le site est terminé. -->
+<div class="chantier" role="status"><b>🚧 Site en cours de construction</b> : certaines parties ne sont pas encore terminées. Pour toute demande, <a href="#contact">contactez-moi</a>.</div>
 
 <!-- Promo tirée du post Instagram de novembre ; disparaît seule après le 29/11/2026. -->
 <div class="promo" id="promo"><b>-10 %</b> sur toutes les prestations de sellerie moto, pour toute commande jusqu'au <b>29 novembre</b> inclus</div>
@@ -580,7 +586,6 @@ Contacte moi, je suis là pour te guider !</p>
 
       <fieldset class="dm-etape-bloc" data-titre="Housse de selle" data-p="complete housse" hidden>
         <legend tabindex="-1">Housse de selle</legend>
-        <label>Couleur souhaitée, matière et fil *<textarea name="couleur" rows="3" required></textarea></label>
         <p class="dm-aide">En raison des différences de colorimétrie entre l'écran et la réalité, la couleur du produit reçu peut légèrement différer de celle visible en ligne.</p>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-fil" id="bloc-fil" hidden>
           <p id="g-fil">Fil *</p>
@@ -740,7 +745,7 @@ const LIBELLES = [
   ["Pilote : taille et poids", "pilote_taille_poids"], ["Pilote : changement de hauteur", "pilote_hauteur"], ["Pilote : centimètres", "pilote_hauteur_cm"], ["Pilote : glisse", "pilote_glisse"],
   ["Selle chauffante", "chauffante"], ["Confort premium", "premium"],
   ["Passager : taille et poids", "passager_taille_poids"], ["Passager : changement de hauteur", "passager_hauteur"], ["Passager : centimètres", "passager_hauteur_cm"], ["Passager : glisse", "passager_glisse"],
-  ["Matières choisies", "matieres_noms"], ["Couleur, matière et fil", "couleur"], ["Fil", "fil_nom"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"], ["Adresse de livraison", "adresse_livraison"]
+  ["Matières choisies", "matieres_noms"], ["Fil", "fil_nom"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"], ["Adresse de livraison", "adresse_livraison"]
 ];
 
 function complet(d) {
