@@ -184,6 +184,7 @@ html:has(dialog[open]){overflow:hidden}
 #devis-modal .invalide{border-color:#e0705f!important}
 .dm-groupe{display:grid;gap:8px}
 .dm-groupe[hidden]{display:none}
+#bloc-livraison[hidden],#liv-adresse-label[hidden]{display:none}
 .dm-groupe>p{margin:0;font-weight:700;text-align:left}
 .dm-choix{display:flex!important;align-items:center;gap:10px;min-height:48px;padding:.5em .8em;border:1.5px solid rgba(239,231,214,.35);border-radius:6px;background:var(--noir);font-weight:400!important;cursor:pointer}
 .dm-choix input{width:22px;height:22px;flex:none;accent-color:var(--rouge)}
@@ -243,11 +244,12 @@ html:has(dialog[open]){overflow:hidden}
 /* Partenaires */
 .partenaires{background:var(--anthracite);padding:68px 0;text-align:center}
 .partenaires .surtitre{justify-content:center}
-.partenaires-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,200px));justify-content:center;align-items:center;gap:18px;margin-top:32px}
-.partenaire-lien{display:flex;align-items:center;justify-content:center;padding:16px 18px;min-height:96px;border-radius:8px;background:var(--cuir);border:1.5px solid rgba(184,154,94,.22);transition:border-color .25s ease,transform .25s ease}
-.partenaire-lien img{max-height:64px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(100%) opacity(.85);transition:filter .25s ease,transform .25s ease}
+.partenaires-grille{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:20px;margin-top:32px}
+.partenaire-lien{display:flex;align-items:center;justify-content:center;flex:0 1 240px;width:240px;max-width:100%;box-sizing:border-box;padding:20px;min-height:140px;border-radius:10px;background:var(--cuir);border:1.5px solid rgba(184,154,94,.35);transition:border-color .25s ease,transform .25s ease}
+.partenaire-lien img{display:block;height:auto;max-height:110px;max-width:100%;width:auto;object-fit:contain;border-radius:6px;transition:transform .25s ease,opacity .25s ease;opacity:.92}
 .partenaire-lien:hover,.partenaire-lien:focus-visible{border-color:var(--or);transform:translateY(-2px)}
-.partenaire-lien:hover img,.partenaire-lien:focus-visible img{filter:grayscale(0) opacity(1)}
+.partenaire-lien:hover img,.partenaire-lien:focus-visible img{opacity:1}
+@media (max-width:520px){.partenaires{padding:48px 0}.partenaires-grille{gap:14px}.partenaire-lien{flex-basis:100%;width:100%;max-width:300px;min-height:120px}.partenaire-lien img{max-height:90px}}
 @media (prefers-reduced-motion:reduce){.partenaire-lien,.partenaire-lien img{transition:none}}
 </style>
 </head>
@@ -403,6 +405,7 @@ html:has(dialog[open]){overflow:hidden}
         <label>Adresse e-mail *<input name="mail" type="email" autocomplete="email" required></label>
         <label>Adresse postale *<textarea name="adresse" rows="3" autocomplete="street-address" required></textarea></label>
         <label>Numéro de téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+        <label>Si tu es un professionnel, nom de la société<input name="societe" autocomplete="organization"></label>
         <label>Si tu es un professionnel, SIRET<input name="siret" inputmode="numeric"></label>
       </fieldset>
 
@@ -518,14 +521,6 @@ html:has(dialog[open]){overflow:hidden}
 
       <fieldset class="dm-etape-bloc" data-titre="Housse de selle" data-p="complete housse" hidden>
         <legend tabindex="-1">Housse de selle</legend>
-        <div class="dm-groupe" role="radiogroup" aria-labelledby="g-mat">
-          <p id="g-mat">Matière *</p>
-          <p class="dm-aide">Pas d'idée ? Choisis « Autre » : Jérémy te recontacte pour te conseiller.</p>
-          <label class="dm-choix"><input type="radio" name="matiere" value="Simili cuir uni antidérapant" required> Simili cuir uni antidérapant</label>
-          <label class="dm-choix"><input type="radio" name="matiere" value="Mix de simili cuir"> Mix de simili cuir</label>
-          <label class="dm-choix"><input type="radio" name="matiere" value="Cuir"> Cuir</label>
-          <label class="dm-choix"><input type="radio" name="matiere" value="Autre"> Autre</label>
-        </div>
         <label>Couleur souhaitée, matière et fil *<textarea name="couleur" rows="3" required></textarea></label>
         <p class="dm-aide">En raison des différences de colorimétrie entre l'écran et la réalité, la couleur du produit reçu peut légèrement différer de celle visible en ligne.</p>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-fil" id="bloc-fil" hidden>
@@ -542,7 +537,6 @@ html:has(dialog[open]){overflow:hidden}
           <p id="g-brod">Broderie ? *</p>
           <label class="dm-choix"><input type="radio" name="broderie" value="Oui" required> Oui</label>
           <label class="dm-choix"><input type="radio" name="broderie" value="Non"> Non</label>
-          <label class="dm-choix"><input type="radio" name="broderie" value="Autre"> Autre</label>
         </div>
         <label>Design de la broderie et couleur<textarea name="broderie_design" rows="2"></textarea></label>
         <div id="dm-commun">
@@ -551,6 +545,10 @@ html:has(dialog[open]){overflow:hidden}
           <p id="g-remise">Remise de la selle *</p>
           <label class="dm-choix"><input type="radio" name="remise" value="Remise en main propre" required> Remise en main propre</label>
           <label class="dm-choix"><input type="radio" name="remise" value="Livraison"> Livraison</label>
+        </div>
+        <div id="bloc-livraison" hidden>
+          <label class="dm-choix"><input type="checkbox" id="liv-diff" name="livraison_differente" value="Oui"> Livrer à une autre adresse que celle de mes coordonnées</label>
+          <label id="liv-adresse-label" hidden>Adresse de livraison *<textarea name="adresse_livraison" id="liv-adresse" rows="3" autocomplete="shipping street-address"></textarea></label>
         </div>
         <label>Photos d'idée, ou de ta selle si elle est en mauvais état <small>(facultatif, 6 au maximum)</small><input id="devis-photos" type="file" accept="image/*" multiple></label>
         <div class="dm-apercus" id="devis-apercus" hidden></div>
@@ -655,19 +653,35 @@ function etapeValide() {
   return true;
 }
 
+// Adresse de livraison différente : case visible si « Livraison », champ obligatoire seulement si la case est cochée.
+(function () {
+  const bloc = document.getElementById("bloc-livraison"), caseDiff = document.getElementById("liv-diff");
+  const lab = document.getElementById("liv-adresse-label"), champ = document.getElementById("liv-adresse");
+  function maj() {
+    const livre = !!formDevis.querySelector('input[name="remise"][value="Livraison"]:checked');
+    bloc.hidden = !livre;
+    const actif = livre && caseDiff.checked;
+    lab.hidden = !actif; champ.required = actif;
+    if (!actif) champ.value = "";
+  }
+  formDevis.addEventListener("change", e => { if (e.target.name === "remise" || e.target === caseDiff) maj(); });
+  formDevis.addEventListener("reset", () => setTimeout(maj));
+  maj();
+})();
+
 function reponses() {
   const d = Object.fromEntries(new FormData(formDevis));
-  delete d.site;
+  delete d.site; delete d.livraison_differente;
   return d;
 }
 
 const LIBELLES = [
-  ["Nom et prénom", "nom"], ["E-mail", "mail"], ["Adresse postale", "adresse"], ["Téléphone", "tel"], ["SIRET", "siret"],
+  ["Nom et prénom", "nom"], ["E-mail", "mail"], ["Adresse postale", "adresse"], ["Téléphone", "tel"], ["Société", "societe"], ["SIRET", "siret"],
   ["Marque", "marque"], ["Modèle", "modele"], ["Année", "annee"], ["Demande", "demande"], ["Réparation", "reparation"],
   ["Pilote : taille et poids", "pilote_taille_poids"], ["Pilote : changement de hauteur", "pilote_hauteur"], ["Pilote : centimètres", "pilote_hauteur_cm"], ["Pilote : glisse", "pilote_glisse"],
   ["Selle chauffante", "chauffante"], ["Confort premium", "premium"],
   ["Passager : taille et poids", "passager_taille_poids"], ["Passager : changement de hauteur", "passager_hauteur"], ["Passager : centimètres", "passager_hauteur_cm"], ["Passager : glisse", "passager_glisse"],
-  ["Matières choisies", "matieres_noms"], ["Matière", "matiere"], ["Couleur, matière et fil", "couleur"], ["Fil", "fil_nom"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"]
+  ["Matières choisies", "matieres_noms"], ["Couleur, matière et fil", "couleur"], ["Fil", "fil_nom"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"], ["Adresse de livraison", "adresse_livraison"]
 ];
 
 function complet(d) {
