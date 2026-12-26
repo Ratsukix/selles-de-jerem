@@ -105,18 +105,6 @@
   "reco": []
  },
  {
-  "id": "vintage-chocolat-au-lait-hx16-20261206-220310",
-  "nom": "Chocolat au lait HX16",
-  "photo": "img/matieres/hx16-2.jpg",
-  "mini": "img/matieres/mini/hx16-2.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Vintage"
-  ],
-  "specificite": [],
-  "reco": []
- },
- {
   "id": "simili-faux-perfore-cm2-20261206-145111",
   "nom": "Faux perforé CM2",
   "photo": "img/matieres/cm2.jpg",
@@ -336,6 +324,18 @@
   "mini": "img/matieres/mini/mx-26.jpg.jpg",
   "matiere_type": "simili cuir",
   "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "vintage-chocolat-au-lait-hx16-20261206-220310",
+  "nom": "Simili cuir marron HX16",
+  "photo": "img/matieres/hx16-2.jpg",
+  "mini": "img/matieres/mini/hx16-2.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Vintage"
+  ],
   "specificite": [],
   "reco": []
  },
