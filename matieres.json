@@ -44,16 +44,6 @@
   ]
  },
  {
-  "id": "simili-carbon-noir-hx1-20261206-155159",
-  "nom": "Carbon noir HX1",
-  "photo": "img/matieres/hx1.jpg",
-  "mini": "img/matieres/mini/hx1.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
   "id": "simili-carbon-orange-mx13-20261206-130814",
   "nom": "Carbon orange MX13",
   "photo": "img/matieres/mx-13.jpg",
@@ -119,6 +109,21 @@
   ],
   "reco": [],
   "coup_de_coeur": true
+ },
+ {
+  "id": "simili-carbon-noir-hx1-20261206-155159",
+  "nom": "Carbone noir HX1",
+  "photo": "img/matieres/hx1.jpg",
+  "mini": "img/matieres/mini/hx1.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [
+   "Carbone"
+  ],
+  "reco": []
  },
  {
   "id": "simili-faux-perfore-cm2-20261206-145111",
