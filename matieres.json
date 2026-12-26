@@ -75,22 +75,6 @@
   "reco": []
  },
  {
-  "id": "simili-carbon-noir-cm1-20261206-145036",
-  "nom": "Carbone noir CM1",
-  "photo": "img/matieres/cm1.jpg",
-  "mini": "img/matieres/mini/cm1.jpg.jpg",
-  "couleurs": [
-   "Noir"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [
-   "Carbone"
-  ],
-  "reco": [],
-  "coup_de_coeur": true
- },
- {
   "id": "simili-carbon-noir-hx1-20261206-155159",
   "nom": "Carbone noir HX1",
   "photo": "img/matieres/hx1.jpg",
@@ -104,6 +88,23 @@
    "Carbone"
   ],
   "reco": []
+ },
+ {
+  "id": "simili-carbon-noir-cm1-20261206-145036",
+  "nom": "Carbone noir mat CM1",
+  "photo": "img/matieres/cm1.jpg",
+  "mini": "img/matieres/mini/cm1.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [
+   "Carbone",
+   "Mat"
+  ],
+  "reco": [],
+  "coup_de_coeur": true
  },
  {
   "id": "simili-carbon-orange-mx13-20261206-130814",
