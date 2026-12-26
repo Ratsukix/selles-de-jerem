@@ -497,8 +497,13 @@
   "nom": "Simili cuir marron MX29",
   "photo": "img/matieres/mx-29.jpg",
   "mini": "img/matieres/mini/mx-29.jpg.jpg",
+  "couleurs": [
+   "Marron"
+  ],
   "matiere_type": "simili cuir",
-  "styles": [],
+  "styles": [
+   "Vintage"
+  ],
   "specificite": [],
   "reco": []
  },
