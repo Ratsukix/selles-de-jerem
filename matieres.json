@@ -1,20 +1,5 @@
 [
  {
-  "id": "simili-carbon-noir-hx1-20261206-155159",
-  "nom": "Carbone noir HX1",
-  "photo": "img/matieres/hx1.jpg",
-  "mini": "img/matieres/mini/hx1.jpg.jpg",
-  "couleurs": [
-   "Noir"
-  ],
-  "matiere_type": "anti-dérapant",
-  "styles": [],
-  "specificite": [
-   "Carbone"
-  ],
-  "reco": []
- },
- {
   "id": "grip-blanc-hx27-20261206-221733",
   "nom": "Grip blanc HX27",
   "photo": "img/matieres/hx27.jpg",
@@ -298,6 +283,21 @@
   "mini": "img/matieres/mini/mx-12.jpg.jpg",
   "couleurs": [
    "Gris"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [
+   "Carbone"
+  ],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-noir-hx1-20261206-155159",
+  "nom": "Carbone noir HX1",
+  "photo": "img/matieres/hx1.jpg",
+  "mini": "img/matieres/mini/hx1.jpg.jpg",
+  "couleurs": [
+   "Noir"
   ],
   "matiere_type": "simili cuir",
   "styles": [],
