@@ -1,7 +1,10 @@
 photo: img/matieres/mx-14.png
-nom: Carbon rouge MX14
+nom: Carbone rouge MX14
 matiere_type: simili cuir
+specificite:
+  - Carbone
+couleur:
+  - Rouge
 coup_de_coeur: false
 disponible: true
-couleur: []
 reco: []
