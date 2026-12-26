@@ -17,6 +17,9 @@
   "nom": "Simili noir HX20",
   "photo": "img/matieres/hx20.jpg",
   "mini": "img/matieres/mini/hx20.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "anti-dérapant",
   "styles": [],
   "specificite": [],
