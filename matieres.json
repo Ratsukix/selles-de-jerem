@@ -210,6 +210,19 @@
   "reco": []
  },
  {
+  "id": "nom-ou-ref-20261205-142855",
+  "nom": "Simili  cuir noir MX1",
+  "photo": "img/matieres/mx-1.jpg",
+  "mini": "img/matieres/mini/mx-1.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
+  "matiere_type": "anti-dérapant",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-gris-hx5-20261206-210649",
   "nom": "Simili gris HX5",
   "photo": "img/matieres/hx5.jpg",
@@ -411,19 +424,6 @@
   "specificite": [
    "Fluo"
   ],
-  "reco": []
- },
- {
-  "id": "nom-ou-ref-20261205-142855",
-  "nom": "Simili  noir MX1",
-  "photo": "img/matieres/mx-1.jpg",
-  "mini": "img/matieres/mini/mx-1.jpg.jpg",
-  "couleurs": [
-   "Noir"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
   "reco": []
  },
  {
