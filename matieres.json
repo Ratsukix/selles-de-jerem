@@ -37,12 +37,13 @@
   "nom": "Simili noir HX7",
   "photo": "img/matieres/hx7.jpg",
   "mini": "img/matieres/mini/hx7.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "anti-dérapant",
   "styles": [],
   "specificite": [],
-  "reco": [
-   "assise pilote"
-  ]
+  "reco": []
  },
  {
   "id": "simili-carbon-bleu-mx11-20261206-130327",
@@ -538,20 +539,25 @@
   "reco": []
  },
  {
-  "id": "simili-mat-noir-hx26-20261206-221626",
-  "nom": "Simili mat noir HX26",
-  "photo": "img/matieres/hx26.jpg",
-  "mini": "img/matieres/mini/hx26.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
   "id": "simili-mat-noir-hx24-20261206-221525",
   "nom": "Simili noir mat HX24",
   "photo": "img/matieres/hx24.jpg",
   "mini": "img/matieres/mini/hx24.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [
+   "Mat"
+  ],
+  "reco": []
+ },
+ {
+  "id": "simili-mat-noir-hx26-20261206-221626",
+  "nom": "Simili noir mat HX26",
+  "photo": "img/matieres/hx26.jpg",
+  "mini": "img/matieres/mini/hx26.jpg.jpg",
   "couleurs": [
    "Noir"
   ],
