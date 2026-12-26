@@ -1,6 +1,10 @@
 photo: img/matieres/hx23.png
-nom: Simili mat gris HX23
-disponible: true
-coup_de_coeur: false
+nom: Simili gris mat HX23
 matiere_type: simili cuir
+specificite:
+  - Mat
+couleur:
+  - Gris
+coup_de_coeur: false
+disponible: true
 reco: []
