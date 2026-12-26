@@ -1,8 +1,9 @@
 photo: img/matieres/cm1.jpg
-nom: Carbone noir CM1
+nom: Carbone noir mat CM1
 matiere_type: simili cuir
 specificite:
   - Carbone
+  - Mat
 couleur:
   - Noir
 coup_de_coeur: true
