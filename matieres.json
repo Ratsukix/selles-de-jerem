@@ -304,9 +304,12 @@
   "nom": "Grip gris HX40",
   "photo": "img/matieres/hx40.jpg",
   "mini": "img/matieres/mini/hx40.jpg.jpg",
+  "couleurs": [
+   "Gris"
+  ],
   "matiere_type": "simili cuir",
   "styles": [
-   "Tout-Terrain"
+   "Cross"
   ],
   "specificite": [],
   "reco": []
