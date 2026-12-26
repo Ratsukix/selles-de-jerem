@@ -409,6 +409,9 @@
   "nom": "Simili  noir MX1",
   "photo": "img/matieres/mx-1.jpg",
   "mini": "img/matieres/mini/mx-1.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
