@@ -1,7 +1,10 @@
 photo: img/matieres/mx-11.png
-nom: Carbon bleu MX11
+nom: Carbone bleu MX11
 matiere_type: simili cuir
+specificite:
+  - Carbone
+couleur:
+  - Bleu
 coup_de_coeur: false
 disponible: true
-couleur: []
 reco: []
