@@ -1,4 +1,10 @@
 photo: img/matieres/mx-4.png
 nom: Grip cross noir MX4
-disponible: true
 matiere_type: simili cuir
+styles:
+  - Cross
+couleur:
+  - Noir
+coup_de_coeur: false
+disponible: true
+reco: []
