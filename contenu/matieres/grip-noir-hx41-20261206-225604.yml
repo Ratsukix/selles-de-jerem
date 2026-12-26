@@ -1,6 +1,10 @@
 photo: img/matieres/hx41.jpg
 nom: Grip noir HX41
-disponible: true
-coup_de_coeur: false
 matiere_type: simili cuir
+styles:
+  - Cross
+couleur:
+  - Noir
+coup_de_coeur: false
+disponible: true
 reco: []
