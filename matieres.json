@@ -30,6 +30,9 @@
   "nom": "Simili noir HX21",
   "photo": "img/matieres/hx21.jpg",
   "mini": "img/matieres/mini/hx21.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "anti-dérapant",
   "styles": [],
   "specificite": [],
@@ -576,6 +579,9 @@
   "nom": "Simili noir MX15",
   "photo": "img/matieres/mx-15.jpg",
   "mini": "img/matieres/mini/mx-15.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
@@ -586,6 +592,9 @@
   "nom": "Simili noir MX20",
   "photo": "img/matieres/mx-20.jpg",
   "mini": "img/matieres/mini/mx-20.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
