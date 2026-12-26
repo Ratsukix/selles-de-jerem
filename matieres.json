@@ -274,8 +274,13 @@
   "nom": "Grip cross orange MX7",
   "photo": "img/matieres/mx-7.jpg",
   "mini": "img/matieres/mini/mx-7.jpg.jpg",
+  "couleurs": [
+   "Orange"
+  ],
   "matiere_type": "simili cuir",
-  "styles": [],
+  "styles": [
+   "Cross"
+  ],
   "specificite": [],
   "reco": []
  },
