@@ -452,6 +452,9 @@
   "nom": "Simili cuir marron HX16",
   "photo": "img/matieres/hx16-2.jpg",
   "mini": "img/matieres/mini/hx16-2.jpg.jpg",
+  "couleurs": [
+   "Marron"
+  ],
   "matiere_type": "simili cuir",
   "styles": [
    "Vintage"
