@@ -44,16 +44,6 @@
   ]
  },
  {
-  "id": "simili-carbon-orange-mx13-20261206-130814",
-  "nom": "Carbon orange MX13",
-  "photo": "img/matieres/mx-13.jpg",
-  "mini": "img/matieres/mini/mx-13.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
   "id": "simili-carbon-rouge-mx15-20261206-130849",
   "nom": "Carbon rouge MX14",
   "photo": "img/matieres/mx-14.jpg",
@@ -117,6 +107,21 @@
   "mini": "img/matieres/mini/hx1.jpg.jpg",
   "couleurs": [
    "Noir"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [
+   "Carbone"
+  ],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-orange-mx13-20261206-130814",
+  "nom": "Carbone orange MX13",
+  "photo": "img/matieres/mx-13.jpg",
+  "mini": "img/matieres/mini/mx-13.jpg.jpg",
+  "couleurs": [
+   "Orange"
   ],
   "matiere_type": "simili cuir",
   "styles": [],
