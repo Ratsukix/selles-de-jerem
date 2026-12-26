@@ -1,6 +1,10 @@
 photo: img/matieres/hx35.jpg
 nom: Grip orange HX35
-disponible: true
-coup_de_coeur: false
 matiere_type: simili cuir
+styles:
+  - Cross
+couleur:
+  - Orange
+coup_de_coeur: false
+disponible: true
 reco: []
