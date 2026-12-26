@@ -259,8 +259,13 @@
   "nom": "Grip cross noir MX4",
   "photo": "img/matieres/mx-4.jpg",
   "mini": "img/matieres/mini/mx-4.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "simili cuir",
-  "styles": [],
+  "styles": [
+   "Cross"
+  ],
   "specificite": [],
   "reco": []
  },
