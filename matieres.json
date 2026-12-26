@@ -140,9 +140,14 @@
   "nom": "Faux perforé CM2",
   "photo": "img/matieres/cm2.jpg",
   "mini": "img/matieres/mini/cm2.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "simili cuir",
   "styles": [],
-  "specificite": [],
+  "specificite": [
+   "Faux perforé"
+  ],
   "reco": []
  },
  {
