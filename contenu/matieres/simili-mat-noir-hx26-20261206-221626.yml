@@ -1,6 +1,10 @@
 photo: img/matieres/hx26.png
-nom: Simili mat noir HX26
-disponible: true
-coup_de_coeur: false
+nom: Simili noir mat HX26
 matiere_type: simili cuir
+specificite:
+  - Mat
+couleur:
+  - Noir
+coup_de_coeur: false
+disponible: true
 reco: []
