@@ -1,4 +1,10 @@
 photo: img/matieres/mx-5.png
 nom: Grip cross gris MX5
-disponible: true
 matiere_type: simili cuir
+styles:
+  - Cross
+couleur:
+  - Gris
+coup_de_coeur: false
+disponible: true
+reco: []
