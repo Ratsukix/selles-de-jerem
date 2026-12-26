@@ -170,9 +170,14 @@
   "nom": "Faux perforé MX25",
   "photo": "img/matieres/mx-25.jpg",
   "mini": "img/matieres/mini/mx-25.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "simili cuir",
   "styles": [],
-  "specificite": [],
+  "specificite": [
+   "Faux perforé"
+  ],
   "reco": []
  },
  {
