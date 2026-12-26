@@ -1,4 +1,10 @@
 photo: img/matieres/mx-9.png
 nom: Grip cross bleu MX9
-disponible: true
 matiere_type: simili cuir
+styles:
+  - Cross
+couleur:
+  - Bleu
+coup_de_coeur: false
+disponible: true
+reco: []
