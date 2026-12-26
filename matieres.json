@@ -605,6 +605,9 @@
   "nom": "Simili peau de pêche noir HX3",
   "photo": "img/matieres/hx3.jpg",
   "mini": "img/matieres/mini/hx3.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
