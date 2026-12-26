@@ -44,6 +44,16 @@
   ]
  },
  {
+  "id": "simili-faux-perfore-cm2-20261206-145111",
+  "nom": "Faux perforé CM2",
+  "photo": "img/matieres/cm2.jpg",
+  "mini": "img/matieres/mini/cm2.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "faux-perfore-hx9-20261206-213347",
   "nom": "Faux perforé HX9",
   "photo": "img/matieres/hx9.jpg",
@@ -312,16 +322,6 @@
   "nom": "Simili cuir marron MX29",
   "photo": "img/matieres/mx-29.jpg",
   "mini": "img/matieres/mini/mx-29.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "simili-faux-perfore-cm2-20261206-145111",
-  "nom": "Simili faux perforé CM2",
-  "photo": "img/matieres/cm2.jpg",
-  "mini": "img/matieres/mini/cm2.jpg.jpg",
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
