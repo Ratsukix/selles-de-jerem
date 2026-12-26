@@ -509,6 +509,21 @@
   "reco": []
  },
  {
+  "id": "simili-mat-gris-hx23-20261206-221239",
+  "nom": "Simili gris mat HX23",
+  "photo": "img/matieres/hx23.jpg",
+  "mini": "img/matieres/mini/hx23.jpg.jpg",
+  "couleurs": [
+   "Gris"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [
+   "Mat"
+  ],
+  "reco": []
+ },
+ {
   "id": "similicuir-lisse-noir-hx2-20261206-160844",
   "nom": "Simili lisse noir HX2",
   "photo": "img/matieres/hx2.jpg",
@@ -516,16 +531,6 @@
   "couleurs": [
    "Noir"
   ],
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "simili-mat-gris-hx23-20261206-221239",
-  "nom": "Simili mat gris HX23",
-  "photo": "img/matieres/hx23.jpg",
-  "mini": "img/matieres/mini/hx23.jpg.jpg",
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
