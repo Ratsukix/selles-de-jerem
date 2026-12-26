@@ -422,8 +422,13 @@
   "nom": "Simili cuir beige MX22",
   "photo": "img/matieres/mx-22.jpg",
   "mini": "img/matieres/mini/mx-22.jpg.jpg",
+  "couleurs": [
+   "Beige"
+  ],
   "matiere_type": "simili cuir",
-  "styles": [],
+  "styles": [
+   "Vintage"
+  ],
   "specificite": [],
   "reco": []
  },
