@@ -44,16 +44,6 @@
   ]
  },
  {
-  "id": "simili-carbon-gris-mx12-20261206-130726",
-  "nom": "Carbon gris MX12",
-  "photo": "img/matieres/mx-12.jpg",
-  "mini": "img/matieres/mini/mx-12.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
   "id": "simili-carbon-noir-cm1-20261206-145036",
   "nom": "Carbon noir CM1",
   "photo": "img/matieres/cm1.jpg",
@@ -101,6 +91,21 @@
   "mini": "img/matieres/mini/mx-11.jpg.jpg",
   "couleurs": [
    "Bleu"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [
+   "Carbone"
+  ],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-gris-mx12-20261206-130726",
+  "nom": "Carbone gris MX12",
+  "photo": "img/matieres/mx-12.jpg",
+  "mini": "img/matieres/mini/mx-12.jpg.jpg",
+  "couleurs": [
+   "Gris"
   ],
   "matiere_type": "simili cuir",
   "styles": [],
