@@ -54,6 +54,57 @@
   "reco": []
  },
  {
+  "id": "simili-carbon-gris-mx12-20261206-130726",
+  "nom": "Carbon gris MX12",
+  "photo": "img/matieres/mx-12.jpg",
+  "mini": "img/matieres/mini/mx-12.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-noir-cm1-20261206-145036",
+  "nom": "Carbon noir CM1",
+  "photo": "img/matieres/cm1.jpg",
+  "mini": "img/matieres/mini/cm1.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": [],
+  "coup_de_coeur": true
+ },
+ {
+  "id": "simili-carbon-noir-hx1-20261206-155159",
+  "nom": "Carbon noir HX1",
+  "photo": "img/matieres/hx1.jpg",
+  "mini": "img/matieres/mini/hx1.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-orange-mx13-20261206-130814",
+  "nom": "Carbon orange MX13",
+  "photo": "img/matieres/mx-13.jpg",
+  "mini": "img/matieres/mini/mx-13.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-carbon-rouge-mx15-20261206-130849",
+  "nom": "Carbon rouge MX14",
+  "photo": "img/matieres/mx-14.jpg",
+  "mini": "img/matieres/mini/mx-14.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-faux-perfore-cm2-20261206-145111",
   "nom": "Faux perforé CM2",
   "photo": "img/matieres/cm2.jpg",
@@ -76,6 +127,16 @@
   "specificite": [
    "faux perforé"
   ],
+  "reco": []
+ },
+ {
+  "id": "simili-faux-perfore-mx25-20261206-135019",
+  "nom": "Faux perforé MX25",
+  "photo": "img/matieres/mx-25.jpg",
+  "mini": "img/matieres/mini/mx-25.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
   "reco": []
  },
  {
@@ -227,57 +288,6 @@
   "reco": []
  },
  {
-  "id": "simili-carbon-gris-mx12-20261206-130726",
-  "nom": "Simili carbon gris MX12",
-  "photo": "img/matieres/mx-12.jpg",
-  "mini": "img/matieres/mini/mx-12.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "simili-carbon-noir-cm1-20261206-145036",
-  "nom": "Simili carbon noir CM1",
-  "photo": "img/matieres/cm1.jpg",
-  "mini": "img/matieres/mini/cm1.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": [],
-  "coup_de_coeur": true
- },
- {
-  "id": "simili-carbon-noir-hx1-20261206-155159",
-  "nom": "Simili carbon noir HX1",
-  "photo": "img/matieres/hx1.jpg",
-  "mini": "img/matieres/mini/hx1.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "simili-carbon-orange-mx13-20261206-130814",
-  "nom": "Simili carbon orange MX13",
-  "photo": "img/matieres/mx-13.jpg",
-  "mini": "img/matieres/mini/mx-13.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "simili-carbon-rouge-mx15-20261206-130849",
-  "nom": "Simili carbon rouge MX14",
-  "photo": "img/matieres/mx-14.jpg",
-  "mini": "img/matieres/mini/mx-14.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
   "id": "simili-cuir-beige-mx22-20261206-134159",
   "nom": "Simili cuir beige MX22",
   "photo": "img/matieres/mx-22.jpg",
@@ -322,16 +332,6 @@
   "nom": "Simili cuir marron MX29",
   "photo": "img/matieres/mx-29.jpg",
   "mini": "img/matieres/mini/mx-29.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "simili-faux-perfore-mx25-20261206-135019",
-  "nom": "Simili faux perforé MX25",
-  "photo": "img/matieres/mx-25.jpg",
-  "mini": "img/matieres/mini/mx-25.jpg.jpg",
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
