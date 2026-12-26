@@ -1,7 +1,8 @@
 photo: img/matieres/hx7.png
 nom: Simili noir HX7
-disponible: true
-coup_de_coeur: false
 matiere_type: anti-dérapant
-reco:
-- assise pilote
+couleur:
+  - Noir
+coup_de_coeur: false
+disponible: true
+reco: []
