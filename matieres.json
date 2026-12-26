@@ -229,8 +229,13 @@
   "nom": "Grip cross gris MX5",
   "photo": "img/matieres/mx-5.jpg",
   "mini": "img/matieres/mini/mx-5.jpg.jpg",
+  "couleurs": [
+   "Gris"
+  ],
   "matiere_type": "simili cuir",
-  "styles": [],
+  "styles": [
+   "Cross"
+  ],
   "specificite": [],
   "reco": []
  },
