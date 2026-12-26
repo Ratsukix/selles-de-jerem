@@ -1,8 +1,9 @@
 photo: img/matieres/hx16-2.jpg
-nom: Vintage chocolat au lait HX16
-disponible: true
-coup_de_coeur: false
-styles:
-- Vintage
-reco: []
+nom: Chocolat au lait HX16
 matiere_type: simili cuir
+styles:
+  - Vintage
+coup_de_coeur: false
+disponible: true
+couleur: []
+reco: []
