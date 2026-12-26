@@ -1,7 +1,10 @@
 photo: img/matieres/cm2.png
 nom: Faux perforé CM2
 matiere_type: simili cuir
+specificite:
+  - Faux perforé
+couleur:
+  - Noir
 coup_de_coeur: false
 disponible: true
-couleur: []
 reco: []
