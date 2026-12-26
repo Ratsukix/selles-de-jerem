@@ -513,6 +513,9 @@
   "nom": "Simili lisse noir HX2",
   "photo": "img/matieres/hx2.jpg",
   "mini": "img/matieres/mini/hx2.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
