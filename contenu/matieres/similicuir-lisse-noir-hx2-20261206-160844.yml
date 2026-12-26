@@ -1,6 +1,8 @@
 photo: img/matieres/hx2.jpg
 nom: Simili lisse noir HX2
-disponible: true
-coup_de_coeur: false
 matiere_type: simili cuir
+couleur:
+  - Noir
+coup_de_coeur: false
+disponible: true
 reco: []
