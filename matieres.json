@@ -15,6 +15,21 @@
   "reco": []
  },
  {
+  "id": "grip-blanc-hx27-20261206-221733",
+  "nom": "Grip blanc HX27",
+  "photo": "img/matieres/hx27.jpg",
+  "mini": "img/matieres/mini/hx27.jpg.jpg",
+  "couleurs": [
+   "Blanc"
+  ],
+  "matiere_type": "anti-dérapant",
+  "styles": [
+   "Cross"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "grip-bleu-husqvarna-hx31-20261206-221837",
   "nom": "Grip bleu Husqvarna HX31",
   "photo": "img/matieres/hx31.jpg",
@@ -381,21 +396,6 @@
   "specificite": [
    "Faux perforé"
   ],
-  "reco": []
- },
- {
-  "id": "grip-blanc-hx27-20261206-221733",
-  "nom": "Grip blanc HX27",
-  "photo": "img/matieres/hx27.jpg",
-  "mini": "img/matieres/mini/hx27.jpg.jpg",
-  "couleurs": [
-   "Blanc"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Cross"
-  ],
-  "specificite": [],
   "reco": []
  },
  {
