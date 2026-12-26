@@ -44,6 +44,16 @@
   ]
  },
  {
+  "id": "simili-carbon-bleu-mx11-20261206-130327",
+  "nom": "Carbon bleu MX11",
+  "photo": "img/matieres/mx-11.jpg",
+  "mini": "img/matieres/mini/mx-11.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-faux-perfore-cm2-20261206-145111",
   "nom": "Faux perforé CM2",
   "photo": "img/matieres/cm2.jpg",
@@ -211,16 +221,6 @@
   "nom": "Simili  noir MX1",
   "photo": "img/matieres/mx-1.jpg",
   "mini": "img/matieres/mini/mx-1.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "simili-carbon-bleu-mx11-20261206-130327",
-  "nom": "Simili carbon bleu MX11",
-  "photo": "img/matieres/mx-11.jpg",
-  "mini": "img/matieres/mini/mx-11.jpg.jpg",
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
