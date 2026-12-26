@@ -1,5 +1,20 @@
 [
  {
+  "id": "grip-bleu-husqvarna-hx31-20261206-221837",
+  "nom": "Grip bleu Husqvarna HX31",
+  "photo": "img/matieres/hx31.jpg",
+  "mini": "img/matieres/mini/hx31.jpg.jpg",
+  "couleurs": [
+   "Bleu"
+  ],
+  "matiere_type": "anti-dérapant",
+  "styles": [
+   "Cross"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-gris-hx5-20261206-210649",
   "nom": "Simili gris HX5",
   "photo": "img/matieres/hx5.jpg",
@@ -195,21 +210,6 @@
   "mini": "img/matieres/mini/hx27.jpg.jpg",
   "couleurs": [
    "Blanc"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Cross"
-  ],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "grip-bleu-husqvarna-hx31-20261206-221837",
-  "nom": "Grip bleu Husqvarna HX31",
-  "photo": "img/matieres/hx31.jpg",
-  "mini": "img/matieres/mini/hx31.jpg.jpg",
-  "couleurs": [
-   "Bleu"
   ],
   "matiere_type": "simili cuir",
   "styles": [
