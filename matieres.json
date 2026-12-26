@@ -15,6 +15,81 @@
   "reco": []
  },
  {
+  "id": "grip-cross-bleu-mx9-20261206-125736",
+  "nom": "Grip cross bleu MX9",
+  "photo": "img/matieres/mx-9.jpg",
+  "mini": "img/matieres/mini/mx-9.jpg.jpg",
+  "couleurs": [
+   "Bleu"
+  ],
+  "matiere_type": "anti-dérapant",
+  "styles": [
+   "Cross"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-gris-mx5-20261206-125319",
+  "nom": "Grip cross gris MX5",
+  "photo": "img/matieres/mx-5.jpg",
+  "mini": "img/matieres/mini/mx-5.jpg.jpg",
+  "couleurs": [
+   "Gris"
+  ],
+  "matiere_type": "anti-dérapant",
+  "styles": [
+   "Cross"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-jaune-mx6-20261206-125345",
+  "nom": "Grip cross jaune MX6",
+  "photo": "img/matieres/mx-6.jpg",
+  "mini": "img/matieres/mini/mx-6.jpg.jpg",
+  "couleurs": [
+   "Jaune"
+  ],
+  "matiere_type": "anti-dérapant",
+  "styles": [
+   "Cross"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-noir-mx4-20261206-125222",
+  "nom": "Grip cross noir MX4",
+  "photo": "img/matieres/mx-4.jpg",
+  "mini": "img/matieres/mini/mx-4.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
+  "matiere_type": "anti-dérapant",
+  "styles": [
+   "Cross"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "grip-cross-orange-mx7-20261206-125456",
+  "nom": "Grip cross orange MX7",
+  "photo": "img/matieres/mx-7.jpg",
+  "mini": "img/matieres/mini/mx-7.jpg.jpg",
+  "couleurs": [
+   "Orange"
+  ],
+  "matiere_type": "anti-dérapant",
+  "styles": [
+   "Cross"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-gris-hx5-20261206-210649",
   "nom": "Simili gris HX5",
   "photo": "img/matieres/hx5.jpg",
@@ -210,81 +285,6 @@
   "mini": "img/matieres/mini/hx27.jpg.jpg",
   "couleurs": [
    "Blanc"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Cross"
-  ],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-bleu-mx9-20261206-125736",
-  "nom": "Grip cross bleu MX9",
-  "photo": "img/matieres/mx-9.jpg",
-  "mini": "img/matieres/mini/mx-9.jpg.jpg",
-  "couleurs": [
-   "Bleu"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Cross"
-  ],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-gris-mx5-20261206-125319",
-  "nom": "Grip cross gris MX5",
-  "photo": "img/matieres/mx-5.jpg",
-  "mini": "img/matieres/mini/mx-5.jpg.jpg",
-  "couleurs": [
-   "Gris"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Cross"
-  ],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-jaune-mx6-20261206-125345",
-  "nom": "Grip cross jaune MX6",
-  "photo": "img/matieres/mx-6.jpg",
-  "mini": "img/matieres/mini/mx-6.jpg.jpg",
-  "couleurs": [
-   "Jaune"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Cross"
-  ],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-noir-mx4-20261206-125222",
-  "nom": "Grip cross noir MX4",
-  "photo": "img/matieres/mx-4.jpg",
-  "mini": "img/matieres/mini/mx-4.jpg.jpg",
-  "couleurs": [
-   "Noir"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Cross"
-  ],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "grip-cross-orange-mx7-20261206-125456",
-  "nom": "Grip cross orange MX7",
-  "photo": "img/matieres/mx-7.jpg",
-  "mini": "img/matieres/mini/mx-7.jpg.jpg",
-  "couleurs": [
-   "Orange"
   ],
   "matiere_type": "simili cuir",
   "styles": [
