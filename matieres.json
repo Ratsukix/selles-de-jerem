@@ -437,8 +437,13 @@
   "nom": "Simili cuir Beige MX26",
   "photo": "img/matieres/mx-26.jpg",
   "mini": "img/matieres/mini/mx-26.jpg.jpg",
+  "couleurs": [
+   "Beige"
+  ],
   "matiere_type": "simili cuir",
-  "styles": [],
+  "styles": [
+   "Vintage"
+  ],
   "specificite": [],
   "reco": []
  },
