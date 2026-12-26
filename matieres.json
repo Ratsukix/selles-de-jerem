@@ -289,8 +289,13 @@
   "nom": "Grip cross rouge MX10",
   "photo": "img/matieres/mx-10.jpg",
   "mini": "img/matieres/mini/mx-10.jpg.jpg",
+  "couleurs": [
+   "Rouge"
+  ],
   "matiere_type": "simili cuir",
-  "styles": [],
+  "styles": [
+   "Cross"
+  ],
   "specificite": [],
   "reco": []
  },
