@@ -1,8 +1,10 @@
 photo: img/matieres/hx40.jpg
 nom: Grip gris HX40
-disponible: true
-coup_de_coeur: false
-styles:
-- Tout-Terrain
-reco: []
 matiere_type: simili cuir
+styles:
+  - Cross
+couleur:
+  - Gris
+coup_de_coeur: false
+disponible: true
+reco: []
