@@ -199,9 +199,12 @@
   "nom": "Grip bleu Husqvarna HX31",
   "photo": "img/matieres/hx31.jpg",
   "mini": "img/matieres/mini/hx31.jpg.jpg",
+  "couleurs": [
+   "Bleu"
+  ],
   "matiere_type": "simili cuir",
   "styles": [
-   "Tout-Terrain"
+   "Cross"
   ],
   "specificite": [],
   "reco": []
@@ -211,8 +214,13 @@
   "nom": "Grip cross bleu MX9",
   "photo": "img/matieres/mx-9.jpg",
   "mini": "img/matieres/mini/mx-9.jpg.jpg",
+  "couleurs": [
+   "Bleu"
+  ],
   "matiere_type": "simili cuir",
-  "styles": [],
+  "styles": [
+   "Cross"
+  ],
   "specificite": [],
   "reco": []
  },
