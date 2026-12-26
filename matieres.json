@@ -105,6 +105,18 @@
   "reco": []
  },
  {
+  "id": "vintage-chocolat-au-lait-hx16-20261206-220310",
+  "nom": "Chocolat au lait HX16",
+  "photo": "img/matieres/hx16-2.jpg",
+  "mini": "img/matieres/mini/hx16-2.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [
+   "Vintage"
+  ],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-faux-perfore-cm2-20261206-145111",
   "nom": "Faux perforé CM2",
   "photo": "img/matieres/cm2.jpg",
@@ -258,6 +270,16 @@
   "reco": []
  },
  {
+  "id": "simili-grip-noir-hx8-20261206-213221",
+  "nom": "Grip noir HX8",
+  "photo": "img/matieres/hx8.jpg",
+  "mini": "img/matieres/mini/hx8.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "grip-orange-hx35-20261206-222002",
   "nom": "Grip orange HX35",
   "photo": "img/matieres/hx35.jpg",
@@ -272,6 +294,16 @@
   "nom": "Grip rouge HX33",
   "photo": "img/matieres/hx33.jpg",
   "mini": "img/matieres/mini/hx33.jpg.jpg",
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "simili-jaune-fluo-mx21-20261206-134030",
+  "nom": "Jaune fluo MX21",
+  "photo": "img/matieres/mx-21.jpg",
+  "mini": "img/matieres/mini/mx-21.jpg.jpg",
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
@@ -332,26 +364,6 @@
   "nom": "Simili cuir marron MX29",
   "photo": "img/matieres/mx-29.jpg",
   "mini": "img/matieres/mini/mx-29.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "simili-grip-noir-hx8-20261206-213221",
-  "nom": "Simili grip noir HX8",
-  "photo": "img/matieres/hx8.jpg",
-  "mini": "img/matieres/mini/hx8.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
-  "id": "simili-jaune-fluo-mx21-20261206-134030",
-  "nom": "Simili jaune fluo MX21",
-  "photo": "img/matieres/mx-21.jpg",
-  "mini": "img/matieres/mini/mx-21.jpg.jpg",
   "matiere_type": "simili cuir",
   "styles": [],
   "specificite": [],
@@ -427,17 +439,5 @@
   "specificite": [],
   "reco": [],
   "coup_de_coeur": true
- },
- {
-  "id": "vintage-chocolat-au-lait-hx16-20261206-220310",
-  "nom": "Vintage chocolat au lait HX16",
-  "photo": "img/matieres/hx16-2.jpg",
-  "mini": "img/matieres/mini/hx16-2.jpg.jpg",
-  "matiere_type": "simili cuir",
-  "styles": [
-   "Vintage"
-  ],
-  "specificite": [],
-  "reco": []
  }
 ]
