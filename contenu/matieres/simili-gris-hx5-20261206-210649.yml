@@ -1,7 +1,8 @@
 photo: img/matieres/hx5.png
 nom: Simili gris HX5
-disponible: true
-coup_de_coeur: false
 matiere_type: anti-dérapant
-reco:
-- assise pilote
+couleur:
+  - Gris
+coup_de_coeur: false
+disponible: true
+reco: []
