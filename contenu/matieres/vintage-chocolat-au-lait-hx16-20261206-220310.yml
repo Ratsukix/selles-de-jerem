@@ -3,7 +3,8 @@ nom: Simili cuir marron HX16
 matiere_type: simili cuir
 styles:
   - Vintage
+couleur:
+  - Marron
 coup_de_coeur: false
 disponible: true
-couleur: []
 reco: []
