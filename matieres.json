@@ -319,9 +319,12 @@
   "nom": "Grip jaune HX36",
   "photo": "img/matieres/hx36.jpg",
   "mini": "img/matieres/mini/hx36.jpg.jpg",
+  "couleurs": [
+   "Jaune"
+  ],
   "matiere_type": "simili cuir",
   "styles": [
-   "Tout-Terrain"
+   "Cross"
   ],
   "specificite": [],
   "reco": []
