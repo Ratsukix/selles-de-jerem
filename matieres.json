@@ -185,9 +185,12 @@
   "nom": "Grip blanc HX27",
   "photo": "img/matieres/hx27.jpg",
   "mini": "img/matieres/mini/hx27.jpg.jpg",
+  "couleurs": [
+   "Blanc"
+  ],
   "matiere_type": "simili cuir",
   "styles": [
-   "Tout-Terrain"
+   "Cross"
   ],
   "specificite": [],
   "reco": []
