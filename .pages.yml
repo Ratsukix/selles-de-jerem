@@ -77,16 +77,6 @@ content:
             - Rose
             - Doré
             - Argenté
-      - name: reco
-        label: Conseillé pour
-        type: select
-        options:
-          multiple: true
-          values:
-            - assise pilote
-            - assise passager
-            - flancs
-            - passepoil
       - name: coup_de_coeur
         label: Coup de cœur du sellier
         type: boolean

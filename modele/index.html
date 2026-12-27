@@ -532,6 +532,7 @@ html:has(dialog[open]){overflow:hidden}
           <p id="g-fil">Fil *</p>
           <p class="dm-aide">Touche une photo pour choisir ton fil, la loupe l'ouvre en grand. Pas d'idée ? Choisis « Je ne sais pas ».</p>
           <div class="dm-galerie" id="galerie-fil"></div>
+          <label style="margin-top:10px">Plusieurs couleurs de fil ? <small>(facultatif)</small><textarea name="fil_precisions" rows="2" placeholder="Ex. : surpiqûre jaune et le reste en fil noir…"></textarea></label>
         </div>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-surp">
           <p id="g-surp">Design de surpiqûre *</p>
@@ -686,7 +687,7 @@ const LIBELLES = [
   ["Pilote : taille et poids", "pilote_taille_poids"], ["Pilote : changement de hauteur", "pilote_hauteur"], ["Pilote : centimètres", "pilote_hauteur_cm"], ["Pilote : glisse", "pilote_glisse"],
   ["Selle chauffante", "chauffante"], ["Confort premium", "premium"],
   ["Passager : taille et poids", "passager_taille_poids"], ["Passager : changement de hauteur", "passager_hauteur"], ["Passager : centimètres", "passager_hauteur_cm"], ["Passager : glisse", "passager_glisse"],
-  ["Matières choisies", "matieres_noms"], ["Fil", "fil_nom"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"], ["Adresse de livraison", "adresse_livraison"]
+  ["Matières choisies", "matieres_noms"], ["Fil", "fil_nom"], ["Précisions sur les fils", "fil_precisions"], ["Design de surpiqûre", "surpiqure_nom"], ["Broderie", "broderie"], ["Design de la broderie", "broderie_design"], ["Autres demandes", "remarques"], ["Remise de la selle", "remise"], ["Adresse de livraison", "adresse_livraison"]
 ];
 
 function complet(d) {
