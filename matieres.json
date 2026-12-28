@@ -558,6 +558,19 @@
   "reco": []
  },
  {
+  "id": "simili-noir-cm3-20261228-125305",
+  "nom": "Simili noir CM3",
+  "photo": "img/matieres/cm3.jpg",
+  "mini": "img/matieres/mini/cm3.jpg.jpg",
+  "couleurs": [
+   "Noir"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-mat-noir-hx24-20261206-221525",
   "nom": "Simili noir mat HX24",
   "photo": "img/matieres/hx24.jpg",
