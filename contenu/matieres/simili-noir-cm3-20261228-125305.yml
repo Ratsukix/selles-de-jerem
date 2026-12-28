@@ -1,0 +1,7 @@
+photo: img/matieres/cm3.png
+nom: Simili noir CM3
+matiere_type: simili cuir
+couleur:
+  - Noir
+coup_de_coeur: false
+disponible: true
