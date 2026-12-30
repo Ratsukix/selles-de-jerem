@@ -484,8 +484,8 @@ figure.viseur { overflow: hidden !important; clip-path: none !important; contain
               <label class="option"><input type="radio" name="chauffante" value="Non"> Non</label>
             </fieldset>
             <fieldset class="choix">
-              <legend>Passage en confort PREMIUM ? *</legend>
-              <p class="aide">Pour la selle pilote et passager, la mousse confort HR est remplacée par de la mousse confort Bultex (+50 €).</p>
+              <legend>Confort PREMIUM Bultex ? *</legend>
+              <p class="aide">La mousse confort HR est remplacée par de la mousse confort Bultex (pilote et/ou passager, selon votre demande).</p>
               <label class="option"><input type="radio" name="premium" value="Oui" required> Oui</label>
               <label class="option"><input type="radio" name="premium" value="Non"> Non</label>
             </fieldset>
@@ -515,7 +515,7 @@ figure.viseur { overflow: hidden !important; clip-path: none !important; contain
         </fieldset>
         <fieldset class="etape" id="matieres" data-parcours="complete housse" aria-labelledby="titre-matieres" hidden>
           <h2 id="titre-matieres" tabindex="-1">Tes matières</h2>
-          <p class="aide">Choisis une zone, puis une matière. 4 références maximum, réutilisables par zone.</p>
+          <p class="aide">Choisis une zone, puis une matière. 3 références maximum, réutilisables par zone — pour plus de matières sur votre selle, me contacter.</p>
           <div class="questions">
             <div class="zones" id="zones" role="group" aria-label="Zones à habiller"></div>
             <label class="option"><input type="checkbox" name="mat_conseil" value="À conseiller"> Je ne sais pas, conseille-moi</label>
@@ -1036,8 +1036,16 @@ const itemsCartesMatieres = matieres.map(item => {
   }
   carte.addEventListener("click", () => {
     const selection = zones[zone];
-    if (selection.matiere === item) delete selection.matiere;
-    else selection.matiere = item;
+    if (selection.matiere === item) {
+      delete selection.matiere;
+    } else {
+      const autres = new Set(zonesActives().filter(([id]) => id !== zone).map(([, z]) => z.matiere?.id).filter(Boolean));
+      if (!autres.has(item.id) && autres.size >= 3) {
+        $("compte-matieres").textContent = `3 références maximum (pour plus de matières sur votre selle, me contacter) · ${selection.nom}`;
+        return;
+      }
+      selection.matiere = item;
+    }
     majMatieres();
     dessinerFinitions();
   });
@@ -1155,7 +1163,8 @@ function majMatieres() {
   cartesMatieres.forEach((carte, i) => carte.setAttribute("aria-pressed", selection.matiere === matieres[i]));
   $("controle-antiglisse").hidden = !("antiglisse" in selection);
   $("antiglisse").checked = Boolean(selection.antiglisse);
-  $("compte-matieres").textContent = `${matieresChoisies().size} / ${actives.length} références choisies · ${selection.nom}`;
+  const maxMat = Math.min(3, actives.length);
+  $("compte-matieres").textContent = `${matieresChoisies().size} / ${maxMat} références choisies (3 maximum) · ${selection.nom}`;
   const resumeHousse = $("resume-zones-housse");
   if (resumeHousse) {
     const lignes = actives.map(([, z]) => {

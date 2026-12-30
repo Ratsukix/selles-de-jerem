@@ -514,8 +514,8 @@ Contacte moi, je suis là pour te guider !</p>
           <label class="dm-choix"><input type="radio" name="chauffante" value="Non"> Non</label>
         </div>
         <div class="dm-groupe" role="radiogroup" aria-labelledby="g-prem">
-          <p id="g-prem">Passage en confort PREMIUM ? *</p>
-          <p class="dm-aide">Valable pour la selle pilote + passager : la mousse confort HR est remplacée par de la mousse confort Bultex (+50 €).</p>
+          <p id="g-prem">Confort PREMIUM Bultex ? *</p>
+          <p class="dm-aide">La mousse confort HR est remplacée par de la mousse confort Bultex (pilote et/ou passager, selon votre demande).</p>
           <label class="dm-choix"><input type="radio" name="premium" value="Oui" required> Oui</label>
           <label class="dm-choix"><input type="radio" name="premium" value="Non"> Non</label>
         </div>
@@ -543,7 +543,7 @@ Contacte moi, je suis là pour te guider !</p>
       <fieldset class="dm-etape-bloc" data-titre="Tes matières" data-p="complete housse" data-matieres hidden>
         <legend tabindex="-1">Tes matières</legend>
         <div class="dm-groupe" role="group" aria-labelledby="g-ref">
-          <p id="g-ref">Choisis tes matières * <small>(4 au maximum)</small></p>
+          <p id="g-ref">Choisis tes matières * <small>(3 maximum — pour plus de matières sur votre selle, me contacter)</small></p>
           <p class="dm-aide">Touche une photo pour la choisir, la loupe l'ouvre en grand. Pas d'idée ? Coche la case ci-dessous.</p>
           <label class="dm-choix"><input type="checkbox" id="mat-conseil"> Je ne sais pas, conseille-moi</label>
           <div class="dm-filtre">
@@ -826,8 +826,8 @@ async function chargerFils() {
   document.getElementById("bloc-fil").hidden = !fils.length;
 }
 
-// ---- Matières (matieres.json, fabriqué depuis le panneau « Matières ») : jusqu'à 4 choix, recherche et filtres à cases à cocher ----
-const MAX_MATIERES = 4;
+// ---- Matières (matieres.json, fabriqué depuis le panneau « Matières ») : jusqu'à 3 choix, recherche et filtres à cases à cocher ----
+const MAX_MATIERES = 3;
 let matieres = [];
 const galMat = document.getElementById("galerie-matieres"), matConseil = document.getElementById("mat-conseil"), matCherche = document.getElementById("mat-cherche");
 const sansAccent = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
