@@ -6,6 +6,12 @@
   "mini": "img/fils/mini/blanc.jpg.jpg"
  },
  {
+  "id": "gris-20261230-194050",
+  "nom": "Gris",
+  "photo": "img/fils/gris.jpg",
+  "mini": "img/fils/mini/gris.jpg.jpg"
+ },
+ {
   "id": "noir-20261205-190720",
   "nom": "Noir",
   "photo": "img/fils/noir.jpg",
