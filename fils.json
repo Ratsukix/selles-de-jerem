@@ -6,6 +6,12 @@
   "mini": "img/fils/mini/blanc.jpg.jpg"
  },
  {
+  "id": "bleu-azur-20261230-200218",
+  "nom": "Bleu azur",
+  "photo": "img/fils/bleu-azur.jpg",
+  "mini": "img/fils/mini/bleu-azur.jpg.jpg"
+ },
+ {
   "id": "bleu-lagon-20261230-195038",
   "nom": "Bleu lagon",
   "photo": "img/fils/bleu-lagon.jpg",
