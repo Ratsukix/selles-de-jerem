@@ -42,6 +42,12 @@
   "mini": "img/fils/mini/gris.jpg.jpg"
  },
  {
+  "id": "marron-20261230-201345",
+  "nom": "Marron",
+  "photo": "img/fils/marron.jpg",
+  "mini": "img/fils/mini/marron.jpg.jpg"
+ },
+ {
   "id": "noir-20261205-190720",
   "nom": "Noir",
   "photo": "img/fils/noir.jpg",
