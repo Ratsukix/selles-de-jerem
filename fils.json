@@ -64,5 +64,11 @@
   "nom": "Orange mandarine",
   "photo": "img/fils/orange-mandarine.jpg",
   "mini": "img/fils/mini/orange-mandarine.jpg.jpg"
+ },
+ {
+  "id": "sable-20261230-202723",
+  "nom": "Sable",
+  "photo": "img/fils/sable.jpg",
+  "mini": "img/fils/mini/sable.jpg.jpg"
  }
 ]
