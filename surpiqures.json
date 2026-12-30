@@ -5,6 +5,12 @@
   "legende": "Selle unie, sans surpiqûre."
  },
  {
+  "id": "vrai-cote-20261205-162817",
+  "nom": "Côte",
+  "photo": "img/surpiqures/messenger-creation-621bbf01-22fe-4f8b-8d0f-54774f6557f1-1.jpg",
+  "mini": "img/surpiqures/mini/messenger-creation-621bbf01-22fe-4f8b-8d0f-54774f6557f1-1.jpg.jpg"
+ },
+ {
   "id": "fausse-cote-20261205-162724",
   "nom": "Fausse côte",
   "photo": "img/surpiqures/cote.jpg",
