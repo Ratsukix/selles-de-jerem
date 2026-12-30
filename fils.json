@@ -66,6 +66,12 @@
   "mini": "img/fils/mini/orange-mandarine.jpg.jpg"
  },
  {
+  "id": "rouge-20261230-202919",
+  "nom": "Rouge",
+  "photo": "img/fils/rouge.jpg",
+  "mini": "img/fils/mini/rouge.jpg.jpg"
+ },
+ {
   "id": "sable-20261230-202723",
   "nom": "Sable",
   "photo": "img/fils/sable.jpg",
