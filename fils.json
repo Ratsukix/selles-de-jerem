@@ -46,5 +46,11 @@
   "nom": "Noir",
   "photo": "img/fils/noir.jpg",
   "mini": "img/fils/mini/noir.jpg.jpg"
+ },
+ {
+  "id": "orange-mandarine-20261230-201011",
+  "nom": "Orange mandarine",
+  "photo": "img/fils/orange-mandarine.jpg",
+  "mini": "img/fils/mini/orange-mandarine.jpg.jpg"
  }
 ]
