@@ -429,6 +429,19 @@
   "reco": []
  },
  {
+  "id": "simili-bleu-azur-hn38-20261231-160728",
+  "nom": "Simili bleu azur HN38",
+  "photo": "img/matieres/hn38.jpg",
+  "mini": "img/matieres/mini/hn38.jpg.jpg",
+  "couleurs": [
+   "Bleu"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-bleu-hn39-20261231-155946",
   "nom": "Simili bleu HN39",
   "photo": "img/matieres/hn39.jpg",
