@@ -442,6 +442,19 @@
   "reco": []
  },
  {
+  "id": "simili-bleu-nuit-hn41-20261231-160123",
+  "nom": "Simili bleu nuit HN41",
+  "photo": "img/matieres/hn41.jpg",
+  "mini": "img/matieres/mini/hn41.jpg.jpg",
+  "couleurs": [
+   "Bleu"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "bleu-turquoise-hn35-20261231-155729",
   "nom": "Simili bleu turquoise HN35",
   "photo": "img/matieres/hn35.jpg",
