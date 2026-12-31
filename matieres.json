@@ -615,6 +615,19 @@
   "reco": []
  },
  {
+  "id": "simili-jaune-miel-hn26-20261231-160402",
+  "nom": "Simili jaune miel HN26",
+  "photo": "img/matieres/hn26.jpg",
+  "mini": "img/matieres/mini/hn26.jpg.jpg",
+  "couleurs": [
+   "Jaune"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "similicuir-lisse-noir-hx2-20261206-160844",
   "nom": "Simili lisse noir HX2",
   "photo": "img/matieres/hx2.jpg",
