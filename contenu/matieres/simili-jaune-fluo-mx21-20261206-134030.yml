@@ -1,5 +1,5 @@
 photo: img/matieres/mx-21.png
-nom: Jaune fluo MX21
+nom: Simili jaune fluo MX21
 matiere_type: simili cuir
 specificite:
   - Fluo
@@ -7,4 +7,3 @@ couleur:
   - Jaune
 coup_de_coeur: false
 disponible: true
-reco: []
