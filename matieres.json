@@ -646,5 +646,18 @@
   "specificite": [],
   "reco": [],
   "coup_de_coeur": true
+ },
+ {
+  "id": "violet-hn34-20261231-152815",
+  "nom": "Violet HN34",
+  "photo": "img/matieres/hn34.jpg",
+  "mini": "img/matieres/mini/hn34.jpg.jpg",
+  "couleurs": [
+   "Violet"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
  }
 ]
