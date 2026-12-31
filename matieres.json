@@ -444,19 +444,6 @@
   "reco": []
  },
  {
-  "id": "jaune-hn25-20261231-152950",
-  "nom": "Jaune HN25",
-  "photo": "img/matieres/hn25.jpg",
-  "mini": "img/matieres/mini/hn25.jpg.jpg",
-  "couleurs": [
-   "Jaune"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
   "id": "orange-mandarine-hn27-20261231-154623",
   "nom": "Orange mandarine HN27",
   "photo": "img/matieres/hn27.jpg",
@@ -586,6 +573,19 @@
    "Mat",
    "Grainé"
   ],
+  "reco": []
+ },
+ {
+  "id": "jaune-hn25-20261231-152950",
+  "nom": "Simili jaune HN25",
+  "photo": "img/matieres/hn25.jpg",
+  "mini": "img/matieres/mini/hn25.jpg.jpg",
+  "couleurs": [
+   "Jaune"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
   "reco": []
  },
  {
