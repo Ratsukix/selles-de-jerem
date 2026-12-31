@@ -778,6 +778,19 @@
   "coup_de_coeur": true
  },
  {
+  "id": "simili-rouge-fonce-hn29-20261231-164645",
+  "nom": "Simili rouge foncé HN29",
+  "photo": "img/matieres/hn29.jpg",
+  "mini": "img/matieres/mini/hn29.jpg.jpg",
+  "couleurs": [
+   "Rouge"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "vert-clair-vs-20261231-153341",
   "nom": "Simili vert clair VS",
   "photo": "img/matieres/sv-apfel.jpg",
