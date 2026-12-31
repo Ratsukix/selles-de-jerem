@@ -455,6 +455,19 @@
   "reco": []
  },
  {
+  "id": "simili-bleu-lagon-hn36-20261231-164304",
+  "nom": "Simili bleu lagon HN36",
+  "photo": "img/matieres/hn36.jpg",
+  "mini": "img/matieres/mini/hn36.jpg.jpg",
+  "couleurs": [
+   "Bleu"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-bleu-nuit-hn41-20261231-160123",
   "nom": "Simili bleu nuit HN41",
   "photo": "img/matieres/hn41.jpg",
