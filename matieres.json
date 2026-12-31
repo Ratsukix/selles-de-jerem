@@ -442,6 +442,19 @@
   "reco": []
  },
  {
+  "id": "simili-bleu-hn39-20261231-155946",
+  "nom": "Simili bleu HN39",
+  "photo": "img/matieres/hn39.jpg",
+  "mini": "img/matieres/mini/hn39.jpg.jpg",
+  "couleurs": [
+   "Bleu"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-cuir-beige-mx22-20261206-134159",
   "nom": "Simili cuir beige MX22",
   "photo": "img/matieres/mx-22.jpg",
