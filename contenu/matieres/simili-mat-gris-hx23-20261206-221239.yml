@@ -3,8 +3,8 @@ nom: Simili gris mat HX23
 matiere_type: simili cuir
 specificite:
   - Mat
+  - Grainé
 couleur:
   - Gris
 coup_de_coeur: false
 disponible: true
-reco: []
