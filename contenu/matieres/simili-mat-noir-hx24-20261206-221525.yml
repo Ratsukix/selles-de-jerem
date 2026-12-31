@@ -3,8 +3,8 @@ nom: Simili noir mat HX24
 matiere_type: simili cuir
 specificite:
   - Mat
+  - Grainé
 couleur:
   - Noir
 coup_de_coeur: false
 disponible: true
-reco: []
