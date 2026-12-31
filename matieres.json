@@ -429,34 +429,6 @@
   "reco": []
  },
  {
-  "id": "simili-jaune-fluo-mx21-20261206-134030",
-  "nom": "Jaune fluo MX21",
-  "photo": "img/matieres/mx-21.jpg",
-  "mini": "img/matieres/mini/mx-21.jpg.jpg",
-  "couleurs": [
-   "Jaune"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [
-   "Fluo"
-  ],
-  "reco": []
- },
- {
-  "id": "orange-mandarine-hn27-20261231-154623",
-  "nom": "Orange mandarine HN27",
-  "photo": "img/matieres/hn27.jpg",
-  "mini": "img/matieres/mini/hn27.jpg.jpg",
-  "couleurs": [
-   "Orange"
-  ],
-  "matiere_type": "simili cuir",
-  "styles": [],
-  "specificite": [],
-  "reco": []
- },
- {
   "id": "simili-cuir-beige-mx22-20261206-134159",
   "nom": "Simili cuir beige MX22",
   "photo": "img/matieres/mx-22.jpg",
@@ -576,6 +548,21 @@
   "reco": []
  },
  {
+  "id": "simili-jaune-fluo-mx21-20261206-134030",
+  "nom": "Simili jaune fluo MX21",
+  "photo": "img/matieres/mx-21.jpg",
+  "mini": "img/matieres/mini/mx-21.jpg.jpg",
+  "couleurs": [
+   "Jaune"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [
+   "Fluo"
+  ],
+  "reco": []
+ },
+ {
   "id": "jaune-hn25-20261231-152950",
   "nom": "Simili jaune HN25",
   "photo": "img/matieres/hn25.jpg",
@@ -666,6 +653,19 @@
   "mini": "img/matieres/mini/mx-20.jpg.jpg",
   "couleurs": [
    "Noir"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
+  "id": "orange-mandarine-hn27-20261231-154623",
+  "nom": "Simili orange mandarine HN27",
+  "photo": "img/matieres/hn27.jpg",
+  "mini": "img/matieres/mini/hn27.jpg.jpg",
+  "couleurs": [
+   "Orange"
   ],
   "matiere_type": "simili cuir",
   "styles": [],
