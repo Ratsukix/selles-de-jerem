@@ -673,6 +673,19 @@
   "reco": []
  },
  {
+  "id": "simili-orange-vs-20261231-154948",
+  "nom": "Simili orange VS",
+  "photo": "img/matieres/sv-orange.jpg",
+  "mini": "img/matieres/mini/sv-orange.jpg.jpg",
+  "couleurs": [
+   "Orange"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-peau-de-peche-noir-hx3-20261206-161344",
   "nom": "Simili peau de pêche noir HX3",
   "photo": "img/matieres/hx3.jpg",
