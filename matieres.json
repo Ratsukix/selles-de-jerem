@@ -444,6 +444,19 @@
   "reco": []
  },
  {
+  "id": "jaune-hn25-20261231-152950",
+  "nom": "Jaune HN25",
+  "photo": "img/matieres/hn25.jpg",
+  "mini": "img/matieres/mini/hn25.jpg.jpg",
+  "couleurs": [
+   "Jaune"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-cuir-beige-mx22-20261206-134159",
   "nom": "Simili cuir beige MX22",
   "photo": "img/matieres/mx-22.jpg",
