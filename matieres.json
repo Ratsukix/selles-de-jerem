@@ -470,6 +470,19 @@
   "reco": []
  },
  {
+  "id": "simili-cuir-blanc-hn1-20261231-151045",
+  "nom": "Simili cuir blanc HN1",
+  "photo": "img/matieres/hn1.jpg",
+  "mini": "img/matieres/mini/hn1.jpg.jpg",
+  "couleurs": [
+   "Blanc"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "vintage-chocolat-au-lait-hx16-20261206-220310",
   "nom": "Simili cuir marron HX16",
   "photo": "img/matieres/hx16-2.jpg",
