@@ -661,6 +661,19 @@
   "coup_de_coeur": true
  },
  {
+  "id": "vert-clair-vs-20261231-153341",
+  "nom": "Vert clair VS",
+  "photo": "img/matieres/sv-apfel.jpg",
+  "mini": "img/matieres/mini/sv-apfel.jpg.jpg",
+  "couleurs": [
+   "Vert"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "violet-hn34-20261231-152815",
   "nom": "Violet HN34",
   "photo": "img/matieres/hn34.jpg",
