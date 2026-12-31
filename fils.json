@@ -100,5 +100,11 @@
   "nom": "Sable",
   "photo": "img/fils/sable.jpg",
   "mini": "img/fils/mini/sable.jpg.jpg"
+ },
+ {
+  "id": "violet-20261231-165819",
+  "nom": "Violet",
+  "photo": "img/fils/violet.jpg",
+  "mini": "img/fils/mini/violet.jpg.jpg"
  }
 ]
