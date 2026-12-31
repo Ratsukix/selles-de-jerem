@@ -791,6 +791,19 @@
   "reco": []
  },
  {
+  "id": "simili-rouge-vif-honda-ducati-hn28-20261231-164834",
+  "nom": "Simili rouge vif (honda ducati..) HN28",
+  "photo": "img/matieres/hn28.jpg",
+  "mini": "img/matieres/mini/hn28.jpg.jpg",
+  "couleurs": [
+   "Rouge"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "vert-clair-vs-20261231-153341",
   "nom": "Simili vert clair VS",
   "photo": "img/matieres/sv-apfel.jpg",
