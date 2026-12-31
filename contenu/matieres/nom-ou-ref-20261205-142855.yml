@@ -1,8 +1,9 @@
 photo: img/matieres/mx-1.png
 nom: Simili  cuir noir MX1
 matiere_type: anti-dérapant
+specificite:
+  - Grainé
 couleur:
   - Noir
 coup_de_coeur: false
 disponible: true
-reco: []
