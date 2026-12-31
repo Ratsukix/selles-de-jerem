@@ -457,6 +457,19 @@
   "reco": []
  },
  {
+  "id": "mauve-pastel-hn33-20261231-153617",
+  "nom": "Mauve pastel HN33",
+  "photo": "img/matieres/mauve-pastel-hn33.jpg",
+  "mini": "img/matieres/mini/mauve-pastel-hn33.jpg.jpg",
+  "couleurs": [
+   "Violet"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "simili-cuir-beige-mx22-20261206-134159",
   "nom": "Simili cuir beige MX22",
   "photo": "img/matieres/mx-22.jpg",
