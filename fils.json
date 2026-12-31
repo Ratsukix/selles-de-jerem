@@ -90,6 +90,12 @@
   "mini": "img/fils/mini/orange-mandarine.jpg.jpg"
  },
  {
+  "id": "rose-20261231-165932",
+  "nom": "Rose",
+  "photo": "img/fils/rose.jpg",
+  "mini": "img/fils/mini/rose.jpg.jpg"
+ },
+ {
   "id": "rouge-20261230-202919",
   "nom": "Rouge",
   "photo": "img/fils/rouge.jpg",
