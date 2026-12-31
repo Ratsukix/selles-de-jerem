@@ -713,6 +713,19 @@
   "reco": []
  },
  {
+  "id": "simili-vert-hn18-20261231-155122",
+  "nom": "Simili vert HN18",
+  "photo": "img/matieres/hn18.jpg",
+  "mini": "img/matieres/mini/hn18.jpg.jpg",
+  "couleurs": [
+   "Vert"
+  ],
+  "matiere_type": "simili cuir",
+  "styles": [],
+  "specificite": [],
+  "reco": []
+ },
+ {
   "id": "violet-hn34-20261231-152815",
   "nom": "Simili violet HN34",
   "photo": "img/matieres/hn34.jpg",
