@@ -114,6 +114,12 @@
   "mini": "img/fils/mini/vert.jpg.jpg"
  },
  {
+  "id": "vert-fluo-20261231-170250",
+  "nom": "Vert fluo",
+  "photo": "img/fils/vert-fluo.jpg",
+  "mini": "img/fils/mini/vert-fluo.jpg.jpg"
+ },
+ {
   "id": "violet-20261231-165819",
   "nom": "Violet",
   "photo": "img/fils/violet.jpg",
